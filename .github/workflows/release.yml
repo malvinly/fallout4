@@ -274,7 +274,9 @@ jobs:
           $zipName = "$modId-$version.zip"
           $sourceName = "$modId-$version-source.zip"
           $files = @(Get-ChildItem -LiteralPath 'release-files' -File | ForEach-Object Name | Sort-Object)
-          if (($files -join '|') -cne (@($zipName, $sourceName) | Sort-Object) -join '|') {
+          $got = $files -join '|'
+          $wanted = @($zipName, $sourceName | Sort-Object) -join '|'
+          if ($got -cne $wanted) {
             Fail "The build job handed over '$($files -join "', '")', not exactly '$zipName' and '$sourceName'."
           }
           $zipPath = Join-Path 'release-files' $zipName
