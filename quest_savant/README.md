@@ -39,13 +39,14 @@ Delete `<game>\Data\F4SE\Plugins\QuestSavant.dll` and the two text files next to
 
 ## Good to know
 
-- **Built for game version 1.11.240 (Steam).**
+- **Built for and tested on game version 1.11.240 (Steam).**
 - **After a game update** it is built to keep working once F4SE and the Address Library have been updated, with no new version of this mod: it looks up what it needs through the Address Library and by name, not at fixed addresses. No game update has put that to the test yet, and there are limits. The DLL tells F4SE that it uses the Address Library and relies on the game's data layout as of 1.11.137, and F4SE decides from that whether to load it on a newer game. If an update changes the code around quest XP and perks, or the layout of a perk or of the game's list of forms, the mod needs a new version.
 - **If it does not find what it expects,** it changes nothing and writes the reason to its log. Idiot Savant then behaves as in the unmodified game. Should it fail halfway and be unable to undo a change, the log says that too, and what is left in place only passes everything on to the game. What it checks is that each place it looked up really is the function or table it expects; it cannot check the layouts named above.
 - **Without an Address Library for your game version the game does not start.** The library this mod is built on shows an error message and closes the game, as it does for every plugin built on it. The same can happen, at start or when the game has loaded its data, with an Address Library that lacks an entry the mod asks for.
 - **Quest XP paid by a script is not covered.** The mod covers the XP the game pays when it marks a quest completed. Where a quest's script hands out XP itself, the game does not tell that XP apart from any other, so it keeps the normal roll.
 - **You never get both multipliers.** The game itself switches rank 1's ×3 off once you have rank 2.
 - **Mods that change the perk** have not been tried with it. It is built to go along with one that keeps Idiot Savant's rank 1 and rank 2 perks and, as the game does, lets an entry pass on a low roll: the mod answers the roll with 0 and changes no number. If either perk is gone, the mod forces nothing.
+- **The Mods menu:** changing the load order in the game's Mods menu while the game runs has not been tried with it. Restart the game afterwards.
 
 ## How it works
 
