@@ -1,0 +1,10 @@
+# build output: xmake's own folders, and each mod's dist folder, which a build fills
+/build/
+/.xmake/
+/*/dist/
+
+# editor and project files
+/vsxmake*/
+/.vs/
+/.vscode/
+compile_commands.json

@@ -1,0 +1,4 @@
+# Store and check out every file exactly as committed: no line-ending conversion.
+# The licence and the third-party notices go into each release zip as they are here, so a
+# release built on any machine carries the same bytes.
+* -text

@@ -1,0 +1,289 @@
+# Builds one mod from the tagged source, tests it, zips it for Nexus Mods and makes a draft GitHub Release.
+#
+# Runs only when a tag named <modid>-v<version> is pushed, such as
+# quest_savant-v1.0.0. Commits and branch pushes don't run it.
+#
+# The DLL is built here, from the commit the tag points at, so a release
+# always matches its source. No built file is committed to the repository.
+#
+# The release is a draft: nobody sees it until it is published by hand on
+# GitHub. Install the draft's zip and run the mod's in-game checks on it first
+# (the table in CLAUDE.md); the DLL in it was built here and has not been in a
+# game yet.
+#
+# Two jobs. "build" may only read the repository: it runs the build, which
+# downloads and compiles other people's code (xmake's packages, pinned by
+# xmake-requires.lock), so it gets no token that can write. "release" may
+# write, and runs nothing but the download of the files "build" made and the
+# gh command that makes the draft.
+#
+# The version and the mod's display name are read from <modid>/src/xmake.lua:
+#   set_version("<version>")                                    must equal the tag's version
+#   add_rules("commonlibf4.plugin", { name = "<name>", ... })   the release's title
+# The file must hold exactly one of each, and no "}" may stand between the
+# rule's "{" and its name.
+#
+# Two files are attached to the release:
+#   <modid>-<version>.zip          what the build put into <modid>/dist/, laid out as in the game's Data
+#                                  folder: F4SE/Plugins/ with the DLL, which is named after its xmake target
+#                                  (QuestSavant.dll), not after the display name. The licence and the
+#                                  third-party notices go in next to the DLL as <modid>-LICENSE.txt and
+#                                  <modid>-THIRD-PARTY-NOTICES.txt; each mod's README and Nexus text name
+#                                  those two files in their uninstall steps.
+#   <modid>-<version>-source.zip   every file of the repository at the tag with the libraries under lib/
+#                                  included, which the source archives GitHub makes by itself leave out.
+#
+# The actions are pinned by commit. Each SHA was read from the action's own
+# repository for the tag in the comment beside it (git/ref/tags/<tag>); check
+# it the same way when changing one.
+
+name: Release mod
+
+on:
+  push:
+    tags:
+      - '*-v*'
+
+permissions: {}
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    outputs:
+      mod-name: ${{ steps.mod.outputs.name }}
+      zip-sha256: ${{ steps.zip.outputs.zip-sha256 }}
+      source-sha256: ${{ steps.source.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      # Values a later step needs are step outputs, which no later step can change; nothing is put into the
+      # job's environment, which the build's downloaded code could add to.
+      - name: Read the tag and check the mod
+        id: mod
+        run: |
+          function Fail($message) { Write-Host "::error::$message"; exit 1 }
+
+          # The part before the last "-v" is the folder, the rest is the version.
+          $tag = $env:GITHUB_REF_NAME
+          $cut = $tag.LastIndexOf('-v')
+          if ($cut -lt 1 -or $cut + 2 -ge $tag.Length) {
+            Fail "Tag '$tag' is not <modid>-v<version>, such as quest_savant-v1.0.0."
+          }
+          $modId = $tag.Substring(0, $cut)
+          $version = $tag.Substring($cut + 2)
+          Write-Host "Tag: $tag -> folder '$modId', version '$version'"
+
+          if ($modId -cnotmatch '^[A-Za-z0-9_]+$') {
+            Fail "Tag '$tag': '$modId' is not a mod folder name (letters, digits and underscores only)."
+          }
+          if ($version -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$') {
+            Fail "Tag '$tag': '$version' is not a version of three numbers, such as 1.0.0."
+          }
+          $buildFile = "$modId/src/xmake.lua"
+          if (-not (Test-Path -LiteralPath $buildFile -PathType Leaf)) {
+            Fail "Tag '$tag': there is no $buildFile."
+          }
+
+          # The version: the one set_version line of the build file. The name: the one in the plugin rule.
+          $text = Get-Content -LiteralPath $buildFile -Raw
+          $versions = [regex]::Matches($text, '(?m)^[ \t]*set_version\("([^"]+)"\)')
+          if ($versions.Count -ne 1) { Fail "$buildFile must have exactly one set_version(""..."") line; it has $($versions.Count)." }
+          $builtVersion = $versions[0].Groups[1].Value
+          $names = [regex]::Matches($text, 'add_rules\("commonlibf4\.plugin",\s*\{[^}]*?\bname\s*=\s*"([^"]+)"')
+          if ($names.Count -ne 1) { Fail "$buildFile must have exactly one commonlibf4.plugin rule with name = ""..."", which the release title needs; it has $($names.Count)." }
+          $name = $names[0].Groups[1].Value
+          if ($name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]*$') {
+            Fail "$($buildFile): the plugin's name may hold only letters, digits, spaces, dots, underscores and hyphens."
+          }
+          Write-Host "$($buildFile): name '$name', version '$builtVersion'"
+          if ($builtVersion -cne $version) {
+            Fail "$buildFile has version '$builtVersion', but tag '$tag' says '$version'."
+          }
+
+          "id=$modId", "version=$version", "name=$name" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+
+      # Before anything is built, and its hash taken here too, so that nothing the build downloads and runs
+      # can change it unseen: every file git tracks here and in the libraries under lib/.
+      - name: Zip the source
+        id: source
+        env:
+          MOD_ID: ${{ steps.mod.outputs.id }}
+          MOD_VERSION: ${{ steps.mod.outputs.version }}
+        run: |
+          function Fail($message) { Write-Host "::error::$message"; exit 1 }
+
+          $files = @(git ls-files --recurse-submodules)
+          if ($LASTEXITCODE -or $files.Count -lt 20) { Fail 'git gave no list of the source files.' }
+          if (-not ($files -like 'lib/commonlibf4/*')) { Fail 'The library under lib/ is not checked out.' }
+
+          $out = Join-Path $env:RUNNER_TEMP 'release-files'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          $zipPath = Join-Path $out "$($env:MOD_ID)-$($env:MOD_VERSION)-source.zip"
+          Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::Open($zipPath, 'Create')
+          try {
+            foreach ($file in ($files | Sort-Object)) {
+              [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $PWD $file), $file, 'Optimal')
+            }
+          } finally {
+            $zip.Dispose()
+          }
+          $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Host "$($files.Count) files -> $zipPath ($((Get-Item -LiteralPath $zipPath).Length) bytes), SHA-256 $hash"
+          "dir=$out", "sha256=$hash" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+
+      - uses: xmake-io/github-action-setup-xmake@3a1a5dddfc7fa625d9a698738334bf55655a861a # v1.2.5
+        with:
+          xmake-version: '3.1.3'
+
+      # Every mod is built and tested, not only the tagged one: they share the library and the build settings.
+      - name: Build and test
+        run: |
+          function Fail($message) { Write-Host "::error::$message"; exit 1 }
+
+          xmake f -y -m releasedbg
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          xmake build -y
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          # The build has to have used the packages the lock names. xmake rewrites the lock when it does not
+          # fit what the build asks for, so a lock that changed means the build went past it.
+          git diff --exit-code -- xmake-requires.lock
+          if ($LASTEXITCODE) { Fail 'The build changed xmake-requires.lock, so it did not use the packages the lock names. Renew the lock on purpose (CLAUDE.md, Release) and tag again.' }
+
+          # xmake test also ends well when no test is registered, so its count is read.
+          $output = xmake test 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Host $output
+          if ($code) { exit $code }
+          $plain = $output -replace "\x1b\[[0-9;]*m", ''  # without the colour codes
+          $summary = [regex]::Match($plain, '(\d+) test\(s\) failed out of (\d+)')
+          if (-not $summary.Success -or $summary.Groups[1].Value -ne '0' -or [int]$summary.Groups[2].Value -lt 1) {
+            Fail 'xmake test did not report at least one test, all passed.'
+          }
+
+      # A built file can hold what the source does not: the folders of the machine that built it.
+      - name: Check the built files for this machine's folder names
+        env:
+          MOD_ID: ${{ steps.mod.outputs.id }}
+        run: |
+          # Each of these has to be set, or the list would look complete without being so.
+          $names = 'GITHUB_WORKSPACE', 'RUNNER_WORKSPACE', 'RUNNER_TEMP', 'USERPROFILE', 'TEMP', 'TMP', 'USERNAME'
+          $texts = foreach ($name in $names) {
+            $value = [Environment]::GetEnvironmentVariable($name)
+            if (-not $value) { Write-Host "::error::$name is not set, so the built files cannot be checked for it."; exit 1 }
+            $value
+          }
+          # -AtLeast counts different texts: several of the seven are the same folder or lie inside one another.
+          ./tools/scan-built-files.ps1 -Path "$($env:MOD_ID)/dist" -Text $texts -AtLeast 3
+          if ($LASTEXITCODE) { Write-Host '::error::A built file holds a folder name of the build machine, or the check could not be trusted.'; exit 1 }
+
+      - name: Make the zip
+        id: zip
+        env:
+          MOD_ID: ${{ steps.mod.outputs.id }}
+          MOD_VERSION: ${{ steps.mod.outputs.version }}
+          OUT_DIR: ${{ steps.source.outputs.dir }}
+        run: |
+          function Fail($message) { Write-Host "::error::$message"; exit 1 }
+
+          $modId = $env:MOD_ID
+          $dist = "$modId/dist"
+          $plugins = Join-Path $dist 'F4SE/Plugins'
+          if (-not (Get-ChildItem -LiteralPath $plugins -Filter '*.dll' -File -ErrorAction SilentlyContinue)) {
+            Fail "The build left no .dll in '$plugins', so there is nothing for the game to load."
+          }
+
+          # The licence and the notices travel with the DLL.
+          Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $plugins "$modId-LICENSE.txt")
+          Copy-Item -LiteralPath 'THIRD-PARTY-NOTICES.md' -Destination (Join-Path $plugins "$modId-THIRD-PARTY-NOTICES.txt")
+
+          Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+          $root = (Resolve-Path -LiteralPath $dist).Path
+          $zipName = "$modId-$($env:MOD_VERSION).zip"
+          $zipPath = Join-Path $env:OUT_DIR $zipName
+          Write-Host "== $zipName from $dist/"
+
+          $files = Get-ChildItem -LiteralPath $root -Recurse -File -Force | ForEach-Object {
+            [pscustomobject]@{
+              Full = $_.FullName
+              Rel  = [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/')
+              Size = $_.Length
+            }
+          } | Sort-Object Rel
+
+          $zip = [IO.Compression.ZipFile]::Open($zipPath, 'Create')
+          try {
+            foreach ($file in $files) {
+              Write-Host "  $($file.Rel)  ($($file.Size) bytes)"
+              [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.Full, $file.Rel, 'Optimal')
+            }
+          } finally {
+            $zip.Dispose()
+          }
+
+          $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Host "Zip: $zipPath ($((Get-Item -LiteralPath $zipPath).Length) bytes), SHA-256 $hash"
+          "zip-sha256=$hash" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: ${{ steps.source.outputs.dir }}
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: release-files
+
+      - name: Create the draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MOD_NAME: ${{ needs.build.outputs.mod-name }}
+          ZIP_SHA256: ${{ needs.build.outputs.zip-sha256 }}
+          SOURCE_SHA256: ${{ needs.build.outputs.source-sha256 }}
+        run: |
+          function Fail($message) { Write-Host "::error::$message"; exit 1 }
+
+          # The file names are worked out again from the tag, not taken from the build job.
+          $tag = $env:GITHUB_REF_NAME
+          $cut = $tag.LastIndexOf('-v')
+          $modId = $tag.Substring(0, $cut)
+          $version = $tag.Substring($cut + 2)
+          if ($modId -cnotmatch '^[A-Za-z0-9_]+$' -or $version -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { Fail "Tag '$tag' is not <modid>-v<version>." }
+          if ($env:MOD_NAME -cnotmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]*$') { Fail 'The build job handed over no usable mod name.' }
+
+          $zipName = "$modId-$version.zip"
+          $sourceName = "$modId-$version-source.zip"
+          $files = @(Get-ChildItem -LiteralPath 'release-files' -File | ForEach-Object Name | Sort-Object)
+          if (($files -join '|') -cne (@($zipName, $sourceName) | Sort-Object) -join '|') {
+            Fail "The build job handed over '$($files -join "', '")', not exactly '$zipName' and '$sourceName'."
+          }
+          $zipPath = Join-Path 'release-files' $zipName
+          $sourcePath = Join-Path 'release-files' $sourceName
+          $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sourceHash = (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($hash -cne $env:ZIP_SHA256) { Fail "The zip's SHA-256 is $hash, the build job said $($env:ZIP_SHA256)." }
+          if ($sourceHash -cne $env:SOURCE_SHA256) { Fail "The source zip's SHA-256 is $sourceHash, the build job said $($env:SOURCE_SHA256)." }
+
+          $notes = "Built from the source at this tag.`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash``"
+          gh release create $tag $zipPath $sourcePath --draft --verify-tag --title "$($env:MOD_NAME) $version" --notes $notes
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

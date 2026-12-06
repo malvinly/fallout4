@@ -1,0 +1,51 @@
+# Fallout 4 mods
+
+My mods for Fallout 4. Each mod is a folder at the top of this repository, and each is independent of the others. A mod's `src` folder holds its source code and its `test` folder the tests that run without the game. The `docs` folder holds the Nexus descriptions. The files to install are in the zips under [Releases](../../releases), each built from the tagged source; beside each is a zip of that source with CommonLibF4 included.
+
+They are built for game version 1.11.240 (Steam).
+
+## Quest Savant
+
+Idiot Savant always triggers when you complete a quest: three times the quest's XP with rank 1, five times with rank 2. Everything else rolls for it as before. An F4SE plugin with no plugin file, nothing in your save, and nothing changed without the perk.
+
+[Read more](quest_savant/README.md) · [Download](../../releases)
+
+## Install
+
+1. Download the mod's zip from [Releases](../../releases).
+2. Install the zip with a mod manager, or open it and drag what is inside into `<game>\Data\`. A plugin DLL ends up in `<game>\Data\F4SE\Plugins\`.
+3. Start the game through F4SE.
+
+`<game>` is the game's install folder. On Steam that is usually `C:\Program Files (x86)\Steam\steamapps\common\Fallout 4`.
+
+The mods here are F4SE plugins. They need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) and the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327), both for your game version.
+
+To update a mod, replace its files with the new version's.
+
+## Uninstall
+
+Delete the mod's files from `<game>\Data\`. Each mod's page lists them.
+
+## Build
+
+To build the mods yourself you need [XMake](https://xmake.io) 3.0 or later and a C++23 compiler (Visual Studio 2022 or later with the C++ tools).
+
+```bat
+git clone --recurse-submodules https://github.com/malvinly/fallout4
+cd fallout4
+xmake f -y -m releasedbg
+xmake build -y
+xmake test
+```
+
+The first build downloads the libraries' own dependencies. Each DLL is written to `build\windows\x64\releasedbg\` and copied into its mod's `dist` folder, laid out as in the game's `Data` folder. `dist` is not part of the repository. If CommonLibF4's `XSE_FO4_GAME_PATH` or `XSE_FO4_MODS_PATH` environment variable is set on your machine, the library's build also copies each DLL and its debug file there.
+
+The packages XMake downloads for the build are pinned in `xmake-requires.lock`.
+
+## License
+
+Copyright (C) 2026 Malvin Ly. The mods are licensed under [GPL-3.0-or-later](LICENSE).
+
+The DLLs are built on [CommonLibF4](https://github.com/libxse/commonlibf4), which is licensed under GPL-3.0-or-later with two additional permissions (its `EXCEPTIONS` file), and contain [spdlog](https://github.com/gabime/spdlog) (MIT). See the [third-party notices](THIRD-PARTY-NOTICES.md), which go into every release zip with the licence.
+
+These mods are not affiliated with or endorsed by Bethesda Softworks or ZeniMax Media.
