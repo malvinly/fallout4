@@ -205,7 +205,9 @@ jobs:
 
           # The licence and the notices travel with the DLL.
           Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $plugins "$modId-LICENSE.txt")
-          Copy-Item -LiteralPath 'THIRD-PARTY-NOTICES.md' -Destination (Join-Path $plugins "$modId-THIRD-PARTY-NOTICES.txt")
+          # The notices as plain text, since the zip's copy is read in a plain-text reader.
+          ./tools/write-plain-notices.ps1 -Source 'THIRD-PARTY-NOTICES.md' -Destination (Join-Path $plugins "$modId-THIRD-PARTY-NOTICES.txt") -LicenseName "$modId-LICENSE.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
           Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
           $root = (Resolve-Path -LiteralPath $dist).Path
