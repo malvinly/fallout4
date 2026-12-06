@@ -1,24 +1,32 @@
-Idiot Savant is a gamble: a small chance, on anything that pays XP, to multiply it. On a kill that is a pleasant surprise. A quest is where it would pay the most at once, and there it is as rare as anywhere else.
+[i]Analyzing perk... Idiot Savant detected. Reliability: unacceptable.[/i]
 
-This mod takes the gamble out of quests. Complete a quest, and Idiot Savant triggers on its XP, every time.
+Listen up, soldier. Idiot Savant is a gamble: a small chance, on anything that pays XP, to multiply it. On a kill, that's a pleasant surprise. A quest is where it would pay the most at once, and there it's as rare as anywhere else. So you reload a save before every turn-in and fish for the Vault Boy. That is a waste of perfectly good time, and Uncle Sam did not issue you time to waste.
+
+This mod takes the gamble out of quests. Complete a quest and Idiot Savant triggers on its XP. Every time. No reloading. Hoo-ah!
 
 [size=5][b]What it does[/b][/size]
 
 [list]
 [*][b]Rank 1:[/b] a completed quest pays three times its XP.[/*]
-[*][b]Rank 2:[/b] a completed quest pays five times its XP.[/*]
-[*][b]Rank 3:[/b] the same five times, and every completed quest also sets off rank 3's 60-second boost of three times the XP for kills. That is the game's own rule: the perk casts the boost whenever Idiot Savant triggers, and now it triggers on every quest. As in the game, Idiot Savant cannot trigger on anything else while the boost runs, so during it crafting, building, locks and the rest pay their plain XP. A quest completed during a running boost starts its 60 seconds over.[/*]
-[*][b]Only quests.[/b] Kills, crafting, building, lockpicking, hacking, speech checks and discoveries roll for Idiot Savant as they always did.[/*]
-[*][b]Nothing without the perk.[/b] A character who has not taken Idiot Savant plays exactly as before.[/*]
-[*][b]It is the game's own trigger.[/b] The Vault Boy pops up as usual, and the perk's own script runs as on any trigger. It just happens on every quest now.[/*]
+[*][b]Rank 2:[/b] five times.[/*]
+[*][b]Rank 3:[/b] five times, and every completed quest also sets off rank 3's 60-second boost: three times the XP for kills. That's the game's own rule: the perk casts the boost whenever Idiot Savant triggers, and now it triggers on every quest. While the boost runs, Idiot Savant can't trigger on anything else, so crafting, building, locks and the rest pay their plain XP. A quest completed during the boost starts its 60 seconds over.[/*]
+[*][b]Quests only.[/b] Kills, crafting, building, lockpicking, hacking, speech checks and discoveries roll for Idiot Savant as they always did.[/*]
+[*][b]No perk, no change.[/b] A character without Idiot Savant plays exactly as before.[/*]
+[*][b]The game's own trigger.[/b] The Vault Boy pops up as usual and the perk's own script runs, as on any trigger. It just happens on every quest now.[/*]
 [/list]
 
-[b]One thing differs from the game on purpose.[/b] In the unmodified game Idiot Savant cannot trigger while rank 3's boost is running. With this mod a completed quest still pays its three or five times during the boost.
+[b]One deviation from regulations, on purpose:[/b] in the unmodified game, Idiot Savant can't trigger while rank 3's boost runs. With this mod, a completed quest still pays its three or five times during the boost.
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][url=https://f4se.silverlock.org/]F4SE[/url], for your game version.[/*]
+[*][url=https://www.nexusmods.com/fallout4/mods/47327]Address Library for F4SE Plugins[/url], for your game version. Not optional: without it, or with one that lacks an entry this mod asks for, the game shows an error message and closes.[/*]
+[/list]
 
 [size=5][b]Install[/b][/size]
 
 [list=1]
-[*]Install [url=https://f4se.silverlock.org/]F4SE[/url] and the [url=https://www.nexusmods.com/fallout4/mods/47327]Address Library for F4SE Plugins[/url], both for your game version.[/*]
 [*]Download the zip from the Files tab.[/*]
 [*]Install it with a mod manager, or open the zip and drag the [font=Courier New]F4SE[/font] folder inside it into [font=Courier New]<game>\Data\[/font], so you end up with [font=Courier New]<game>\Data\F4SE\Plugins\QuestSavant.dll[/font].[/*]
 [*]Start the game through F4SE.[/*]
@@ -26,34 +34,32 @@ This mod takes the gamble out of quests. Complete a quest, and Idiot Savant trig
 
 [font=Courier New]<game>[/font] is where the game is installed. On Steam that's usually [font=Courier New]C:\Program Files (x86)\Steam\steamapps\common\Fallout 4[/font].
 
-There is nothing to set up. To check that it is running, look at [font=Courier New]Documents\My Games\Fallout4\F4SE\Quest Savant.log[/font]:
+There's nothing to set up. To confirm deployment, check [font=Courier New]Documents\My Games\Fallout4\F4SE\Quest Savant.log[/font]:
 
 [list]
-[*]after the game has reached its main menu it should hold [font=Courier New]installed: quest XP always triggers Idiot Savant rank 1 or 2[/font] and a line starting with [font=Courier New]ready:[/font]. They say that the mod found its places in the game and the perk;[/*]
-[*]after the first quest you complete with the perk it should also hold [font=Courier New]first quest XP with Idiot Savant's roll set to 0[/font]. That says the mod acted on a quest. The proof is the XP itself: three or five times what the quest pays.[/*]
+[*]At the main menu it should hold [font=Courier New]installed: quest XP always triggers Idiot Savant rank 1 or 2[/font] and a line starting with [font=Courier New]ready:[/font]. The mod found its places in the game and the perk.[/*]
+[*]After your first quest with the perk it should also hold [font=Courier New]first quest XP with Idiot Savant's roll set to 0[/font]. The mod acted on a quest. The real proof is the XP: three or five times what the quest pays.[/*]
+[*]A line marked as an error says what the mod didn't find. It then does nothing.[/*]
 [/list]
-
-A line marked as an error says what the mod did not find. It then does nothing.
 
 To update, replace [font=Courier New]QuestSavant.dll[/font] with the new one.
 
 [size=5][b]Uninstall[/b][/size]
 
-Delete [font=Courier New]<game>\Data\F4SE\Plugins\QuestSavant.dll[/font] and the two text files next to it whose names start with [font=Courier New]quest_savant-[/font] (the licence and the notices). The mod has no plugin file and keeps nothing in your saves, so it can go in and come out at any time.
+Delete [font=Courier New]<game>\Data\F4SE\Plugins\QuestSavant.dll[/font] and the two text files next to it whose names start with [font=Courier New]quest_savant-[/font] (the licence and the notices). No plugin file, nothing kept in your saves: it can go in and come out at any time. No discharge papers required.
 
 [size=5][b]Good to know[/b][/size]
 
 [list]
 [*][b]Built for and tested on game version 1.11.240 (Steam).[/b][/*]
-[*][b]After a game update[/b] it is built to keep working once F4SE and the Address Library have been updated, with no new version of this mod: it looks up what it needs through the Address Library and by name, not at fixed addresses. No game update has put that to the test yet, and there are limits. The DLL tells F4SE that it uses the Address Library and relies on the game's data layout as of 1.11.137, and F4SE decides from that whether to load it on a newer game. If an update changes the code around quest XP and perks, or the layout of a perk or of the game's list of forms, the mod needs a new version.[/*]
-[*][b]If it does not find what it expects,[/b] it changes nothing and writes the reason to its log. Idiot Savant then behaves as in the unmodified game. Should it fail halfway and be unable to undo a change, the log says that too, and what is left in place only passes everything on to the game. What it checks is that each place it looked up really is the function or table it expects; it cannot check the layouts named above.[/*]
-[*][b]Without an Address Library for your game version the game does not start.[/b] The library this mod is built on shows an error message and closes the game, as it does for every plugin built on it. The same can happen, at start or when the game has loaded its data, with an Address Library that lacks an entry the mod asks for.[/*]
-[*][b]Quest XP paid by a script is not covered.[/b] The mod covers the XP the game pays when it marks a quest completed. Where a quest's script hands out XP itself, the game does not tell that XP apart from any other, so it keeps the normal roll.[/*]
-[*][b]You never get both multipliers.[/b] The game itself switches rank 1's ×3 off once you have rank 2.[/*]
-[*][b]Mods that change the perk[/b] have not been tried with it. It is built to go along with one that keeps Idiot Savant's rank 1 and rank 2 perks and, as the game does, lets an entry pass on a low roll: the mod answers the roll with 0 and changes no number. If either perk is gone, the mod forces nothing.[/*]
-[*][b]The Mods menu:[/b] changing the load order in the game's Mods menu while the game runs has not been tried with it. Restart the game afterwards.[/*]
+[*][b]Game updates:[/b] it's built to keep working once F4SE and the Address Library have been updated, with no new version of this mod, because it finds what it needs by lookup and by name, not at fixed addresses. No game update has put that to the test yet. An update that changes the code or data it relies on will need a new version.[/*]
+[*][b]If it can't find what it expects,[/b] it writes the reason to its log and stands down, and Idiot Savant behaves as in the unmodified game. It checks that each place it finds is the one it expects. It can't check everything about the game's data, so that's no guarantee after an update.[/*]
+[*][b]Quest XP paid by a script isn't covered.[/b] The mod covers the XP the game pays when it marks a quest completed. Where a quest's script hands out XP itself, the game doesn't tell that XP apart from any other, so it keeps the normal roll.[/*]
+[*][b]No double dipping.[/b] The game itself switches rank 1's three times off once you have rank 2.[/*]
+[*][b]Mods that change the perk[/b] haven't been tried with it. It's built to go along with one that keeps Idiot Savant's rank 1 and rank 2 perks and, as the game does, lets an entry pass on a low roll: the mod answers the roll with 0 and changes no number. If either perk is gone, the mod forces nothing.[/*]
+[*][b]The Mods menu:[/b] changing the load order in the game's Mods menu while the game runs hasn't been tried with it. Restart the game afterwards. That's an order.[/*]
 [/list]
 
 [size=5][b]Source[/b][/size]
 
-The source code is on [url=https://github.com/malvinly/fallout4]GitHub[/url], under GPL-3.0-or-later, with a section on how the mod works. Each release there is built from the tagged source.
+The source code is on [url=https://github.com/malvinly/fallout4]GitHub[/url], under GPL-3.0-or-later. Each release there is built from the tagged source. Classified documents are not required reading.

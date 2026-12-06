@@ -5,8 +5,8 @@ Guidance for Claude Code in this repository: public mods for Fallout 4, one fold
 ## Layout
 
 - `<mod_id>` is the mod's folder name: letters, digits and underscores only (the release workflow refuses anything else, and the tag, the zip and two file names in it are built from it).
-- `<mod_id>\src\`: the mod's source and its `xmake.lua` (targets, version, plugin name). `<mod_id>\test\`: tests that run without the game. `<mod_id>\README.md`: the mod's page. `<mod_id>\dist\`: filled by a build, laid out as in the game's `Data` folder, not committed.
-- `docs\<mod_id>\nexus.bbcode`: the Nexus description. It carries the README's sections up to "Good to know" in BBCode, word for word but for the download step (Nexus's Files tab in place of GitHub's Releases), and ends with a "Source" section in place of "How it works" and "License".
+- `<mod_id>\src\`: the mod's source and its `xmake.lua` (targets, version, plugin name). `<mod_id>\test\`: tests that run without the game. `<mod_id>\README.md`: the mod's page. `<mod_id>\development.md`: how the mod works and what its checks cover, linked from the README's "For developers" section. `<mod_id>\dist\`: filled by a build, laid out as in the game's `Data` folder, not committed.
+- `docs\<mod_id>\nexus.bbcode`: the Nexus description. It carries the README's sections up to "Good to know" in BBCode, word for word but for the download step (Nexus's Files tab in place of GitHub's Releases), and ends with a "Source" section in place of "For developers" and "License". Nothing from `development.md` goes on Nexus.
 - `lib\commonlibf4`: the library, a git submodule. Never edit it. Read it.
 - `.github\workflows\release.yml`: builds, tests, zips and releases one mod when a tag `<mod_id>-v<version>` is pushed.
 - Root `README.md` (a card per mod), `LICENSE`, `THIRD-PARTY-NOTICES.md`, root `xmake.lua` (settings every mod shares, the two flags that keep folder names out of built files among them), `xmake-requires.lock` (the packages XMake downloads, pinned).
