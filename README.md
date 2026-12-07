@@ -6,7 +6,9 @@ They are built for game version 1.11.240 (Steam).
 
 ## Quest Savant
 
-Listen up, maggot! Idiot Savant pays big on a quest, if it bothers to show up, and that's a long shot. Reloading a save before every turn-in is no way to win a war. Now every completed quest triggers it: 3x XP with rank 1, 5x XP with rank 2. Kills, crafting and the rest still roll the dice. No plugin file, nothing in your save, and no perk means no change. Hoo-ah!
+Listen up, maggot! Idiot Savant is a lottery ticket, not a battle plan. Anything that pays XP gets a small chance to multiply it. On a kill? A pleasant surprise. On a quest, where it would pay the most at once? The same lousy odds as everywhere else. So you reload a save before every turn-in and fish for the Vault Boy. That is a waste of perfectly good time, and Uncle Sam did not issue you time to waste.
+
+This mod takes the gamble out of quests. Complete a quest and Idiot Savant triggers on its XP. Every time. No reloading. Hoo-ah!
 
 [Read more](quest_savant/README.md) · [Download 1.0.1](https://github.com/malvinly/fallout4/releases/tag/quest_savant-v1.0.1)
 
