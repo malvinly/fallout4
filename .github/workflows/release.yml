@@ -28,8 +28,8 @@
 #                                  folder: F4SE/Plugins/ with the DLL, which is named after its xmake target
 #                                  (QuestSavant.dll), not after the display name. The licence and the
 #                                  third-party notices go in next to the DLL as <modid>-LICENSE.txt and
-#                                  <modid>-THIRD-PARTY-NOTICES.txt; each mod's README and Nexus text name
-#                                  those two files in their uninstall steps.
+#                                  <modid>-THIRD-PARTY-NOTICES.txt; each mod's development.md names those
+#                                  two files in its list of installed files.
 #   <modid>-<version>-source.zip   every file of the repository at the tag with the libraries under lib/
 #                                  included, which the source archives GitHub makes by itself leave out.
 #

@@ -5,7 +5,7 @@ Guidance for Claude Code in this repository: public mods for Fallout 4, one fold
 ## Layout
 
 - `<mod_id>` is the mod's folder name: letters, digits and underscores only (the release workflow refuses anything else, and the tag, the zip and two file names in it are built from it).
-- `<mod_id>\src\`: the mod's source and its `xmake.lua` (targets, version, plugin name). `<mod_id>\test\`: tests that run without the game. `<mod_id>\README.md`: the mod's page. `<mod_id>\development.md`: how the mod works and what its checks cover, linked from the README's "For developers" section. `<mod_id>\dist\`: filled by a build, laid out as in the game's `Data` folder, not committed.
+- `<mod_id>\src\`: the mod's source and its `xmake.lua` (targets, version, plugin name). `<mod_id>\test\`: tests that run without the game. `<mod_id>\README.md`: the mod's page. `<mod_id>\development.md`: how the mod works, the log check, the files the zip installs and what the checks cover, linked from the README's "For developers" section. `<mod_id>\dist\`: filled by a build, laid out as in the game's `Data` folder, not committed.
 - `docs\<mod_id>\nexus.bbcode`: the Nexus description. It carries the README's sections up to "Good to know" in BBCode, word for word but for the download step (Nexus's Files tab in place of GitHub's Releases), and ends with a "Source" section in place of "For developers" and "License". Nothing from `development.md` goes on Nexus.
 - `lib\commonlibf4`: the library, a git submodule. Never edit it. Read it.
 - `.github\workflows\release.yml`: builds, tests, zips and releases one mod when a tag `<mod_id>-v<version>` is pushed.
@@ -56,7 +56,7 @@ Every sentence in a README, the Nexus text, a code comment or a report to the us
 - **Seen, read or inferred:** when reporting to the user, say which of the three each statement is. "Seen" means in the running game. A wrong answer given confidently costs more than "I have not checked that".
 - **A side effect of a change is part of the change.** When the mod makes something happen more often, list everything that event triggers in the game, the things it switches off included, and put it in the README.
 
-When code changes behaviour, the same commit updates every place that states it: the header comment, the mod's README, `nexus.bbcode`, the root README's card, the log lines the README quotes, the zip's file names the uninstall steps quote, and the check table below. Grep for the old wording.
+When code changes behaviour, the same commit updates every place that states it: the header comment, the mod's README, `nexus.bbcode`, the root README's card, `development.md`, the log lines and the zip's file names it quotes, and the check table below. Grep for the old wording.
 
 ## Code
 
@@ -71,7 +71,7 @@ When code changes behaviour, the same commit updates every place that states it:
 
 ## Release
 
-1. Version in `<mod_id>\src\xmake.lua` (`set_version`), README and Nexus text in step.
+1. Version in `<mod_id>\src\xmake.lua` (`set_version`), README and Nexus text in step. Once the release is published, the root README card's "Download" link names the new version.
 2. `xmake build -y`, `xmake test`, `tools\scan-built-files.ps1`, and the in-game checks below on that build. Then the public pages may say "tested".
 3. Commit; when asked, tag `<mod_id>-v<version>` and push. The workflow builds from the tag; no built file is ever committed, so a release always matches its source. The release is made as a draft, and its DLL is the workflow's own build, not the one tested locally: install the draft's zip, run the mod's whole check table below on it (for a release that changes nothing under `src` but the version number, the log check alone), and only then publish the draft on GitHub. If a check fails, delete the draft and the tag.
 4. Actions in the workflow are pinned by commit SHA, each read from the action's repository for its tag. The build job has no write token; only the release job has. The packages the build downloads are pinned in `xmake-requires.lock`; it changes only by a commit made on purpose (delete it and run `xmake f -c -y` to renew it, then read the diff), and the workflow fails when a build changes it.

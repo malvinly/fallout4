@@ -6,11 +6,13 @@ They are built for game version 1.11.240 (Steam).
 
 ## Quest Savant
 
-Idiot Savant always triggers when you complete a quest: three times the quest's XP with rank 1, five times with rank 2. Everything else rolls for it as before. An F4SE plugin with no plugin file, nothing in your save, and nothing changed without the perk.
+Listen up, maggot! Idiot Savant pays big on a quest, if it bothers to show up, and that's a long shot. Reloading a save before every turn-in is no way to win a war. Now every completed quest triggers it: 3x XP with rank 1, 5x XP with rank 2. Kills, crafting and the rest still roll the dice. No plugin file, nothing in your save, and no perk means no change. Hoo-ah!
 
-[Read more](quest_savant/README.md) · [Download](../../releases)
+[Read more](quest_savant/README.md) · [Download 1.0.1](https://github.com/malvinly/fallout4/releases/tag/quest_savant-v1.0.1)
 
 ## Install
+
+You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) and the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327), both for your game version.
 
 1. Download the mod's zip from [Releases](../../releases).
 2. Install the zip with a mod manager, or open it and drag what is inside into `<game>\Data\`. A plugin DLL ends up in `<game>\Data\F4SE\Plugins\`.
@@ -18,13 +20,11 @@ Idiot Savant always triggers when you complete a quest: three times the quest's 
 
 `<game>` is the game's install folder. On Steam that is usually `C:\Program Files (x86)\Steam\steamapps\common\Fallout 4`.
 
-The mods here are F4SE plugins. They need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) and the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327), both for your game version.
-
 To update a mod, replace its files with the new version's.
 
 ## Uninstall
 
-Delete the mod's files from `<game>\Data\`. Each mod's page lists them.
+Remove the mod in your mod manager, or delete its files from `<game>\Data\`. Each mod's `development.md` lists them.
 
 ## Build
 
