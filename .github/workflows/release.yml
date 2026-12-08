@@ -7,9 +7,8 @@
 # always matches its source. No built file is committed to the repository.
 #
 # The release is a draft: nobody sees it until it is published by hand on
-# GitHub. Install the draft's zip and run the mod's in-game checks on it first
-# (the table in CLAUDE.md); the DLL in it was built here and has not been in a
-# game yet.
+# GitHub. Install the draft's zip and run the mod's in-game checks on it first;
+# the DLL in it was built here and has not been in a game yet.
 #
 # Two jobs. "build" may only read the repository: it runs the build, which
 # downloads and compiles other people's code (xmake's packages, pinned by
@@ -89,6 +88,10 @@ jobs:
             Fail "Tag '$tag': '$version' is not a version of three numbers, such as 1.0.0."
           }
           $buildFile = "$modId/src/xmake.lua"
+          # A mod without a DLL is built with the game's own tools, which a runner does not have.
+          if (Test-Path -LiteralPath "$modId/src/build.ps1" -PathType Leaf) {
+            Fail "Tag '$tag': '$modId' is built by its build.ps1, which needs the game. Release it with tools/release-data-mod.ps1 on a machine that has the game."
+          }
           if (-not (Test-Path -LiteralPath $buildFile -PathType Leaf)) {
             Fail "Tag '$tag': there is no $buildFile."
           }

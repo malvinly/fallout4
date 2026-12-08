@@ -8,3 +8,13 @@
 /.vs/
 /.vscode/
 compile_commands.json
+
+# the C# builds of mods without a DLL
+bin/
+obj/
+
+# the in-game check tables and what has been seen of them: kept on the owner's machine
+/in-game-checks.md
+
+# writing style
+/style/

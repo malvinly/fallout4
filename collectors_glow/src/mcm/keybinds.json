@@ -1,0 +1,14 @@
+{
+	"modName": "CollectorsGlow",
+	"keybinds": [
+		{
+			"id": "showCorpses",
+			"desc": "Show bodies",
+			"action": {
+				"type": "CallGlobalFunction",
+				"script": "CollectorsGlow:MainScript",
+				"function": "ShowCorpsesFromKey"
+			}
+		}
+	]
+}

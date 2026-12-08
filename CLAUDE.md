@@ -9,8 +9,10 @@ Guidance for Claude Code in this repository: public mods for Fallout 4, one fold
 - `docs\<mod_id>\nexus.bbcode`: the Nexus description. It carries the README's sections up to "Good to know" in BBCode, word for word but for the download step (Nexus's Files tab in place of GitHub's Releases), and ends with a "Source" section in place of "For developers" and "License". Nothing from `development.md` goes on Nexus.
 - `lib\commonlibf4`: the library, a git submodule. Never edit it. Read it.
 - `.github\workflows\release.yml`: builds, tests, zips and releases one mod when a tag `<mod_id>-v<version>` is pushed.
+- **A mod without a DLL** (a plugin, scripts and textures; `collectors_glow` is the model) has no `xmake.lua`. Its `src\` holds a `build.ps1`, a C# builder in `builder\` (Mutagen; its `builder.csproj` holds the mod's one `<Version>`), `scripts\` and `mcm\`; its `test\` is a C# program the build runs first. The build needs the game's own tools (script compiler, script sources, Archive2), so the workflow cannot build it and refuses its tag: `toolselease-data-mod.ps1` builds it from the tag on a machine with the game and makes the draft release. Its zip carries the licence only, since nothing of a library is in what it installs.
 - Root `README.md` (a card per mod), `LICENSE`, `THIRD-PARTY-NOTICES.md`, root `xmake.lua` (settings every mod shares, the two flags that keep folder names out of built files among them), `xmake-requires.lock` (the packages XMake downloads, pinned).
 - `tools\write-plain-notices.ps1`: writes the notices as plain text for a release zip, used by the workflow.
+- `tools\release-data-mod.ps1`: the release of a mod without a DLL (see above); `-DryRun -WorkingTree` tries it from the working folder without a tag and without a release.
 - `tools\scan-built-files.ps1`: the search of built files for the build machine's folder and user names, used here and by the workflow.
 
 **Adding a mod.** Copy the shape of `quest_savant\src\xmake.lua`, which the root file does not do for you:
@@ -20,7 +22,7 @@ Guidance for Claude Code in this repository: public mods for Fallout 4, one fold
 - the plugin rule's `options` written out, as Quest Savant's are, when the README says anything about what the DLL tells F4SE;
 - a test target with `add_tests("default")` and a name no other mod uses;
 - a display name (the plugin rule's `name`) of letters, digits, spaces, dots, underscores and hyphens only, which the workflow also checks;
-- then a card in the root README, a `docs\<mod_id>\nexus.bbcode`, an in-game check table below, and new libraries in `THIRD-PARTY-NOTICES.md`.
+- then a card in the root README, a `docs\<mod_id>\nexus.bbcode`, an in-game check table in `in-game-checks.md` (see "In-game checks"), and new libraries in `THIRD-PARTY-NOTICES.md`.
 
 ## Commands
 
@@ -32,7 +34,10 @@ xmake build -y             # build every mod; each DLL is copied into its mod's 
 xmake test                 # run every mod's tests; ends in "100% tests passed, 0 test(s) failed"
 xmake run QuestSavantTest  # one test program directly; prints "<n> checks, 0 failed"
 pwsh tools\scan-built-files.ps1 -Path quest_savant\dist -Allow '<author name>'   # ends in "Nothing found."
+pwsh collectors_glow\src\build.ps1 -GamePath '<game>'   # a mod without a DLL: runs its tests ("50 checks, 0 failed"), then builds its dist folder; scan that folder too
 ```
+
+Never start the game's script compiler in the game folder: it targets .NET 2.0 and only brings up Windows' prompt to install .NET Framework 3.5. `build.ps1` runs a copy under `obj\` on .NET Framework 4. A compiled script records the folder, user and computer it was compiled on; the build rewrites that header, and the scan is what shows it worked.
 
 ## This repository is public and stands alone
 
@@ -56,7 +61,7 @@ Every sentence in a README, the Nexus text, a code comment or a report to the us
 - **Seen, read or inferred:** when reporting to the user, say which of the three each statement is. "Seen" means in the running game. A wrong answer given confidently costs more than "I have not checked that".
 - **A side effect of a change is part of the change.** When the mod makes something happen more often, list everything that event triggers in the game, the things it switches off included, and put it in the README.
 
-When code changes behaviour, the same commit updates every place that states it: the header comment, the mod's README, `nexus.bbcode`, the root README's card, `development.md`, the log lines and the zip's file names it quotes, and the check table below. Grep for the old wording.
+When code changes behaviour, the same commit updates every place that states it: the header comment, the mod's README, `nexus.bbcode`, the root README's card, `development.md`, the log lines and the zip's file names it quotes, and the mod's check table in `in-game-checks.md`. Grep for the old wording.
 
 ## Code
 
@@ -72,30 +77,17 @@ When code changes behaviour, the same commit updates every place that states it:
 ## Release
 
 1. Version in `<mod_id>\src\xmake.lua` (`set_version`), README and Nexus text in step. Once the release is published, the root README card's "Download" link names the new version.
-2. `xmake build -y`, `xmake test`, `tools\scan-built-files.ps1`, and the in-game checks below on that build. Then the public pages may say "tested".
-3. Commit; when asked, tag `<mod_id>-v<version>` and push. The workflow builds from the tag; no built file is ever committed, so a release always matches its source. The release is made as a draft, and its DLL is the workflow's own build, not the one tested locally: install the draft's zip, run the mod's whole check table below on it (for a release that changes nothing under `src` but the version number, the log check alone), and only then publish the draft on GitHub. If a check fails, delete the draft and the tag.
+2. `xmake build -y`, `xmake test`, `tools\scan-built-files.ps1`, and the mod's in-game checks (`in-game-checks.md`) on that build. Then the public pages may say "tested".
+3. Commit; when asked, tag `<mod_id>-v<version>` and push. The workflow builds from the tag; no built file is ever committed, so a release always matches its source. The release is made as a draft, and its DLL is the workflow's own build, not the one tested locally: install the draft's zip, run the mod's whole check table on it (for a release that changes nothing under `src` but the version number, the log check alone), and only then publish the draft on GitHub. If a check fails, delete the draft and the tag.
 4. Actions in the workflow are pinned by commit SHA, each read from the action's repository for its tag. The build job has no write token; only the release job has. The packages the build downloads are pinned in `xmake-requires.lock`; it changes only by a commit made on purpose (delete it and run `xmake f -c -y` to renew it, then read the diff), and the workflow fails when a build changes it.
 5. The zip carries `LICENSE` and `THIRD-PARTY-NOTICES.md`. When a library is added, or the `lib\commonlibf4` submodule is moved to another commit, the same commit updates the notices (spdlog's version is set by the `add_requires` line in `lib\commonlibf4\lib\commonlib-shared\xmake.lua`), renews the lock, and reads again what each mod's README says about the library: the plugin record's options, and every library call the code makes. The release also carries a zip of the source with CommonLibF4 and commonlib-shared, so the source offer for them does not depend on their own repositories. spdlog's source is not in it: the notices point to spdlog's repository for that.
+
+**A mod without a DLL** follows the same steps with these differences: its version is the one `<Version>` in `<mod_id>\src\builder\builder.csproj`; step 2 is its `build.ps1`, the scan and its check table; in step 3 the tag is pushed and then `tools\release-data-mod.ps1 -Tag <tag> -GamePath '<game>' -Allow '<author name>'` makes the draft from the tag (the workflow run the push starts ends red on purpose: it refuses such a mod); the draft's files were built on the machine that ran the script, so its zip is installed and the whole table run on it before it is published, as for a DLL. Its zip carries the licence and no notices.
 
 The zip's notices are `THIRD-PARTY-NOTICES.md` turned into plain text by `tools\write-plain-notices.ps1`, which stops at any Markdown mark it does not know: keep that file to headings, code marks, fenced licence texts, bare `<https://...>` addresses and the one link to `LICENSE`, or teach the script the new mark. Release 1.0.0's zip was made before this and holds the Markdown as it is; 1.0.1 is 1.0.0 with this and the version number, no other change under `src`.
 
 ## In-game checks
 
-The game is started by the user, never from here. A behaviour counts as seen only after the user reports it. Each mod's list is kept here and run again after any change to its hooks.
+The game is started by the user, never from here. A behaviour counts as seen only after the user reports it. Each mod's list is run again after any change to its hooks.
 
-**Quest Savant** (console; XP read with `player.getav experience`, Intelligence known). `1F6B04` is the spell that casts rank 3's boost, `1F6B03` the magic effect it puts on the player: one is cast, the other asked about.
-
-| # | Set-up | Expect |
-| --- | --- | --- |
-| 1 | No Idiot Savant; complete a quest | the quest's plain XP |
-| 2 | Rank 1; complete a quest | three times; the Vault Boy shows |
-| 3 | Rank 2; complete a quest | five times, not fifteen |
-| 4 | Rank 2 or 3, boost running (`player.cast 1F6B04 player instant`); complete a quest | five times |
-| 5 | Rank 3; complete a quest with no boost running | five times, and the boost starts (`player.hasmagiceffect 1F6B03` gives 1) |
-| 6 | Rank 3, boost running; one kill | three times the kill's XP, not nine |
-| 7 | Any rank; kills, crafting, a lock | the normal rare trigger only |
-| 8 | Start the game, reach the main menu, complete one quest with the perk | `Quest Savant.log` holds the "installed" line, one "ready:" line and "first quest XP with Idiot Savant's roll set to 0", and no line marked as an error |
-| 9 | Rank 1 or 2; finish a quest by playing it, not by console | the multiple, as in 2 or 3 |
-| 10 | Rank 1 or 2; at the main menu change the load order in the Mods menu so that the game loads its data again, then load a save and complete a quest | the multiple, and a second "ready:" line in the log |
-
-Status on 1.11.240, with the source of version 1.0.0 as first committed: **1, 2, 3, 4, 5 and 8 seen** (one run, Intelligence 5, quests completed by console): the plain XP without the perk, three times with rank 1, five times with rank 2, five times with rank 3 and the boost started by it, five times again during that boost, the Vault Boy on each trigger, and the log with its three lines (one "ready:" line naming 22 perk entries) and no error. So the perk entries the game hands to the visitor are the same objects as those in the perk records' lists, which is what the source assumes; run 2 and 3 again after any change to how entries are recognised. Also seen in that run: 70 seconds after the first trigger of rank 3, with a second quest completed at 30 seconds, the boost's effect was still on the player, so a second trigger starts the 60 seconds over (the waits were timed by hand). **6 seen** with the DLL of the draft release (the workflow's build), in a second run that also showed 5 and 8 again on that DLL: a kill of the same creature pays the same after a second trigger as after the first, exactly three times the kill before the perk. **9 seen** with the same DLL: a quest finished in normal play triggered the perk (reported without numbers). **7 and 10 closed without being run** (the owner's decision): 7 rests on the tests of the mark that limits the forcing to the quest XP call and on nothing unusual being reported in play; 10 is not known (whether the Mods menu really makes the game load its data again; F4SE's source shows only that the message can come more than once), and the pages name it as a limit and tell the user to restart. With that the pages say "built for and tested on". All of this is 1.0.0's DLL; 1.0.1's DLL (the workflow's build) passed the log check: started once, its log names the version, "installed" and "ready:" with 22 perk entries, no error. Update this paragraph when the user reports a result.
+The lists and their status paragraphs are in `in-game-checks.md` at the top of the repository, which is not committed (`.gitignore`): one table per mod, each followed by what has been seen and on which build. A fresh clone does not have it; ask the owner for it before saying anything about what was tested. Update a mod's status paragraph there when the user reports a result.

@@ -5,8 +5,8 @@
 #
 # Every file under -Path is searched for each text, as plain text and as UTF-16, letter case aside, and with
 # backslashes and with forward slashes. Without -Text it looks for this machine's own: the repository's folder,
-# the user's profile and temp folders, and the user's name. The release workflow passes the runner's folders
-# instead.
+# the user's profile and temp folders, the user's name and the computer's name (a compiled script records that
+# one too). The release workflow passes the runner's folders instead.
 #
 # -Allow names texts that are meant to be in the files and may hold one of the others: the author's name, which
 # the build writes into the DLL's version record and which usually holds the user's name. They are blanked
@@ -74,7 +74,7 @@ if ($alone.Count -ne 2 -or $name.Count -ne 0 -or $unallowed.Count -ne 2) {
 
 if (-not $Text) {
     $repo = Split-Path -Parent $PSScriptRoot
-    $Text = @($repo, $env:USERPROFILE, $env:TEMP, $env:TMP, $env:USERNAME)
+    $Text = @($repo, $env:USERPROFILE, $env:TEMP, $env:TMP, $env:USERNAME, $env:COMPUTERNAME)
 }
 # Nothing shorter than three characters; then each text with backslashes and with forward slashes.
 $given = @($Text | Where-Object { $_ } | ForEach-Object { $_.TrimEnd('\', '/') } | Where-Object { $_.Length -ge 3 } | Sort-Object -Unique)

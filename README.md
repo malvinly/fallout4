@@ -12,9 +12,19 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 [Read more](quest_savant/README.md) · [Download 1.0.1](https://github.com/malvinly/fallout4/releases/tag/quest_savant-v1.0.1)
 
+## Collectors Glow
+
+Eyes front, soldier! A bobblehead is the size of a coffee mug. A perk magazine is thinner than your excuses. Both sit on cluttered shelves in dark rooms, and you have been marching right past them. That is government-issue morale you are leaving behind, and Uncle Sam does not leave morale behind.
+
+This mod lights them up and puts a marker on each when you come near. One key makes the dead bodies around you glow for a few seconds, so the commie who dropped behind the counter gets found too. Scanning... done! Hoo-ah!
+
+No DLL: a light plugin, a script and nine small textures. It needs F4SE and the Mod Configuration Menu, not the Address Library.
+
+[Read more](collectors_glow/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/collectors_glow-v1.0.0)
+
 ## Install
 
-You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) and the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327), both for your game version.
+You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) for your game version. A mod with a DLL also needs the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) for your game version; each mod's page lists what it needs.
 
 1. Download the mod's zip from [Releases](../../releases).
 2. Install the zip with a mod manager, or open it and drag what is inside into `<game>\Data\`. A plugin DLL ends up in `<game>\Data\F4SE\Plugins\`.
@@ -30,7 +40,9 @@ Remove the mod in your mod manager, or delete its files from `<game>\Data\`. Eac
 
 ## Build
 
-To build the mods yourself you need [XMake](https://xmake.io) 3.0 or later and a C++23 compiler (Visual Studio 2022 or later with the C++ tools).
+Collectors Glow is built another way, with the game's own tools: see its [development.md](collectors_glow/development.md#build).
+
+To build the DLL mods yourself you need [XMake](https://xmake.io) 3.0 or later and a C++23 compiler (Visual Studio 2022 or later with the C++ tools).
 
 ```bat
 git clone --recurse-submodules https://github.com/malvinly/fallout4

@@ -1,0 +1,193 @@
+{
+	"minMcmVersion": 4,
+	"modName": "CollectorsGlow",
+	"displayName": "Collectors Glow",
+	"pluginRequirements": [
+		"CollectorsGlow.esp"
+	],
+	"content": [
+		{
+			"text": "Bobbleheads",
+			"type": "section"
+		},
+		{
+			"id": "bobbleheadHighlight",
+			"text": "Highlight",
+			"type": "switcher",
+			"help": "Gives bobbleheads near you a glow. A change shows within 3 seconds.",
+			"valueOptions": {
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|820"
+			}
+		},
+		{
+			"id": "bobbleheadMarker",
+			"text": "Quest marker",
+			"type": "switcher",
+			"help": "Marks bobbleheads near you on the compass, on screen and on the map. A change shows within 3 seconds.",
+			"valueOptions": {
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|821"
+			}
+		},
+		{
+			"id": "bobbleheadDistance",
+			"text": "Distance (metres)",
+			"type": "slider",
+			"help": "How near one must be. Default 25.",
+			"valueOptions": {
+				"min": 5,
+				"max": 100,
+				"step": 5,
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|822"
+			}
+		},
+		{
+			"id": "bobbleheadColour",
+			"text": "Colour",
+			"type": "dropdown",
+			"help": "The colour of the glow. Default Gold.",
+			"valueOptions": {
+				"options": [
+					"Gold",
+					"Orange",
+					"Red",
+					"Pink",
+					"Purple",
+					"Blue",
+					"Cyan",
+					"Green",
+					"White"
+				],
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|823"
+			}
+		},
+		{
+			"text": "Magazines",
+			"type": "section"
+		},
+		{
+			"id": "magazineHighlight",
+			"text": "Highlight",
+			"type": "switcher",
+			"help": "Gives magazines near you a glow. A change shows within 3 seconds.",
+			"valueOptions": {
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|824"
+			}
+		},
+		{
+			"id": "magazineMarker",
+			"text": "Quest marker",
+			"type": "switcher",
+			"help": "Marks magazines near you on the compass, on screen and on the map. A change shows within 3 seconds.",
+			"valueOptions": {
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|825"
+			}
+		},
+		{
+			"id": "magazineDistance",
+			"text": "Distance (metres)",
+			"type": "slider",
+			"help": "How near one must be. Default 25.",
+			"valueOptions": {
+				"min": 5,
+				"max": 100,
+				"step": 5,
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|826"
+			}
+		},
+		{
+			"id": "magazineColour",
+			"text": "Colour",
+			"type": "dropdown",
+			"help": "The colour of the glow. Default Cyan.",
+			"valueOptions": {
+				"options": [
+					"Gold",
+					"Orange",
+					"Red",
+					"Pink",
+					"Purple",
+					"Blue",
+					"Cyan",
+					"Green",
+					"White"
+				],
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|827"
+			}
+		},
+		{
+			"text": "Bodies",
+			"type": "section"
+		},
+		{
+			"id": "showCorpses",
+			"text": "Show bodies",
+			"type": "hotkey",
+			"help": "Makes dead bodies and ash or goo piles near you glow for a while. Press it with no menu open."
+		},
+		{
+			"id": "corpseDistance",
+			"text": "Distance (metres)",
+			"type": "slider",
+			"help": "How near a body must be. Default 30.",
+			"valueOptions": {
+				"min": 5,
+				"max": 100,
+				"step": 5,
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|828"
+			}
+		},
+		{
+			"id": "corpseColour",
+			"text": "Colour",
+			"type": "dropdown",
+			"help": "The colour of the glow. Default Red.",
+			"valueOptions": {
+				"options": [
+					"Gold",
+					"Orange",
+					"Red",
+					"Pink",
+					"Purple",
+					"Blue",
+					"Cyan",
+					"Green",
+					"White"
+				],
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|829"
+			}
+		},
+		{
+			"id": "corpseSeconds",
+			"text": "Glow lasts (seconds)",
+			"type": "slider",
+			"help": "How long the glow stays before it stops by itself. Default 15.",
+			"valueOptions": {
+				"min": 5,
+				"max": 60,
+				"step": 5,
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|82A"
+			}
+		},
+		{
+			"id": "corpseSkipEmpty",
+			"text": "Skip empty bodies",
+			"type": "switcher",
+			"help": "Leaves out bodies that hold nothing. Ash and goo piles always glow.",
+			"valueOptions": {
+				"sourceType": "GlobalValue",
+				"sourceForm": "CollectorsGlow.esp|82B"
+			}
+		}
+	]
+}
