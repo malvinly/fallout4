@@ -10,7 +10,7 @@
 # GitHub. Install the draft's zip and run the mod's in-game checks on it first;
 # the DLL in it was built here and has not been in a game yet.
 #
-# Two jobs. "build" may only read the repository: it runs the build, which
+# A first job, "route", only looks whether the mod has a DLL (see there). Then two jobs. "build" may only read the repository: it runs the build, which
 # downloads and compiles other people's code (xmake's packages, pinned by
 # xmake-requires.lock), so it gets no token that can write. "release" may
 # write, and runs nothing but the download of the files "build" made and the
@@ -50,7 +50,38 @@ defaults:
     shell: pwsh
 
 jobs:
+  # A mod without a DLL (it has <modid>/src/build.ps1) is built with the game's own tools, which a runner does
+  # not have: tools/release-data-mod.ps1 makes its release on a machine with the game. For its tag this job says
+  # so in a notice and the two jobs below are skipped, so the run does not end as a failure. Any other tag, a
+  # malformed one included, goes on to "build", which checks it and fails with its own message.
+  route:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      dll: ${{ steps.kind.outputs.dll }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: See how the mod is built
+        id: kind
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $cut = $tag.LastIndexOf('-v')
+          $dll = 'true'
+          if ($cut -ge 1) {
+            $modId = $tag.Substring(0, $cut)
+            if ($modId -cmatch '^[A-Za-z0-9_]+$' -and (Test-Path -LiteralPath "$modId/src/build.ps1" -PathType Leaf)) {
+              $dll = 'false'
+              Write-Host "::notice::Tag '$tag': '$modId' has no DLL and is built with the game's own tools. Nothing is built or released here; tools/release-data-mod.ps1 makes its release."
+            }
+          }
+          "dll=$dll" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+
   build:
+    needs: route
+    if: needs.route.outputs.dll == 'true'
     runs-on: windows-latest
     permissions:
       contents: read
@@ -88,7 +119,7 @@ jobs:
             Fail "Tag '$tag': '$version' is not a version of three numbers, such as 1.0.0."
           }
           $buildFile = "$modId/src/xmake.lua"
-          # A mod without a DLL is built with the game's own tools, which a runner does not have.
+          # A mod without a DLL never gets here (job "route"); this stays as a second lock.
           if (Test-Path -LiteralPath "$modId/src/build.ps1" -PathType Leaf) {
             Fail "Tag '$tag': '$modId' is built by its build.ps1, which needs the game. Release it with tools/release-data-mod.ps1 on a machine that has the game."
           }

@@ -75,7 +75,7 @@ pwsh tools\scan-built-files.ps1 -Path collectors_glow\dist -Allow '<author name>
 
 A GitHub runner has no game, so the release workflow cannot build this mod. [`tools/release-data-mod.ps1`](../tools/release-data-mod.ps1) does what the workflow does for a DLL mod, on a machine with the game: it checks the tag out into a folder of its own, builds from that, runs the scan, zips `dist` with the licence, zips the source at the tag, and makes a draft release with both hashes, and each installed file's own, in its notes. The files are built on that machine, not on GitHub. Anyone with the game can build the tag and compare: the plugin, the textures archive and the MCM files come out the same; the script archive differs by its compile time.
 
-Pushing the tag also starts the workflow, which refuses a mod with a `build.ps1` and ends red. That run is expected.
+Pushing the tag also starts the workflow. Its first job sees that the mod has a `build.ps1` and says so in a notice; the build and release jobs are skipped, so nothing is built or released there.
 
 ## Files
 
