@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tests of what runs without the game: the mesh edits, the archive reader, and what a barrel holds and takes
+       over from the stock. They compile the builder's three files that need neither the game nor a library. build.ps1 runs them. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ManwellRifleFixesTest</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\builder\Ba2.cs" />
+    <Compile Include="..\src\builder\Nif.cs" />
+    <Compile Include="..\src\builder\Stock.cs" />
+  </ItemGroup>
+</Project>

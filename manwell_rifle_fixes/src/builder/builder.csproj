@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ManwellRifleFixes</RootNamespace>
+    <AssemblyName>ManwellRifleFixesBuilder</AssemblyName>
+    <!-- The mod's version: the one place it is set. The builder writes it into the plugin; the release script reads this line. -->
+    <Version>1.0.0</Version>
+    <!-- The mod's name, which the release script reads for a mod without a Mod Configuration Menu page. -->
+    <Product>Manwell Rifle Fixes</Product>
+    <!-- The built zip holds meshes made from the Creation's own files, so the release script never uploads it
+         to GitHub: a release there carries the source zip only. -->
+    <GitHubZip>false</GitHubZip>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Fallout4" Version="0.54.4" />
+  </ItemGroup>
+</Project>

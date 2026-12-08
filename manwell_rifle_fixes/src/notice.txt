@@ -1,0 +1,13 @@
+Manwell Rifle Fixes
+
+The plugin holds changed copies of 14 records of the Creation Club's Manwell
+Rifle Set, and the archive holds three of the set's meshes, changed as the
+mod's page describes. Those records and meshes are Bethesda Softworks'
+content. They are here only as a patch for players who own the set, and the
+licence in the file beside this one does not cover them.
+
+That licence (GPL-3.0-or-later) covers the mod's source code, which the
+mod's page links to.
+
+This mod is not affiliated with or endorsed by Bethesda Softworks or
+ZeniMax Media.

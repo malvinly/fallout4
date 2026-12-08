@@ -8,8 +8,9 @@
 # out into, never from the working folder: what is released is what the tag holds.
 #
 # 1. Reads <modid> and <version> from the tag and checks them as the workflow does. <modid>\src must hold a
-#    build.ps1 and a builder\builder.csproj whose one <Version> equals the tag's version, and
-#    <modid>\src\mcm\config.json names the mod ("displayName"), which becomes the release's title.
+#    build.ps1 and a builder\builder.csproj whose one <Version> equals the tag's version. The mod's name, which
+#    becomes the release's title, is "displayName" in <modid>\src\mcm\config.json, or for a mod without a Mod
+#    Configuration Menu page the project's one <Product>.
 # 2. Checks the tag out into a new folder under the temp folder (git worktree) and runs its build.ps1, which
 #    also runs the mod's tests.
 # 3. Searches what was built for this machine's folder, user and computer names (tools\scan-built-files.ps1, the tag's
@@ -18,6 +19,11 @@
 # 5. Zips dist as <modid>-<version>.zip and the tag's files as <modid>-<version>-source.zip (git archive).
 # 6. Makes a draft release with both zips and their SHA-256 in its notes. Nobody sees a draft until it is
 #    published by hand: install its zip and run the mod's in-game checks first.
+#    A mod whose project says <GitHubZip>false</GitHubZip> holds files that must not be uploaded to GitHub (meshes
+#    made from a Creation's own): its draft carries the source zip alone, and the built zip stays in the folder
+#    this script names (build\release, which is not committed), to be uploaded to Nexus Mods by hand. Apart from
+#    that line, a built zip that holds a mesh is refused for GitHub, and so is a source zip that holds a
+#    plugin, an archive or a mesh.
 #
 # -DryRun stops after step 5, leaves both zips in the folder it names, and makes no release. With -DryRun and
 # -WorkingTree the mod is built from the working folder instead of a tag (the tag then only gives the names,
@@ -68,14 +74,27 @@ try {
     $build = Join-Path $src 'build.ps1'
     $project = Join-Path $src 'builder\builder.csproj'
     $page = Join-Path $src 'mcm\config.json'
-    foreach ($file in $build, $project, $page) {
+    foreach ($file in $build, $project) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "'$Tag': there is no $file. This script releases mods built by a build.ps1; a DLL mod is released by the workflow." }
     }
     $versions = [regex]::Matches((Get-Content -LiteralPath $project -Raw), '<Version>([^<]+)</Version>')
     if ($versions.Count -ne 1) { throw "$project must have exactly one <Version>; it has $($versions.Count)." }
     if ($versions[0].Groups[1].Value -cne $version) { throw "$project has version '$($versions[0].Groups[1].Value)', but tag '$Tag' says '$version'." }
-    $name = (Get-Content -LiteralPath $page -Raw | ConvertFrom-Json).displayName
-    if ($name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]*$') { throw "$($page): displayName may hold only letters, digits, spaces, dots, underscores and hyphens." }
+    $projectText = Get-Content -LiteralPath $project -Raw
+    if (Test-Path -LiteralPath $page -PathType Leaf) {
+        $name = (Get-Content -LiteralPath $page -Raw | ConvertFrom-Json).displayName
+        $nameFrom = "$($page): displayName"
+    } else {
+        $products = [regex]::Matches($projectText, '<Product>([^<]+)</Product>')
+        if ($products.Count -ne 1) { throw "'$Tag': there is no $page, so $project must have exactly one <Product> with the mod's name; it has $($products.Count)." }
+        $name = $products[0].Groups[1].Value
+        $nameFrom = "$($project): <Product>"
+    }
+    if ($name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]*$') { throw "$nameFrom may hold only letters, digits, spaces, dots, underscores and hyphens." }
+    # The built zip goes to GitHub unless the project says it must not
+    $zipFlags = [regex]::Matches($projectText, '<GitHubZip>([^<]*)</GitHubZip>')
+    if ($zipFlags.Count -gt 1 -or ($zipFlags.Count -eq 1 -and $zipFlags[0].Groups[1].Value -cne 'false')) { throw "$project may say <GitHubZip>false</GitHubZip> once, or nothing." }
+    $zipToGitHub = $zipFlags.Count -eq 0
     Write-Host "Tag $Tag -> folder '$modId', version '$version', name '$name'"
 
     & $build -GamePath $GamePath
@@ -115,20 +134,50 @@ try {
     $sourcePath = Join-Path $out $sourceName
     if (-not $WorkingTree) {
         Invoke-Git @('archive', '--format=zip', "--output=$sourcePath", "refs/tags/$Tag") | Out-Null
+        # The source zip is uploaded for every mod: it must hold no plugin, archive or mesh, whoever's it is
+        $sourceZip = [IO.Compression.ZipFile]::OpenRead($sourcePath)
+        try { $builtInSource = @($sourceZip.Entries | Where-Object { $_.FullName -match '(?i)\.(nif|ba2|bsa|esp|esl|esm)$' } | ForEach-Object FullName) }
+        finally { $sourceZip.Dispose() }
+        if ($builtInSource) { throw "The source at '$Tag' holds built or game files, which are never committed: $($builtInSource -join ', ')" }
         $sourceHash = (Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant()
         Write-Host "Source zip: $sourcePath, SHA-256 $sourceHash"
     }
 
+    # A second look at what would be uploaded, which does not depend on the project's <GitHubZip> line being
+    # there: a mesh, loose or named in an archive (an archive's list of names is not compressed), is a file of
+    # the game or made from one, and a zip that holds one is never uploaded to GitHub.
+    $gameFiles = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force | Where-Object {
+            $_.Extension -eq '.nif' -or ($_.Extension -eq '.ba2' -and [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($_.FullName)) -match '(?i)\.nif') } | ForEach-Object Name)
+    if ($gameFiles -and $zipToGitHub) {
+        throw "$zipName holds meshes ($($gameFiles -join ', ')) and $project does not say <GitHubZip>false</GitHubZip>. Nothing was uploaded."
+    }
+
     if ($DryRun) {
         Write-Host "Dry run: no release made. The files are in $out"
+        if (-not $zipToGitHub) { Write-Host "A release of this mod puts only the source zip on GitHub; $zipName is for Nexus Mods." }
         return
     }
 
     # 6. The draft
-    $notes = "Built from the source at this tag, on a machine with the game installed (a GitHub runner has none).`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file (the script archive differs from build to build by the compile time the compiler writes into the script):`n$fileHashes"
-    & gh release create $Tag $zipPath $sourcePath --draft --verify-tag --title "$name $version" --notes $notes
-    if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE." }
-    Write-Host 'Draft release made. Install its zip and run the in-game checks before publishing it.'
+    if ($zipToGitHub) {
+        $notes = "Built from the source at this tag, on a machine with the game installed (a GitHub runner has none).`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file (the script archive differs from build to build by the compile time the compiler writes into the script):`n$fileHashes"
+        & gh release create $Tag $zipPath $sourcePath --draft --verify-tag --title "$name $version" --notes $notes
+        if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE." }
+        Write-Host 'Draft release made. Install its zip and run the in-game checks before publishing it.'
+    } else {
+        # The built zip is kept before anything is published about it: a zip cannot be made again with the
+        # same hash, since it holds its files' times.
+        $keep = Join-Path $repo 'build\release'
+        New-Item -ItemType Directory -Force -Path $keep | Out-Null
+        $keptZip = Join-Path $keep $zipName
+        Copy-Item -LiteralPath $zipPath -Destination $keptZip -Force
+        if ((Get-FileHash -LiteralPath $keptZip -Algorithm SHA256).Hash.ToLowerInvariant() -cne $hash) { throw "The copy of $zipName in $keep is not the zip that was built." }
+        $notes = "The source at this tag. The files to install are not on GitHub: ${zipName} holds files made from the game's own, and is published on Nexus Mods only. It was built from this source on a machine with the game installed.`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file:`n$fileHashes"
+        & gh release create $Tag $sourcePath --draft --verify-tag --title "$name $version" --notes $notes
+        if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE. The built zip is in $keptZip." }
+        Write-Host "Draft release made with the source zip alone. The built zip is not uploaded: $keptZip"
+        Write-Host 'Install it and run the in-game checks before publishing the draft or uploading the zip to Nexus Mods.'
+    }
 }
 finally {
     # Cleaning up must not hide what happened above: a failure here is a warning that names what is left behind.
