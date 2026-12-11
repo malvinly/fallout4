@@ -16,7 +16,9 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
 
-This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. Give the order and watch them work. Hoo-ah!
+This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. And do your part on an enemy, and the XP is yours whoever finishes it. Give the order and watch them work. Hoo-ah!
+
+A DLL with a Mod Configuration Menu page of two sliders. It needs F4SE and the Address Library; the menu is optional.
 
 [Read more](get_companion_kill_xp/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/get_companion_kill_xp-v1.0.0)
 

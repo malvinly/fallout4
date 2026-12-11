@@ -2,7 +2,7 @@
 
 A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
 
-This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. Give the order and watch them work. Hoo-ah!
+This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. And do your part on an enemy, and the XP is yours whoever finishes it. Give the order and watch them work. Hoo-ah!
 
 ## What it does
 
