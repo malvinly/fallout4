@@ -18,7 +18,7 @@ A good officer delegates, soldier! But send your squad in alone and the game pay
 
 This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. Give the order and watch them work. Hoo-ah!
 
-[Read more](get_companion_kill_xp/README.md) · Not released yet
+[Read more](get_companion_kill_xp/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/get_companion_kill_xp-v1.0.0)
 
 ## Collectors Glow
 
