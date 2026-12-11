@@ -37,7 +37,7 @@ Other mods that pay XP for kills you did not land often come with one of these p
 
 ## Good to know
 
-- **Built for game version 1.11.240 (Steam).** Not yet tested in the game.
+- **Built for game version 1.11.240 (Steam).** Tested in the game on that version.
 - **Game updates:** built to keep working once F4SE and the Address Library catch up, but no update has tested that yet. If it can't find what it expects, it stands down and kills pay as in the unmodified game. Its checks can't catch every change, and some updates will need a new version.
 - **In and out at any time:** no plugin file, nothing kept in your saves. No discharge papers required.
 - **Who is a follower** is the game's call, not this mod's: whoever carries the game's teammate flag when the kill lands. A dismissed companion does not.
