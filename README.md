@@ -20,7 +20,7 @@ This mod promotes you. Your follower lands the kill, you get the XP. All of it, 
 
 A DLL with a Mod Configuration Menu page of two sliders. It needs F4SE and the Address Library; the menu is optional.
 
-[Read more](get_companion_kill_xp/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/get_companion_kill_xp-v1.0.0)
+[Read more](get_companion_kill_xp/README.md) · [Download 1.1.0](https://github.com/malvinly/fallout4/releases/tag/get_companion_kill_xp-v1.1.0)
 
 ## Collectors Glow
 
