@@ -1,0 +1,39 @@
+{
+	"modName": "GetCompanionKillXP",
+	"displayName": "Get Companion Kill XP",
+	"minMcmVersion": 2,
+	"content": [
+		{
+			"text": "Kill XP",
+			"type": "section"
+		},
+		{
+			"id": "fFollowerKillXPPercent:Main",
+			"text": "Follower kill XP (%)",
+			"type": "slider",
+			"help": "How much of a kill's XP you get when a follower lands the kill and your own damage was below the damage needed. 100 is the full XP, 0 pays nothing.",
+			"valueOptions": {
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"sourceType": "ModSettingFloat"
+			}
+		},
+		{
+			"id": "fDamageNeededPercent:Main",
+			"text": "Damage needed (%)",
+			"type": "slider",
+			"help": "A kill someone else lands pays you its full XP once your own damage reached this much of the enemy's health. The game's own value is 75.",
+			"valueOptions": {
+				"min": 1,
+				"max": 100,
+				"step": 1,
+				"sourceType": "ModSettingFloat"
+			}
+		},
+		{
+			"text": "Your own kills always pay their full XP. A change counts from the next time the game saves or loads.",
+			"type": "text"
+		}
+	]
+}

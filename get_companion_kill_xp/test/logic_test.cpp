@@ -8,12 +8,15 @@
 //
 // Not tested here, because it needs the game: that main.cpp finds the right places in the running game, the
 // arguments of the hooked functions, and that the game pays what the hooks answer. Those are the in-game
-// checks. Also not tested: the order in which main.cpp's Install calls the pieces tested here, which is checked
+// checks. Nor is main.cpp's opening of the settings files (a file it cannot open), and that F4SE sends its two
+// messages when the mod expects them: the in-game checks cover a changed slider and a missing file. Also not tested: the order in which main.cpp's Install calls the pieces tested here, which is checked
 // by reading it.
 #include "../src/logic.h"
 #include "../src/scan.h"
 
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <thread>
 #include <vector>
 
@@ -33,58 +36,135 @@ namespace
 		}
 	}
 
-	// ---- the setting ----
+	// ---- the settings ----
 
-	void TestShare()
+	Percent Share(std::string_view a_text)
 	{
-		Check(ReadShare("").percent == 100.0f && !ReadShare("").found, "an empty file: 100%");
-		Check(ReadShare("; nothing here\n[General]\nOther = 5\n").percent == 100.0f, "a file without the line: 100%");
-		Check(ReadShare("SharePercent = 100\n").percent == 100.0f && ReadShare("SharePercent = 100\n").found, "100 is read");
-		Check(ReadShare("SharePercent=50").percent == 50.0f, "50 is read, without spaces or a line end");
-		Check(ReadShare("; text\r\n\r\nSharePercent = 20\r\n").percent == 20.0f, "Windows line ends and comment lines are passed over");
-		Check(ReadShare("sharepercent = 30").percent == 30.0f, "the name's letter case does not matter");
-		Check(ReadShare("SharePercent = 12.5 ; half of a quarter").percent == 12.5f, "a fraction, and a comment after the value");
-		Check(ReadShare("SharePercent = 0").percent == 0.0f && ReadShare("SharePercent = 0").valid, "0 is a value, not a mistake");
-		Check(ReadShare("SharePercent = 40\nSharePercent = 60").percent == 40.0f, "the first line counts");
-		Check(ReadShare("; SharePercent = 5\nSharePercent = 70").percent == 70.0f, "a commented-out line is not read");
-		Check(ReadShare("MySharePercent = 5").percent == 100.0f && !ReadShare("MySharePercent = 5").found, "a longer name is another name");
+		return ReadPercent(a_text, ShareName, ShareRange);
+	}
 
-		const auto above = ReadShare("SharePercent = 250");
+	void TestSettings()
+	{
+		// one line of one file
+		Check(!Share("").found && !Share("").Usable(), "an empty file has no line");
+		Check(!Share("; nothing here\n[Main]\nfOther = 5\n").found, "nor has a file without the name");
+		Check(Share("fFollowerKillXPPercent=100\n").percent == 100.0f && Share("fFollowerKillXPPercent=100\n").Usable(), "100 is read");
+		Check(Share("[Main]\r\nfFollowerKillXPPercent=50.000000\r\n").percent == 50.0f, "the Mod Configuration Menu's way of writing 50 is read");
+		Check(Share("fFollowerKillXPPercent = 50").percent == 50.0f, "so is 50 with spaces and without a line end");
+		Check(Share("; text\r\n\r\nfFollowerKillXPPercent = 20\r\n").percent == 20.0f, "Windows line ends and comment lines are passed over");
+		Check(Share("ffollowerkillxppercent = 30").percent == 30.0f, "the name's letter case does not matter");
+		Check(Share("fFollowerKillXPPercent = 12.5 ; half of a quarter").percent == 12.5f, "a fraction, and a comment after the value");
+		Check(Share("fFollowerKillXPPercent = 0").percent == 0.0f && Share("fFollowerKillXPPercent = 0").Usable(), "0 is a value, not a mistake");
+		Check(Share("fFollowerKillXPPercent = 40\nfFollowerKillXPPercent = 60").percent == 40.0f, "the first line counts");
+		Check(Share("; fFollowerKillXPPercent = 5\nfFollowerKillXPPercent = 70").percent == 70.0f, "a commented-out line is not read");
+		Check(!Share("MyfFollowerKillXPPercent = 5").found && !Share("fFollowerKillXPPercents = 5").found, "a longer name is another name");
+		Check(!Share("fDamageNeededPercent = 5").found, "the other setting's line is not this one's");
+
+		const auto above = Share("fFollowerKillXPPercent = 250");
 		Check(above.percent == 100.0f && above.clamped && above.valid, "above 100 becomes 100, and says so");
-		const auto below = ReadShare("SharePercent = -5");
+		const auto below = Share("fFollowerKillXPPercent = -5");
 		Check(below.percent == 0.0f && below.clamped, "below 0 becomes 0, and says so");
-		Check(!ReadShare("SharePercent = 100").clamped && !ReadShare("SharePercent = 0").clamped, "0 and 100 themselves are in range");
+		Check(!Share("fFollowerKillXPPercent = 100").clamped && !Share("fFollowerKillXPPercent = 0").clamped, "0 and 100 themselves are in range");
 
-		Check(ReadShare("SharePercent = 50%").percent == 50.0f && ReadShare("SharePercent = 25 %").percent == 25.0f, "a percent sign behind the number is allowed");
-		Check(ReadShare("SharePercent = +25").percent == 25.0f && ReadShare("SharePercent = +25").valid, "so is a plus sign in front");
-		Check(ReadShare("SharePercent = 1e-50").valid == false, "a number too small to hold is not a number here");
+		// the damage needed has its own range: 1 to 100
+		const auto needed = [](std::string_view a_text) { return ReadPercent(a_text, NeededName, NeededRange); };
+		Check(needed("fDamageNeededPercent=1.000000").percent == 1.0f && !needed("fDamageNeededPercent=1").clamped, "a damage needed of 1 is in range");
+		Check(needed("fDamageNeededPercent=0").percent == 1.0f && needed("fDamageNeededPercent=0").clamped, "0 becomes 1, and says so");
+		Check(needed("fDamageNeededPercent=0.5").percent == 1.0f && needed("fDamageNeededPercent=0.5").clamped, "so does a value between 0 and 1");
+		Check(needed("fDamageNeededPercent=75").percent == 75.0f && needed("fDamageNeededPercent=100").percent == 100.0f && !needed("fDamageNeededPercent=100").clamped, "75 and 100 are read");
+		Check(needed("fDamageNeededPercent=101").percent == 100.0f && needed("fDamageNeededPercent=101").clamped, "above 100 becomes 100");
+
+		Check(Share("fFollowerKillXPPercent = 50%").percent == 50.0f && Share("fFollowerKillXPPercent = 25 %").percent == 25.0f, "a percent sign behind the number is allowed");
+		Check(Share("fFollowerKillXPPercent = +25").percent == 25.0f && Share("fFollowerKillXPPercent = +25").valid, "so is a plus sign in front");
+		Check(Share("fFollowerKillXPPercent = 1e-50").valid == false, "a number too small to hold is not a number here");
 
 		// how an editor may have saved the file
-		Check(PlainText("SharePercent = 0") == "SharePercent = 0", "plain text stays as it is");
-		const auto marked = ReadShare(PlainText("\xEF\xBB\xBFSharePercent = 0"));
-		Check(marked.found && marked.percent == 0.0f, "a UTF-8 byte-order mark in front of the line does not hide it");
-		Check(!ReadShare("\xEF\xBB\xBFSharePercent = 0").found, "which it would without PlainText");
+		Check(PlainText("fFollowerKillXPPercent = 0") == "fFollowerKillXPPercent = 0", "plain text stays as it is");
+		const auto marked = Share(PlainText("\xEF\xBB\xBF" "fFollowerKillXPPercent = 0"));
+		Check(marked.Usable() && marked.percent == 0.0f, "a UTF-8 byte-order mark in front of the line does not hide it");
+		Check(!Share("\xEF\xBB\xBF" "fFollowerKillXPPercent = 0").found, "which it would without PlainText");
 		using namespace std::string_view_literals;
-		const auto wide = ReadShare(PlainText("\xFF\xFES\0h\0a\0r\0e\0P\0e\0r\0c\0e\0n\0t\0=\0\x30\0\r\0\n\0"sv));
-		Check(wide.found && wide.valid && wide.percent == 0.0f, "a UTF-16 file is read");
+		const auto wide = ReadPercent(PlainText("\xFF\xFE" "f\0D\0a\0m\0a\0g\0e\0N\0e\0e\0d\0e\0d\0P\0e\0r\0c\0e\0n\0t\0=\0\x37\0\x35\0\r\0\n\0"sv), NeededName, NeededRange);
+		Check(wide.Usable() && wide.percent == 75.0f, "a UTF-16 file is read");
 		Check(PlainText("\xFF\xFE"sv).empty() && PlainText("\xFF\xFE\x41"sv) == "A", "also one that is empty or cut off");
 
-		for (const auto text : { "SharePercent = lots", "SharePercent =", "SharePercent = %", "SharePercent = +", "SharePercent = 50%%", "SharePercent = nan", "SharePercent = inf", "SharePercent = 5 0" }) {
-			const auto share = ReadShare(text);
-			Check(share.found && !share.valid && share.percent == 100.0f, "a value that is not a number: 100%, and says so");
+		for (const auto text : { "fFollowerKillXPPercent = lots", "fFollowerKillXPPercent =", "fFollowerKillXPPercent = %", "fFollowerKillXPPercent = +", "fFollowerKillXPPercent = 50%%", "fFollowerKillXPPercent = nan", "fFollowerKillXPPercent = inf", "fFollowerKillXPPercent = 5 0" }) {
+			const auto share = Share(text);
+			Check(share.found && !share.valid && !share.Usable(), "a value that is not a number is found, and is not usable");
 		}
-		Check(ReadShare("SharePercent = 50").Fraction() == 0.5f, "50% is the fraction 0.5");
+
+		// the two files together
+		constexpr std::string_view shipped{ "[Main]\r\nfFollowerKillXPPercent=100\r\nfDamageNeededPercent=1\r\n" };
+		auto all = ResolveAll("", "");
+		Check(all.share.percent == 100.0f && all.share.source == Source::BuiltIn && all.needed.percent == 1.0f && all.needed.source == Source::BuiltIn, "without either file: 100 and 1, built in");
+		Check(all.share.Fraction() == 1.0f && all.needed.Fraction() == 0.01f, "as fractions 1 and 0.01");
+		all = ResolveAll("", "[Main]\nfFollowerKillXPPercent=80\nfDamageNeededPercent=30\n");
+		Check(all.share.percent == 80.0f && all.share.source == Source::Shipped && all.needed.percent == 30.0f && all.needed.source == Source::Shipped, "without the user's file the shipped file's values count");
+		all = ResolveAll("[Main]\r\nfDamageNeededPercent=75.000000\r\n", shipped);
+		Check(all.needed.percent == 75.0f && all.needed.source == Source::User, "a setting in the user's file counts before the shipped one");
+		Check(all.share.percent == 100.0f && all.share.source == Source::Shipped, "and a setting the user's file lacks falls through to the shipped file by itself");
+		Check(all.needed.Fraction() == 0.75f, "75% is the fraction 0.75, the game's own share exactly");
+		all = ResolveAll("fFollowerKillXPPercent=50\nfDamageNeededPercent=10\n", "fFollowerKillXPPercent=lots\n");
+		Check(all.share.percent == 50.0f && !all.share.invalid && all.needed.percent == 10.0f, "a usable user value hides what the shipped file has, mistakes included");
+		all = ResolveAll("fFollowerKillXPPercent=lots\n", "fFollowerKillXPPercent=60\n");
+		Check(all.share.percent == 60.0f && all.share.source == Source::Shipped && all.share.invalid, "a user value that is not a number is passed over for the shipped one, and says so");
+		Check(!all.needed.invalid && all.needed.source == Source::BuiltIn, "which does not touch the other setting");
+		all = ResolveAll("fDamageNeededPercent=lots\n", "fDamageNeededPercent=\n");
+		Check(all.needed.percent == 1.0f && all.needed.source == Source::BuiltIn && all.needed.invalid, "not a number in both files: the built-in value, and says so");
+		all = ResolveAll("fDamageNeededPercent=0\nfFollowerKillXPPercent=400\n", shipped);
+		Check(all.needed.percent == 1.0f && all.needed.clamped && all.needed.source == Source::User && all.share.percent == 100.0f && all.share.clamped, "a user value out of range is brought into range, and says so");
+		Check(ResolveAll("", "fFollowerKillXPPercent=lots\n").share.invalid && ResolveAll("", "fFollowerKillXPPercent=lots\n").share.source == Source::BuiltIn, "a shipped value that is not a number says so by itself");
+
+		// where the two files are
+		const std::filesystem::path dll{ L"C:\\Game\\Data\\F4SE\\Plugins\\GetCompanionKillXP.dll" };
+		Check(UserSettingsFile(dll) == std::filesystem::path{ L"C:\\Game\\Data\\MCM\\Settings\\GetCompanionKillXP.ini" }, "the menu's file is Data\\MCM\\Settings\\GetCompanionKillXP.ini, from the DLL's place");
+		Check(ShippedSettingsFile(dll) == std::filesystem::path{ L"C:\\Game\\Data\\MCM\\Config\\GetCompanionKillXP\\settings.ini" }, "the defaults are Data\\MCM\\Config\\GetCompanionKillXP\\settings.ini");
+
+		Check(OldSettingsFile(dll) == std::filesystem::path{ L"C:\\Game\\Data\\F4SE\\Plugins\\GetCompanionKillXP.ini" }, "version 1.0.0's file is beside the DLL, named after it");
+
+		// when the settings are read again: F4SE's messages 0 to 10, and one past them
+		for (std::uint32_t message = 0; message <= 11; ++message)
+			Check(ReadsSettingsAgain(message) == (message == 3 || message == 5 || message == 8), "only F4SE's messages 3 (a saved game was loaded), 5 (a game was saved) and 8 (a new game) read the settings again");
+
+		// the files the mod ships, read from the source folder (the test runs from the repository's top folder)
+		const auto fileText = [](const char* a_path) {
+			std::ifstream file(a_path, std::ios::binary);
+			return std::string(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+		};
+		const auto defaults = fileText("get_companion_kill_xp/src/mcm/settings.ini");
+		const auto page = fileText("get_companion_kill_xp/src/mcm/config.json");
+		Check(!defaults.empty() && !page.empty(), "the shipped defaults and the page are found");
+		all = ResolveAll("", defaults);
+		Check(all.share.source == Source::Shipped && all.share.percent == ShareRange.builtIn && !all.share.clamped && !all.share.invalid, "the shipped defaults name the follower share and give it the built-in value");
+		Check(all.needed.source == Source::Shipped && all.needed.percent == NeededRange.builtIn && !all.needed.clamped && !all.needed.invalid, "and the damage needed likewise");
+		// one slider of the page: its id is the DLL's name for the setting, and its ends are the DLL's range
+		const auto slider = [&](std::string_view a_name, const Range& a_range) {
+			const auto id = page.find("\"id\": \"" + std::string(a_name) + ":Main\"");
+			if (id == std::string::npos)
+				return false;
+			const auto block = std::string_view(page).substr(id, page.find('}', id) - id);
+			const auto has = [&](const char* a_key, float a_value) { return block.find("\"" + std::string(a_key) + "\": " + std::to_string(static_cast<int>(a_value)) + ",") != std::string_view::npos; };
+			return has("min", a_range.lowest) && has("max", a_range.highest);
+		};
+		Check(slider(ShareName, ShareRange), "the page's first slider writes the follower share's name, and ends where its range ends");
+		Check(slider(NeededName, NeededRange), "the second writes the damage needed's name, and ends where its range ends");
+		Check(!slider(NeededName, ShareRange) && !slider("fOther", ShareRange), "a slider with other ends, or another name, is not taken for one of them");
+		std::string menuName;
+		for (const auto letter : MenuName)
+			menuName.push_back(static_cast<char>(letter));
+		Check(page.find("\"modName\": \"" + menuName + "\"") != std::string::npos, "the page's mod name is the one the two files' places are built from");
+		Check(!ResolveAll("", "fDamageNeededPercent=0\n").share.clamped && ResolveAll("", "fDamageNeededPercent=0\n").needed.clamped, "so is a shipped one, for its own setting only");
 	}
 
 	// ---- the hooks ----
 
-	// What the game's damage test answers in a made-up death, and how often it was asked.
+	// A made-up death of a victim with 100 health.
 	struct Death
 	{
 		bool  follower{ false };  // the killer is a follower
 		bool  byPlayer{ false };  // the player dealt the kill: the game does not ask its damage test
-		float tracked{ 0.0f };    // the damage the game tracked on the victim
-		bool  testPasses{ false };
+		float tracked{ 0.0f };    // the damage the game tracked on the victim: the player's own
+		float needed{ 0.75f };    // the share of the health that damage has to reach, as a fraction
 		float share{ 1.0f };
 	};
 
@@ -92,13 +172,13 @@ namespace
 	{
 		bool  paid{ false };
 		float experience{ 0.0f };
-		int   testCalls{ 0 };
 		int   experienceCalls{ 0 };
 		bool  scaled{ false };
 		int   deathCalls{ 0 };
 	};
 
 	constexpr float FullXP{ 40.0f };
+	constexpr float Health{ 100.0f };
 
 	// The game's death function as far as this mod is concerned, with the "no tracked damage" branch removed:
 	// unless the player dealt the kill it asks the damage test, and if XP is to be paid it works the XP out.
@@ -109,10 +189,7 @@ namespace
 			[&] { return a_death.follower; },
 			[&] {
 				++outcome.deathCalls;
-				outcome.paid = a_death.byPlayer || PaysExperience(a_death.tracked, 100.0f, a_death.share, [&](float, float) {
-					++outcome.testCalls;
-					return a_death.testPasses;
-				});
+				outcome.paid = a_death.byPlayer || PaysExperience(a_death.tracked, Health, a_death.needed, a_death.share);
 				if (outcome.paid) {
 					outcome.experience = KillExperience(a_death.share, outcome.scaled, [&] {
 						++outcome.experienceCalls;
@@ -132,38 +209,61 @@ namespace
 	{
 		Check(Idle(), "at rest nothing is noted");
 
-		// The game's own cases stay the game's.
+		// The player's own kills are the game's.
 		auto outcome = Die({ .byPlayer = true });
-		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled && outcome.testCalls == 0, "the player's own kill: full XP, not scaled");
+		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "the player's own kill: full XP, not scaled");
 		outcome = Die({ .follower = true, .byPlayer = true, .share = 0.2f });
 		Check(outcome.experience == FullXP && !outcome.scaled, "a kill credited to the player is never scaled, whatever is noted");
-		outcome = Die({ .follower = true, .tracked = 80.0f, .testPasses = true, .share = 0.2f });
-		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "a follower's kill the game's test passes: full XP, not scaled");
-		outcome = Die({ .tracked = 80.0f, .testPasses = true, .share = 0.2f });
-		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "a stranger's kill the game's test passes: full XP, not scaled");
-		outcome = Die({ .tracked = 10.0f, .testPasses = false });
-		Check(!outcome.paid && outcome.experienceCalls == 0 && outcome.testCalls == 1, "a stranger's kill the game's test refuses: no XP");
-		outcome = Die({ .tracked = 0.0f, .testPasses = true });
-		Check(!outcome.paid && outcome.testCalls == 0, "a stranger's kill with no tracked damage: no XP, and the test is not asked, as the removed branch had it");
-		outcome = Die({ .tracked = -1.0f, .testPasses = true });
-		Check(!outcome.paid && outcome.testCalls == 0, "negative tracked damage counts as none");
-		outcome = Die({ .tracked = std::nanf(""), .testPasses = true });
-		Check(!outcome.paid && outcome.testCalls == 0, "tracked damage that is not a number counts as none");
 
-		// What the mod adds.
+		// The damage test at the game's own share, 75%.
+		outcome = Die({ .follower = true, .tracked = 80.0f, .share = 0.2f });
+		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "a follower's kill the damage test passes: full XP, not scaled");
+		outcome = Die({ .tracked = 80.0f, .share = 0.2f });
+		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "a stranger's kill the damage test passes: full XP, not scaled");
+		outcome = Die({ .tracked = 10.0f });
+		Check(!outcome.paid && outcome.experienceCalls == 0, "a stranger's kill the damage test refuses: no XP");
+		Check(Die({ .tracked = 75.0f }).paid && !Die({ .tracked = 74.9f }).paid, "at 75% the test passes from 75 damage on 100 health, not below");
+
+		// The damage test at this mod's setting.
+		Check(Die({ .tracked = 1.0f, .needed = 0.01f }).paid && Die({ .tracked = 1.0f, .needed = 0.01f }).experience == FullXP, "at 1% a stranger's kill pays in full from 1 damage on 100 health");
+		Check(!Die({ .tracked = 0.99f, .needed = 0.01f }).paid, "and not below");
+		Check(Die({ .tracked = 100.0f, .needed = 1.0f }).paid && !Die({ .tracked = 99.9f, .needed = 1.0f }).paid, "at 100% only damage of the whole health passes");
+		outcome = Die({ .follower = true, .tracked = 1.0f, .needed = 0.01f, .share = 0.2f });
+		Check(outcome.experience == FullXP && !outcome.scaled, "a follower's kill that passes at 1% is paid in full, not at the follower share");
+		outcome = Die({ .follower = true, .tracked = 0.5f, .needed = 0.01f, .share = 0.2f });
+		Check(outcome.experience == FullXP * 0.2f && outcome.scaled, "one that stays below 1% is paid at the follower share");
+
+		// Until the mod is installed, hook 2 decides as the game: its test, and nothing without tracked damage.
+		int asked{ 0 };
+		Check(PaysExperienceUnchanged(80.0f, Health, [&](float a_tracked, float a_health) { ++asked; return a_tracked == 80.0f && a_health == Health; }) && asked == 1, "before the install the game's own test is asked, with what the game passed");
+		Check(!PaysExperienceUnchanged(80.0f, Health, [&](float, float) { ++asked; return false; }) && asked == 2, "and its no is the answer");
+		Check(!PaysExperienceUnchanged(0.0f, Health, [&](float, float) { ++asked; return true; }) && asked == 2, "without tracked damage it is not asked, and the answer is no");
+
+		// No tracked damage is never enough, whatever the setting: the branch this mod removes.
+		outcome = Die({ .tracked = 0.0f, .needed = 0.01f });
+		Check(!outcome.paid, "a stranger's kill with no tracked damage: no XP, as the removed branch had it");
+		Check(!Die({ .tracked = 0.0f, .needed = 0.0f }).paid, "also at a share of 0, which the settings cannot give");
+		Check(!Die({ .tracked = -1.0f, .needed = 0.01f }).paid, "negative tracked damage counts as none");
+		Check(!Die({ .tracked = std::nanf(""), .needed = 0.01f }).paid, "tracked damage that is not a number counts as none");
+		Check(!Die({ .tracked = 50.0f, .needed = std::nanf("") }).paid, "a share that is not a number passes nothing");
+		Check(!PaysExperience(50.0f, std::nanf(""), 0.01f, 1.0f), "nor does a health that is not a number");
+
+		// What the mod adds for followers.
 		outcome = Die({ .follower = true, .tracked = 0.0f });
 		Check(outcome.paid && outcome.experience == FullXP && outcome.scaled, "a follower's kill with no damage of the player's: full XP at 100%");
-		Check(outcome.testCalls == 0 && outcome.experienceCalls == 1 && outcome.deathCalls == 1, "the game's functions each run at most once");
-		outcome = Die({ .follower = true, .tracked = 10.0f, .testPasses = false });
-		Check(outcome.paid && outcome.experience == FullXP && outcome.testCalls == 1, "a follower's kill the game's test refuses: full XP at 100%");
+		Check(outcome.experienceCalls == 1 && outcome.deathCalls == 1, "the game's functions each run once");
+		outcome = Die({ .follower = true, .tracked = 10.0f });
+		Check(outcome.paid && outcome.experience == FullXP && outcome.scaled, "a follower's kill the damage test refuses: full XP at 100%");
 		outcome = Die({ .follower = true, .tracked = 0.0f, .share = 0.2f });
 		Check(outcome.paid && outcome.experience == FullXP * 0.2f && outcome.scaled, "at 20% it pays a fifth");
-		outcome = Die({ .follower = true, .tracked = 10.0f, .testPasses = false, .share = 0.5f });
+		outcome = Die({ .follower = true, .tracked = 10.0f, .share = 0.5f });
 		Check(outcome.experience == FullXP * 0.5f, "at 50% it pays half");
 		outcome = Die({ .follower = true, .tracked = 0.0f, .share = 0.0f });
 		Check(!outcome.paid && outcome.experienceCalls == 0, "at 0% a follower's kill pays nothing, as without the mod");
+		outcome = Die({ .follower = true, .tracked = 80.0f, .share = 0.0f });
+		Check(outcome.paid && outcome.experience == FullXP, "at 0% a follower's kill the damage test passes is still paid in full");
 		outcome = Die({ .follower = true, .tracked = 0.0f, .share = std::nanf("") });
-		Check(!outcome.paid, "a share that is not a number pays nothing");
+		Check(!outcome.paid, "a follower share that is not a number pays nothing");
 		Check(Idle(), "after a death nothing stays noted");
 
 		// The mark does not outlive its kill.
@@ -172,7 +272,7 @@ namespace
 		Check(later == FullXP && !scaled, "XP worked out outside a death is passed on unchanged");
 
 		HandleDeath([] { return true; }, [&] {
-			(void)PaysExperience(0.0f, 100.0f, 0.2f, [](float, float) { return false; });
+			(void)PaysExperience(0.0f, 100.0f, 0.75f, 0.2f);
 			Check(t_state.shared, "a follower's kill let through is marked");
 			scaled = false;
 			const float first = KillExperience(0.2f, scaled, [] { return FullXP; });
@@ -181,7 +281,7 @@ namespace
 		});
 
 		// A let-through kill whose XP is never worked out leaves no mark behind.
-		HandleDeath([] { return true; }, [] { (void)PaysExperience(0.0f, 100.0f, 0.2f, [](float, float) { return false; }); });
+		HandleDeath([] { return true; }, [] { (void)PaysExperience(0.0f, 100.0f, 0.75f, 0.2f); });
 		scaled = false;
 		Check(Idle() && KillExperience(0.2f, scaled, [] { return FullXP; }) == FullXP, "a mark that was not used is dropped with its death");
 
@@ -190,12 +290,12 @@ namespace
 			const auto inner = Die({ .follower = false, .tracked = 0.0f, .share = 0.2f });
 			Check(!inner.paid, "a stranger's kill inside a follower's kill pays nothing");
 			Check(t_state.followerKill, "and the outer death is a follower's kill again afterwards");
-			Check(PaysExperience(0.0f, 100.0f, 0.2f, [](float, float) { return false; }), "which is then let through");
+			Check(PaysExperience(0.0f, 100.0f, 0.75f, 0.2f), "which is then let through");
 		});
 		HandleDeath([] { return false; }, [&] {
 			const auto inner = Die({ .follower = true, .tracked = 0.0f, .share = 0.2f });
 			Check(inner.paid && inner.experience == FullXP * 0.2f, "a follower's kill inside a stranger's kill is paid its share");
-			Check(!PaysExperience(0.0f, 100.0f, 0.2f, [](float, float) { return false; }), "and the outer death still pays nothing");
+			Check(!PaysExperience(0.0f, 100.0f, 0.75f, 0.2f), "and the outer death still pays nothing");
 			scaled = false;
 			Check(KillExperience(0.2f, scaled, [] { return FullXP; }) == FullXP && !scaled, "nor is its XP scaled");
 		});
@@ -206,7 +306,7 @@ namespace
 		// The notes are per thread.
 		HandleDeath([] { return true; }, [] {
 			bool otherPaid{ true };
-			std::thread([&] { otherPaid = PaysExperience(0.0f, 100.0f, 1.0f, [](float, float) { return false; }); }).join();
+			std::thread([&] { otherPaid = PaysExperience(0.0f, 100.0f, 0.75f, 1.0f); }).join();
 			Check(!otherPaid, "a follower's kill on one thread lets nothing through on another");
 		});
 		Check(Idle(), "at rest again nothing is noted");
@@ -549,13 +649,13 @@ namespace
 
 int main()
 {
-	TestShare();
+	TestSettings();
 	TestHooks();
 	TestScan();
 	TestWrites();
 
 	// The number of checks is pinned, so that a group of them cannot go missing unnoticed. Change it with the tests.
-	constexpr int expected{ 149 };
+	constexpr int expected{ 203 };
 	if (g_checks != expected) {
 		std::printf("FAIL  %d checks ran, %d are expected\n", g_checks, expected);
 		++g_failed;

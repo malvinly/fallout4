@@ -6,22 +6,38 @@ This mod promotes you. Your follower lands the kill, you get the XP. All of it, 
 
 [list]
 [*][b]A follower's kill pays you.[/b] Your companion, Dogmeat, anyone the game currently counts as your teammate. No damage from you required.[/*]
-[*][b]The share is yours to set.[/b] [font=Courier New]SharePercent[/font] in [font=Courier New]GetCompanionKillXP.ini[/font], 0 to 100. It ships at 100: the full XP.[/*]
+[*][b]The follower share is yours to set.[/b] "Follower kill XP", 0 to 100. It ships at 100: the full XP.[/*]
+[*][b]A kill by anyone else pays you once you have done your part.[/b] The game wants 75% of the enemy's health in damage from you before someone else's kill pays. "Damage needed" sets that number, 1 to 100. It ships at 1.[/*]
 [*][b]Your own kills: untouched.[/b] Full XP, as always.[/*]
-[*][b]Kills the game already pays you for: untouched.[/b] If the game's damage test passes, you get the full XP, whatever the share says.[/*]
-[*][b]Everyone else's kills: untouched.[/b] A kill by someone who is not your teammate still has to pass the game's test.[/*]
 [*][b]One kill, one payment.[/b] The game pays through its own code, once. This mod never pays anything itself.[/*]
+[*][b]Two sliders in the Mod Configuration Menu.[/b] A change counts from the next time the game saves or loads, no restart.[/*]
 [/list]
+
+[size=5][b]Who gets the XP[/b][/size]
+
+Two things decide it: how much damage you did yourself, and who lands the kill. Damage by followers and by anyone else never counts for anything.
+
+[list]
+[*]Your own damage: any. Who lands the kill: You. XP: [b]full[/b].[/*]
+[*]Your own damage: at least "Damage needed". Who lands the kill: A follower. XP: [b]full[/b].[/*]
+[*]Your own damage: at least "Damage needed". Who lands the kill: Anyone else. XP: [b]full[/b].[/*]
+[*]Your own damage: less, or none. Who lands the kill: A follower. XP: [b]"Follower kill XP" percent of it[/b].[/*]
+[*]Your own damage: less, or none. Who lands the kill: Anyone else. XP: [b]none[/b].[/*]
+[/list]
+
+"Anyone else" is a settler, a turret, a dismissed companion, or two enemies fighting each other. So a follower who does nearly all the damage earns you nothing if a settler lands the kill and you never touched the target.
+
+With the sliders as shipped (100 and 1): do 1% of an enemy's health in damage and its kill pays in full whoever lands it, and a follower's kill pays in full without any damage from you. Set "Damage needed" to 75 and kills by anyone else pay as in the unmodified game.
 
 [size=5][b]How it differs from other mods[/b][/size]
 
 Other mods that pay XP for kills you did not land often come with one of these problems. This one does not:
 
 [list]
-[*][b]Only your followers count.[/b] A turret, a settler or two enemies fighting each other earn you nothing extra, however close they die.[/*]
-[*][b]No hit required.[/b] You never have to touch the target, and nothing hidden is cast on NPCs in your name.[/*]
+[*][b]No hit required for a follower's kill.[/b] You never have to touch the target, and nothing hidden is cast on NPCs in your name.[/*]
+[*][b]No XP for kills you had no part in.[/b] A turret, a settler or two enemies fighting each other earn you nothing unless you damaged the target yourself, however close they die.[/*]
 [*][b]No double pay.[/b] The game pays each kill once. Your own kills never pay extra.[/*]
-[*][b]You set the share.[/b] One line in a text file, 0 to 100.[/*]
+[*][b]You set both numbers.[/b] Two sliders, or two lines in a text file.[/*]
 [*][b]Nothing in your save.[/b] No plugin file, no scripts.[/*]
 [/list]
 
@@ -30,27 +46,35 @@ Other mods that pay XP for kills you did not land often come with one of these p
 [list]
 [*][url=https://f4se.silverlock.org/]F4SE[/url], for your game version.[/*]
 [*][url=https://www.nexusmods.com/fallout4/mods/47327]Address Library for F4SE Plugins[/url], for your game version. Without it, or with one that lacks an entry this mod asks for, the game shows an error message and closes.[/*]
+[*]Optional: [url=https://www.nexusmods.com/fallout4/mods/21497]Mod Configuration Menu[/url], for the two sliders. Without it the mod runs with its shipped settings, and you can still change them in a text file (see "Good to know").[/*]
 [/list]
 
 [size=5][b]Install[/b][/size]
 
 [list=1]
 [*]Download the zip from the Files tab.[/*]
-[*]Install it with a mod manager, or drag the zip's [font=Courier New]F4SE[/font] folder into [font=Courier New]<game>\Data\[/font] (the game's install folder), so you end up with [font=Courier New]<game>\Data\F4SE\Plugins\GetCompanionKillXP.dll[/font] and [font=Courier New]GetCompanionKillXP.ini[/font] beside it.[/*]
-[*]Optional: open [font=Courier New]GetCompanionKillXP.ini[/font] and set [font=Courier New]SharePercent[/font]. It is read when the game starts.[/*]
+[*]Install it with a mod manager, or drag the zip's [font=Courier New]F4SE[/font] and [font=Courier New]MCM[/font] folders into [font=Courier New]<game>\Data\[/font] (the game's install folder), so you end up with [font=Courier New]<game>\Data\F4SE\Plugins\GetCompanionKillXP.dll[/font] and [font=Courier New]<game>\Data\MCM\Config\GetCompanionKillXP\[/font] with two files in it.[/*]
 [*]Start the game through F4SE. Report for duty.[/*]
+[*]Optional: open the pause menu, Mod Config, Get Companion Kill XP, and set the two sliders. A change counts from the next time the game saves (a quicksave, an auto-save, sleeping in Survival) or loads a save.[/*]
 [/list]
+
+[b]Coming from 1.0.0:[/b] [font=Courier New]GetCompanionKillXP.ini[/font] beside the DLL is no longer read. Delete it, and set your share again with the "Follower kill XP" slider. And note the new default: a kill by anyone pays in full once you did 1% of the enemy's health in damage. That goes for a follower's kill too: it then pays in full, not at the follower share. Set "Damage needed" to 75 for the game's own rule, which is what 1.0.0 had.
 
 [size=5][b]Good to know[/b][/size]
 
 [list]
-[*][b]Built for game version 1.11.240 (Steam).[/b] Tested in the game on that version.[/*]
+[*][b]Built for game version 1.11.240 (Steam).[/b][/*]
 [*][b]Game updates:[/b] built to keep working once F4SE and the Address Library catch up, but no update has tested that yet. If it can't find what it expects, it stands down and kills pay as in the unmodified game. Its checks can't catch every change, and some updates will need a new version.[/*]
 [*][b]In and out at any time:[/b] no plugin file, nothing kept in your saves. No discharge papers required.[/*]
 [*][b]Who is a follower[/b] is the game's call, not this mod's: whoever carries the game's teammate flag when the kill lands. A dismissed companion does not.[/*]
-[*][b]A share of 0[/b] pays nothing for those kills, as without the mod.[/*]
+[*][b]"Follower kill XP" at 0[/b] pays nothing for those kills, as without the mod.[/*]
+[*][b]"Damage needed" replaces the game's own number[/b] (the game setting [font=Courier New]fXPDeathRewardHealthThreshold[/font]) for kill XP. Another mod's change to that setting no longer counts for it while this mod runs.[/*]
+[*][b]At a low "Damage needed", strangers work for you.[/b] Damage an enemy enough and a turret, a settler or another enemy that finishes it pays you the full XP. That is what the setting does; raise it if you do not want that.[/*]
+[*][b]"Follower kill XP" below 100 counts only for kills under "Damage needed".[/b] A follower's kill of an enemy you damaged enough pays in full, as anyone's kill of it would.[/*]
+[*][b]Only your own damage counts,[/b] and only as the game tracks it. Damage by your followers is never counted, at any setting.[/*]
+[*][b]Without the Mod Configuration Menu:[/b] make the text file [font=Courier New]<game>\Data\MCM\Settings\GetCompanionKillXP.ini[/font] with a line [font=Courier New][Main][/font] and under it [font=Courier New]fFollowerKillXPPercent=100[/font] and [font=Courier New]fDamageNeededPercent=1[/font], with your numbers. It is the file the menu itself writes. The mod reads it when the game starts, and again whenever the game saves, a save is loaded or a new game is started.[/*]
+[*][b]Mod Organizer 2:[/b] untested. The mod looks for the menu's settings file from where its own DLL is; whether that finds the file under Mod Organizer's virtual folders has not been checked. The log's [font=Courier New]settings:[/font] lines say where each value came from.[/*]
 [*][b]Other F4SE plugins that change how a death is handled:[/b] untested. If one has already taken over the place this mod needs, this mod stands down and its log says so.[/*]
-[*][b]Without the settings file[/b] the share is 100.[/*]
 [/list]
 
 [size=5][b]Source[/b][/size]

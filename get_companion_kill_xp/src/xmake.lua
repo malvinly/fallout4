@@ -3,9 +3,11 @@
 -- Three names are in play, and each drives something else:
 --   get_companion_kill_xp   the mod's folder; the release tag (get_companion_kill_xp-v<version>) and the zip
 --                           are named after it
---   GetCompanionKillXP      the target, and so the DLL's file name and the settings file's
+--   GetCompanionKillXP      the target, and so the DLL's file name; also the mod's name for the Mod
+--                           Configuration Menu (mcm/config.json's modName, MenuName in main.cpp), which
+--                           names the page's folder and the settings file
 --   Get Companion Kill XP   the plugin's name as F4SE and its log file show it, and the release's title
--- The mod's README and docs/get_companion_kill_xp/nexus.bbcode quote the DLL's, the settings file's and the
+-- The mod's README and docs/get_companion_kill_xp/nexus.bbcode quote the DLL's, the settings files' and the
 -- log's names.
 --
 -- The release workflow reads this file with two patterns: keep exactly one set_version line in it (none on the
@@ -14,7 +16,7 @@
 
 target("GetCompanionKillXP", function()
     -- the release workflow reads this version and checks the tag against it
-    set_version("1.0.0")
+    set_version("1.1.0")
 
     -- the F4SE plugin rule of CommonLibF4: a DLL with the plugin's version record
     add_rules("commonlibf4.plugin", {
@@ -29,13 +31,13 @@ target("GetCompanionKillXP", function()
 
     add_files("*.cpp")
 
-    -- Copy the DLL and the settings file into the mod's dist folder, laid out as they sit in the game's Data
-    -- folder. dist is not committed: it is for trying a build in the game, and the release workflow zips it
-    -- after its own build.
+    -- Copy the DLL and the Mod Configuration Menu page with its defaults into the mod's dist folder, laid out
+    -- as they sit in the game's Data folder. dist is not committed: it is for trying a build in the game, and
+    -- the release workflow zips it after its own build.
     after_build(function(target)
-        local plugins = path.join(target:scriptdir(), "..", "dist", "F4SE", "Plugins") .. "/"
-        os.cp(target:targetfile(), plugins)
-        os.cp(path.join(target:scriptdir(), "GetCompanionKillXP.ini"), plugins)
+        local dist = path.join(target:scriptdir(), "..", "dist")
+        os.cp(target:targetfile(), path.join(dist, "F4SE", "Plugins") .. "/")
+        os.cp(path.join(target:scriptdir(), "mcm", "*"), path.join(dist, "MCM", "Config", "GetCompanionKillXP") .. "/")
     end)
 end)
 
@@ -43,5 +45,7 @@ end)
 target("GetCompanionKillXPTest", function()
     set_kind("binary")
     add_files("../test/*.cpp")
-    add_tests("default")  -- xmake test runs it and fails on a non-zero exit code
+    -- it reads the shipped settings.ini and config.json by their paths from the repository's top folder
+    set_rundir("$(projectdir)")
+    add_tests("default", { rundir = os.projectdir() })  -- xmake test runs it and fails on a non-zero exit code
 end)
