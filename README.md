@@ -12,6 +12,14 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 [Read more](quest_savant/README.md) · [Download 1.0.1](https://github.com/malvinly/fallout4/releases/tag/quest_savant-v1.0.1)
 
+## Get Companion Kill XP
+
+A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
+
+This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. Give the order and watch them work. Hoo-ah!
+
+[Read more](get_companion_kill_xp/README.md) · Not released yet
+
 ## Collectors Glow
 
 Eyes front, soldier! A bobblehead is the size of a coffee mug. A perk magazine is thinner than your excuses. Both sit on cluttered shelves in dark rooms, and you have been marching right past them. That is government-issue morale you are leaving behind, and Uncle Sam does not leave morale behind.

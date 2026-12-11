@@ -33,7 +33,7 @@ If `xmake` is not found in a fresh shell, put its install folder on `PATH` first
 xmake f -y -m releasedbg   # configure
 xmake build -y             # build every mod; each DLL is copied into its mod's dist folder
 xmake test                 # run every mod's tests; ends in "100% tests passed, 0 test(s) failed"
-xmake run QuestSavantTest  # one test program directly; prints "<n> checks, 0 failed"
+xmake run QuestSavantTest  # one test program directly; prints "<n> checks, 0 failed" (GetCompanionKillXPTest is the other)
 pwsh tools\scan-built-files.ps1 -Path quest_savant\dist -Allow '<author name>'   # ends in "Nothing found."
 pwsh collectors_glow\src\build.ps1 -GamePath '<game>'   # a mod without a DLL: runs its tests ("50 checks, 0 failed"), then builds its dist folder; scan that folder too
 pwsh manwell_rifle_fixes\src\build.ps1 -GamePath '<game>'   # the same ("66 checks, 0 failed"); needs the Manwell Rifle Set installed; scan its dist folder too

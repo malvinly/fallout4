@@ -1,0 +1,58 @@
+A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
+
+This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. Give the order and watch them work. Hoo-ah!
+
+[size=5][b]What it does[/b][/size]
+
+[list]
+[*][b]A follower's kill pays you.[/b] Your companion, Dogmeat, anyone the game currently counts as your teammate. No damage from you required.[/*]
+[*][b]The share is yours to set.[/b] [font=Courier New]SharePercent[/font] in [font=Courier New]GetCompanionKillXP.ini[/font], 0 to 100. It ships at 100: the full XP.[/*]
+[*][b]Your own kills: untouched.[/b] Full XP, as always.[/*]
+[*][b]Kills the game already pays you for: untouched.[/b] If the game's damage test passes, you get the full XP, whatever the share says.[/*]
+[*][b]Everyone else's kills: untouched.[/b] A kill by someone who is not your teammate still has to pass the game's test.[/*]
+[*][b]One kill, one payment.[/b] The game pays through its own code, once. This mod never pays anything itself.[/*]
+[/list]
+
+[size=5][b]How it differs from other mods[/b][/size]
+
+Other mods that pay XP for kills you did not land often come with one of these problems. This one does not:
+
+[list]
+[*][b]Only your followers count.[/b] A turret, a settler or two enemies fighting each other earn you nothing extra, however close they die.[/*]
+[*][b]No hit required.[/b] You never have to touch the target, and nothing hidden is cast on NPCs in your name.[/*]
+[*][b]No double pay.[/b] The game pays each kill once. Your own kills never pay extra.[/*]
+[*][b]You set the share.[/b] One line in a text file, 0 to 100.[/*]
+[*][b]Nothing in your save.[/b] No plugin file, no scripts.[/*]
+[/list]
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][url=https://f4se.silverlock.org/]F4SE[/url], for your game version.[/*]
+[*][url=https://www.nexusmods.com/fallout4/mods/47327]Address Library for F4SE Plugins[/url], for your game version. Without it, or with one that lacks an entry this mod asks for, the game shows an error message and closes.[/*]
+[/list]
+
+[size=5][b]Install[/b][/size]
+
+[list=1]
+[*]Download the zip from the Files tab.[/*]
+[*]Install it with a mod manager, or drag the zip's [font=Courier New]F4SE[/font] folder into [font=Courier New]<game>\Data\[/font] (the game's install folder), so you end up with [font=Courier New]<game>\Data\F4SE\Plugins\GetCompanionKillXP.dll[/font] and [font=Courier New]GetCompanionKillXP.ini[/font] beside it.[/*]
+[*]Optional: open [font=Courier New]GetCompanionKillXP.ini[/font] and set [font=Courier New]SharePercent[/font]. It is read when the game starts.[/*]
+[*]Start the game through F4SE. Report for duty.[/*]
+[/list]
+
+[size=5][b]Good to know[/b][/size]
+
+[list]
+[*][b]Built for game version 1.11.240 (Steam).[/b] Not yet tested in the game.[/*]
+[*][b]Game updates:[/b] built to keep working once F4SE and the Address Library catch up, but no update has tested that yet. If it can't find what it expects, it stands down and kills pay as in the unmodified game. Its checks can't catch every change, and some updates will need a new version.[/*]
+[*][b]In and out at any time:[/b] no plugin file, nothing kept in your saves. No discharge papers required.[/*]
+[*][b]Who is a follower[/b] is the game's call, not this mod's: whoever carries the game's teammate flag when the kill lands. A dismissed companion does not.[/*]
+[*][b]A share of 0[/b] pays nothing for those kills, as without the mod.[/*]
+[*][b]Other F4SE plugins that change how a death is handled:[/b] untested. If one has already taken over the place this mod needs, this mod stands down and its log says so.[/*]
+[*][b]Without the settings file[/b] the share is 100.[/*]
+[/list]
+
+[size=5][b]Source[/b][/size]
+
+The source code is on [url=https://github.com/malvinly/fallout4]GitHub[/url], under GPL-3.0-or-later. Each release there is built from the tagged source. Classified documents are not required reading.
