@@ -16,7 +16,7 @@
 
 target("GetCompanionKillXP", function()
     -- the release workflow reads this version and checks the tag against it
-    set_version("1.1.0")
+    set_version("1.1.1")
 
     -- the F4SE plugin rule of CommonLibF4: a DLL with the plugin's version record
     add_rules("commonlibf4.plugin", {

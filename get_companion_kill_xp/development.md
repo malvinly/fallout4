@@ -44,7 +44,7 @@ Each is taken, by itself, from the first of these that has a usable line for it:
 
 The files are read when the game starts, before any hook is written. After the hooks are in, they are read again each time F4SE sends one of three messages: `kMessage_PostSaveGame`, which F4SE's source sends when the game's function that saves a game has returned; `kMessage_PostLoadGame`, sent when the game's loading of a saved game has returned, whether it worked or not; and `kMessage_NewGame`, sent after a new game is created. So a setting changed in the menu counts from the next save, load or new game, and not before. Which of the game's saves go through that one function was not read: a save F4SE writes its own co-save for does. That reading calls nothing of the game. The hooks read the two numbers it stores and nothing else; each number is stored whole, but the two are not stored together, so a kill handled in the instant of a reading can see the new value of one and the old of the other. If a file cannot be opened at that moment, the settings stay as they were, and the log says so the first time. If F4SE does not accept the mod's message listener, the log says so, and a changed setting counts from the next start of the game. Only the first 64 KiB of a file are read.
 
-Not read by 1.1.0: `GetCompanionKillXP.ini` beside the DLL, which 1.0.0 used for its one setting `SharePercent`. When that file is there, the log says so once, as a warning, at the start.
+Not read since 1.1.0: `GetCompanionKillXP.ini` beside the DLL, which 1.0.0 used for its one setting `SharePercent`. When that file is there, the log says so once, as a warning, at the start.
 
 ## Game updates and what the checks cover
 

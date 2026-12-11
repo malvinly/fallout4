@@ -11,7 +11,7 @@
 			"id": "fFollowerKillXPPercent:Main",
 			"text": "Follower kill XP (%)",
 			"type": "slider",
-			"help": "What a follower's kill pays when your damage is under Damage needed, even zero.",
+			"help": "XP you get from a follower's kill when you dealt little or no damage.",
 			"valueOptions": {
 				"min": 0,
 				"max": 100,
@@ -23,7 +23,7 @@
 			"id": "fDamageNeededPercent:Main",
 			"text": "Damage needed (%)",
 			"type": "slider",
-			"help": "Do this much of an enemy's health and anyone's kill pays in full. Game default: 75.",
+			"help": "Deal this much of an enemy's health to get full XP no matter who kills it. Game default: 75.",
 			"valueOptions": {
 				"min": 1,
 				"max": 100,
@@ -32,7 +32,7 @@
 			}
 		},
 		{
-			"text": "Your own kills always pay in full. Changes apply on the next save or load.",
+			"text": "Your own kills always give full XP. Changes apply on the next save or load.",
 			"type": "text"
 		}
 	]
