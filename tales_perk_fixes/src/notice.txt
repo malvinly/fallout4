@@ -1,0 +1,14 @@
+Tales from the Commonwealth Perk Fixes
+
+The plugin holds changed copies of two records of Tales from the
+Commonwealth by Kris Takahashi: the perks Perfect Weapon and Fox Hunting,
+each with one number changed as the mod's page describes. Those records are
+Kris Takahashi's work. They are here only as a patch for players who have
+Tales from the Commonwealth installed, and the licence in the file beside
+this one does not cover them.
+
+That licence (GPL-3.0-or-later) covers the mod's source code, which the
+mod's page links to.
+
+This mod is not affiliated with or endorsed by Kris Takahashi,
+Bethesda Softworks or ZeniMax Media.

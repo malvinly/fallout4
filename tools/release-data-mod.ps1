@@ -20,10 +20,11 @@
 # 6. Makes a draft release with both zips and their SHA-256 in its notes. Nobody sees a draft until it is
 #    published by hand: install its zip and run the mod's in-game checks first.
 #    A mod whose project says <GitHubZip>false</GitHubZip> holds files that must not be uploaded to GitHub (meshes
-#    made from a Creation's own): its draft carries the source zip alone, and the built zip stays in the folder
+#    made from a Creation's own, or changed records of another author's mod): its draft carries the source zip alone, and the built zip stays in the folder
 #    this script names (build\release, which is not committed), to be uploaded to Nexus Mods by hand. Apart from
-#    that line, a built zip that holds a mesh is refused for GitHub, and so is a source zip that holds a
-#    plugin, an archive or a mesh.
+#    that line, a built zip that holds a mesh is refused for GitHub, and so is a built zip with a plugin that
+#    names a master other than the game's own (Fallout4.esm and the DLC): such a plugin patches someone else's
+#    content. A source zip that holds a plugin, an archive or a mesh is refused too.
 #
 # -DryRun stops after step 5, leaves both zips in the folder it names, and makes no release. With -DryRun and
 # -WorkingTree the mod is built from the working folder instead of a tag (the tag then only gives the names,
@@ -151,6 +152,28 @@ try {
     if ($gameFiles -and $zipToGitHub) {
         throw "$zipName holds meshes ($($gameFiles -join ', ')) and $project does not say <GitHubZip>false</GitHubZip>. Nothing was uploaded."
     }
+    # The same for a plugin that patches someone else's content: one that names a master other than the game's
+    # own. Its records are copies of that master's, and a zip that holds them is never uploaded to GitHub either.
+    # (A Creation counts as someone else's here: its records are no more ours to upload than a mod author's.)
+    $gameMasters = 'Fallout4.esm', 'DLCRobot.esm', 'DLCworkshop01.esm', 'DLCCoast.esm', 'DLCworkshop02.esm', 'DLCworkshop03.esm', 'DLCNukaWorld.esm', 'DLCUltraHighResolution.esm'
+    $foreignMasters = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force | Where-Object { $_.Extension -in '.esp', '.esl', '.esm' } | ForEach-Object {
+            $bytes = [IO.File]::ReadAllBytes($_.FullName)
+            if ($bytes.Length -lt 24 -or [Text.Encoding]::ASCII.GetString($bytes, 0, 4) -cne 'TES4') { throw "$($_.Name) does not start with a plugin header, so its masters cannot be read." }
+            $at = 24
+            $end = 24 + [BitConverter]::ToUInt32($bytes, 4)
+            if ($end -gt $bytes.Length) { throw "$($_.Name): its header runs past the end of the file." }
+            while ($at + 6 -le $end) {
+                $size = [BitConverter]::ToUInt16($bytes, $at + 4)
+                if ([Text.Encoding]::ASCII.GetString($bytes, $at, 4) -ceq 'MAST') {
+                    $master = [Text.Encoding]::ASCII.GetString($bytes, $at + 6, $size).TrimEnd([char]0)
+                    if ($master -notin $gameMasters) { "$($_.Name) -> $master" }
+                }
+                $at += 6 + $size
+            }
+        })
+    if ($foreignMasters -and $zipToGitHub) {
+        throw "$zipName holds a plugin that patches content that is not the game's own ($($foreignMasters -join ', ')) and $project does not say <GitHubZip>false</GitHubZip>. Nothing was uploaded."
+    }
 
     if ($DryRun) {
         Write-Host "Dry run: no release made. The files are in $out"
@@ -172,7 +195,7 @@ try {
         $keptZip = Join-Path $keep $zipName
         Copy-Item -LiteralPath $zipPath -Destination $keptZip -Force
         if ((Get-FileHash -LiteralPath $keptZip -Algorithm SHA256).Hash.ToLowerInvariant() -cne $hash) { throw "The copy of $zipName in $keep is not the zip that was built." }
-        $notes = "The source at this tag. The files to install are not on GitHub: ${zipName} holds files made from the game's own, and is published on Nexus Mods only. It was built from this source on a machine with the game installed.`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file:`n$fileHashes"
+        $notes = "The source at this tag. The files to install are not on GitHub: ${zipName} holds another author's files, changed, and is published on Nexus Mods only. It was built from this source on a machine with the game installed.`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file:`n$fileHashes"
         & gh release create $Tag $sourcePath --draft --verify-tag --title "$name $version" --notes $notes
         if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE. The built zip is in $keptZip." }
         Write-Host "Draft release made with the source zip alone. The built zip is not uploaded: $keptZip"

@@ -1,0 +1,66 @@
+Fixes two companion perks of [b]Tales from the Commonwealth[/b] that make V.A.T.S. worse when they are meant to make it better.
+
+[size=5][b]What it fixes[/b][/size]
+
+Two perks made every V.A.T.S. attack cost 10% more AP. This mod changes that one number in each, so they give the bonus their texts promise.
+
+[list]
+[*][b]Perfect Weapon[/b] (R4-04). Before: V.A.T.S. attack cost × 1.1: 10% more AP per attack. After: cost × 0.909: about 9% less AP per attack, 10% more attacks per bar.[/*]
+[*][b]Fox Hunting[/b] (Audrey). Before: V.A.T.S. attack cost × 1.1: 10% more AP per attack. After: cost × 0.909: about 9% less AP per attack, 10% more attacks per bar.[/*]
+[/list]
+
+The perks' own texts: "your VATS AP and critical hit damage has increased by 10%" and "you receive 10% more Action Points in VATS".
+
+Nothing else changes. Perfect Weapon keeps its critical damage and Fox Hunting its damage with automatic weapons. Audrey's other perk and Birdie's perk have no such problem.
+
+[size=5][b]Why 0.909[/b][/size]
+
+Both perks multiply the AP cost of a V.A.T.S. attack by 1.1. That is the bug: 1.1 on a cost is a penalty.
+
+The texts promise 10% more AP in V.A.T.S. We read that as 1.1 times as many attacks from a full bar:
+
+[code]
+attacks = AP ÷ cost per attack
+1.1 × attacks = AP ÷ (cost ÷ 1.1)
+1 ÷ 1.1 = 0.909
+[/code]
+
+So the fix multiplies the cost by 0.909. A cost of 0.9 would give 11% more attacks, a little more than the perk promises.
+
+The arithmetic for 210 AP and a 20 AP attack:
+
+[list]
+[*]Without the perk: 20 AP per attack, 10 whole attacks.[/*]
+[*]Perk as shipped (× 1.1): 22 AP per attack, 9 whole attacks.[/*]
+[*]Perk with this fix (× 0.909): 18.2 AP per attack, 11 whole attacks.[/*]
+[/list]
+
+That the perks were meant as a bonus is our reading. It rests on the perks' own texts and on the author's wiki, which lists them as "AP +10%" and "10% more Action Points in VATS".
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][b]Tales from the Commonwealth[/b] ([font=Courier New]3DNPC_FO4.esp[/font]).[/*]
+[/list]
+
+[size=5][b]Install[/b][/size]
+
+[list=1]
+[*]Download the zip from the Files tab.[/*]
+[*]Install it with a mod manager, or drag what is inside the zip into [font=Courier New]<game>\Data\[/font] (the game's install folder), so you end up with [font=Courier New]<game>\Data\Tales from the Commonwealth Perk Fixes.esp[/font].[/*]
+[*]Switch [font=Courier New]Tales from the Commonwealth Perk Fixes.esp[/font] on, after [font=Courier New]3DNPC_FO4.esp[/font]. It is a light plugin: it takes no full plugin slot.[/*]
+[/list]
+
+[size=5][b]Good to know[/b][/size]
+
+[list]
+[*][b]Built for game version 1.11.240 (Steam)[/b] and Tales from the Commonwealth 3.02. Not yet tested in game.[/*]
+[*][b]No scripts.[/b] It only changes one number in each of the two perks.[/*]
+[*][b]Existing saves:[/b] built to work when you already have a perk. Not yet seen.[/*]
+[*][b]Other patches:[/b] if another mod changes these two perks, the one loaded last wins.[/*]
+[*][b]The AP bar does not grow.[/b] Each V.A.T.S. attack costs less, which is where the extra attacks come from. The perk texts are left as they are.[/*]
+[/list]
+
+[size=5][b]Source[/b][/size]
+
+The source code is on [url=https://github.com/malvinly/fallout4]GitHub[/url], under GPL-3.0-or-later. This download also holds two of Tales from the Commonwealth's records, changed as described above. Those are Kris Takahashi's, the licence does not cover them, and they are not on GitHub: the build there makes them from your own copy of the mod.

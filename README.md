@@ -1,6 +1,6 @@
 # Fallout 4 mods
 
-My mods for Fallout 4. Each mod is a folder at the top of this repository, and each is independent of the others. A mod's `src` folder holds its source code and its `test` folder the tests that run without the game. The `docs` folder holds the Nexus descriptions. The files to install are in the zips under [Releases](../../releases), each built from the tagged source; beside each is a zip of that source with CommonLibF4 included. Manwell Rifle Fixes is the exception: its download holds meshes made from the Creation's own, so it is on Nexus Mods only, and only its source is here.
+My mods for Fallout 4. Each mod is a folder at the top of this repository, and each is independent of the others. A mod's `src` folder holds its source code and its `test` folder the tests that run without the game. The `docs` folder holds the Nexus descriptions. The files to install are in the zips under [Releases](../../releases), each built from the tagged source; beside each is a zip of that source with CommonLibF4 included. Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes are the exceptions: their downloads hold another author's files, changed (meshes made from the Creation's own; two records of the mod), so they are on Nexus Mods only, and only their source is here.
 
 They are built for game version 1.11.240 (Steam).
 
@@ -52,13 +52,21 @@ No DLL and no script: a light plugin and three meshes. It needs the Manwell Rifl
 
 [Read more](manwell_rifle_fixes/README.md) · Download on Nexus Mods
 
+## Tales from the Commonwealth Perk Fixes
+
+Fixes two companion perks of Tales from the Commonwealth, Perfect Weapon (R4-04) and Fox Hunting (Audrey). Their texts promise 10% more Action Points in V.A.T.S.; as shipped, every V.A.T.S. attack costs 10% more instead. With the fix each perk gives 10% more V.A.T.S. attacks per bar. Nothing else changes.
+
+No DLL and no script: a light plugin with the two perks. It needs Tales from the Commonwealth and nothing else.
+
+[Read more](tales_perk_fixes/README.md) · Download on Nexus Mods
+
 ## Install
 
-You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) for your game version, except for Manwell Rifle Fixes. A mod with a DLL also needs the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) for your game version; each mod's page lists what it needs.
+You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) for your game version, except for Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes. A mod with a DLL also needs the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) for your game version; each mod's page lists what it needs.
 
-1. Download the mod's zip from [Releases](../../releases) (Manwell Rifle Fixes: from Nexus Mods).
+1. Download the mod's zip from [Releases](../../releases) (Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes: from Nexus Mods).
 2. Install the zip with a mod manager, or open it and drag what is inside into `<game>\Data\`. A plugin DLL ends up in `<game>\Data\F4SE\Plugins\`.
-3. Start the game through F4SE (Manwell Rifle Fixes: start it as you always do).
+3. Start the game through F4SE (the two fix mods: start it as you always do).
 
 `<game>` is the game's install folder. On Steam that is usually `C:\Program Files (x86)\Steam\steamapps\common\Fallout 4`.
 
@@ -70,7 +78,7 @@ Remove the mod in your mod manager, or delete its files from `<game>\Data\`. Eac
 
 ## Build
 
-Collectors Glow and Manwell Rifle Fixes are built another way, with the game's own tools: see [Collectors Glow's](collectors_glow/development.md#build) and [Manwell Rifle Fixes'](manwell_rifle_fixes/development.md#build) development.md.
+The mods without a DLL are built another way, on a machine with the game: see the development.md of [Collectors Glow](collectors_glow/development.md#build), [Companion Recall](companion_recall/development.md#build), [Manwell Rifle Fixes](manwell_rifle_fixes/development.md#build) and [Tales from the Commonwealth Perk Fixes](tales_perk_fixes/development.md#build).
 
 To build the DLL mods yourself you need [XMake](https://xmake.io) 3.0 or later and a C++23 compiler (Visual Studio 2022 or later with the C++ tools).
 
