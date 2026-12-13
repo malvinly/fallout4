@@ -40,7 +40,7 @@ This mod gives you one key. Press it and your followers report to your position,
 
 No DLL: a light plugin and a script. It needs F4SE and the Mod Configuration Menu, not the Address Library. It also reaches Daniel from the Creation "Daniel - The Remnant" and, through her own transponder, Heather Casdin, when they are installed.
 
-[Read more](companion_recall/README.md) · Not released yet
+[Read more](companion_recall/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/companion_recall-v1.0.0)
 
 ## Manwell Rifle Fixes
 
