@@ -6,6 +6,8 @@ Fixes two companion perks of **Tales from the Commonwealth** that make V.A.T.S. 
 
 Two perks made every V.A.T.S. attack cost 10% more AP. This mod changes that one number in each, so they give the bonus their texts promise.
 
+**In short: with the fix, V.A.T.S. attacks cost ~9% less AP.** That is the same as 10% more attacks from a full bar.
+
 | Perk | From | Before | After |
 | --- | --- | --- | --- |
 | **Perfect Weapon** | R4-04 | V.A.T.S. attack cost × 1.1: 10% more AP per attack | cost × 0.909: about 9% less AP per attack, 10% more attacks per bar |
@@ -27,7 +29,7 @@ attacks = AP ÷ cost per attack
 1 ÷ 1.1 = 0.909
 ```
 
-So the fix multiplies the cost by 0.909. A cost of 0.9 would give 11% more attacks, a little more than the perk promises.
+So the fix multiplies the cost by 0.909: each attack costs ~9% less AP (1 − 0.909 = 0.091). A cost of 0.9, a full 10% less, would give 11% more attacks, a little more than the perk promises.
 
 | The arithmetic for 210 AP and a 20 AP attack | Cost per attack | Whole attacks |
 | --- | --- | --- |

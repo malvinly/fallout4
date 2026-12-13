@@ -54,7 +54,7 @@ No DLL and no script: a light plugin and three meshes. It needs the Manwell Rifl
 
 ## Tales from the Commonwealth Perk Fixes
 
-Fixes two companion perks of Tales from the Commonwealth, Perfect Weapon (R4-04) and Fox Hunting (Audrey). Their texts promise 10% more Action Points in V.A.T.S.; as shipped, every V.A.T.S. attack costs 10% more instead. With the fix each perk gives 10% more V.A.T.S. attacks per bar. Nothing else changes.
+Fixes two companion perks of Tales from the Commonwealth, Perfect Weapon (R4-04) and Fox Hunting (Audrey). Their texts promise 10% more Action Points in V.A.T.S.; as shipped, every V.A.T.S. attack costs 10% more instead. With the fix a V.A.T.S. attack costs ~9% less AP, which is 10% more attacks per bar. Nothing else changes.
 
 No DLL and no script: a light plugin with the two perks. It needs Tales from the Commonwealth and nothing else.
 
