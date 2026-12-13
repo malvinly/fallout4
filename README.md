@@ -32,6 +32,16 @@ No DLL: a light plugin, a script and nine small textures. It needs F4SE and the 
 
 [Read more](collectors_glow/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/collectors_glow-v1.0.0)
 
+## Companion Recall
+
+Fall in, soldier! Your companion is stuck behind a door three rooms back. Your dog is guarding a ditch you left an hour ago. An army that cannot keep formation is a parade of stragglers, and Uncle Sam does not wait for stragglers.
+
+This mod gives you one key. Press it and your followers report to your position, on the double. Hoo-ah!
+
+No DLL: a light plugin and a script. It needs F4SE and the Mod Configuration Menu, not the Address Library. It also reaches Daniel from the Creation "Daniel - The Remnant" and, through her own transponder, Heather Casdin, when they are installed.
+
+[Read more](companion_recall/README.md) · Not released yet
+
 ## Manwell Rifle Fixes
 
 Bug fixes for the Creation Club's Manwell Rifle and Manwell Carbine: scopes that did not show, a full stock that showed the short one, a rifle that aimed as if it had no stock, and seven more. Fixes only: no new parts, no recipes, no change to base damage.

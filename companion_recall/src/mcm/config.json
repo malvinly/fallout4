@@ -1,0 +1,20 @@
+{
+	"minMcmVersion": 4,
+	"modName": "CompanionRecall",
+	"displayName": "Companion Recall",
+	"pluginRequirements": [
+		"CompanionRecall.esp"
+	],
+	"content": [
+		{
+			"text": "Key",
+			"type": "section"
+		},
+		{
+			"id": "recallCompanions",
+			"text": "Recall companions",
+			"type": "hotkey",
+			"help": "Brings your companion and Dogmeat to you, waiting or not, and makes them follow. Press it with no menu open."
+		}
+	]
+}

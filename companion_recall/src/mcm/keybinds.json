@@ -1,0 +1,14 @@
+{
+	"modName": "CompanionRecall",
+	"keybinds": [
+		{
+			"id": "recallCompanions",
+			"desc": "Recall companions",
+			"action": {
+				"type": "CallGlobalFunction",
+				"script": "CompanionRecall:MainScript",
+				"function": "RecallFromKey"
+			}
+		}
+	]
+}

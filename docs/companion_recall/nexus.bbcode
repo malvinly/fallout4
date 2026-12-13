@@ -1,0 +1,59 @@
+Fall in, soldier! Your companion is stuck behind a door three rooms back. Your dog is guarding a ditch you left an hour ago. An army that cannot keep formation is a parade of stragglers, and Uncle Sam does not wait for stragglers.
+
+This mod gives you one key. Press it and your followers report to your position, on the double. Hoo-ah!
+
+[size=5][b]What it does[/b][/size]
+
+[list]
+[*][b]One key brings your followers to you.[/b] Your companion and Dogmeat are put on your spot and told to follow.[/*]
+[*][b]Waiting or not.[/b] The key ends a "wait here". It is built to end a "stay" given in command mode too.[/*]
+[*][b]Only followers who are with you.[/b] A companion who is dismissed, dead, or held by a quest that took them off your team is left where they are.[/*]
+[*][b]Companions from other mods[/b] come too when their mod hires them through the game's own follower system ([font=Courier New]FollowersScript.SetCompanion[/font], called as its defaults have it), since they then stand in the same slot as the game's own companions.[/*]
+[*][b]Daniel,[/b] from the Creation "Daniel - The Remnant", is kept by a follower system of his own. The key reaches him there. Without the Creation, nothing is looked for.[/*]
+[*][b]Heather Casdin,[/b] from the mod of that name, is called through her own transponder: the key uses one you carry, with the game's own function for using an item. Her mod's script then runs as on a use from the Pip-Boy and gives the item back. Without her mod, nothing is looked for. See "Heather Casdin" below.[/*]
+[/list]
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][url=https://f4se.silverlock.org/]F4SE[/url], for your game version.[/*]
+[*][url=https://www.nexusmods.com/fallout4/mods/21497]Mod Configuration Menu[/url], for your game version.[/*]
+[/list]
+
+[size=5][b]Install[/b][/size]
+
+[list=1]
+[*]Download the zip from the Files tab.[/*]
+[*]Install it with a mod manager, or drag what is inside the zip into [font=Courier New]<game>\Data\[/font] (the game's install folder), so you end up with [font=Courier New]<game>\Data\CompanionRecall.esp[/font].[/*]
+[*]Switch [font=Courier New]CompanionRecall.esp[/font] on. It is a light plugin: it takes no full plugin slot.[/*]
+[*]Start the game through F4SE. In MCM, open Companion Recall and set a key for "Recall companions". Report for duty.[/*]
+[/list]
+
+[size=5][b]Heather Casdin[/b][/size]
+
+Heather is hired by her own mod and called by its transponder item. The key does not move her itself: it uses the transponder, so her mod's own script runs, with everything that script does.
+
+[list]
+[*][b]You must carry a transponder.[/b] With none in your inventory the key does nothing for her.[/*]
+[*][b]Only while she is hired and not assigned to a settlement.[/b] Used from the Pip-Boy after an ordinary dismissal, her transponder hires Heather again; the key does not use it then, so a dismissed Heather stays dismissed.[/*]
+[*][b]Her mod's rules apply.[/b] As her script is written, a use heals her in full and stops her combat, she lands a few steps from you and not on your spot, and in the Institute she may be refused with her mod's notice.[/*]
+[*][b]One use at a time.[/b] After using the transponder the key does nothing more until it has seen the item leave your inventory and come back. Each wait has a limit: about 1 second for the first, about 5 for the second.[/*]
+[*][b]A favourites slot may clear.[/b] With one transponder carried, your count passes through zero on each press. Whether a favourites slot survives that is not known.[/*]
+[*][b]Read from version 2.7 of her mod.[/b] Another version may keep her records elsewhere; where one is missing, the key leaves her alone.[/*]
+[/list]
+
+[size=5][b]Good to know[/b][/size]
+
+[list]
+[*][b]Built for game version 1.11.240 (Steam).[/b][/*]
+[*][b]Costs nothing between presses.[/b] No timer and no event: the script runs when you press the key and at no other time.[/*]
+[*][b]The key works with no menu open.[/b] Pressed with a menu open, the recall happens when the menu closes, where you stand then.[/*]
+[*][b]Onto your own spot.[/b] A follower is put exactly where you stand, the one place sure to be on your side of every wall.[/*]
+[*][b]Quick presses make one recall.[/b] A second press while a recall runs is dropped. A recall that never reached its end stops blocking the key after 30 seconds.[/*]
+[*][b]No deserting mid-playthrough.[/b] It has a script and a quest, which a save keeps. Don't remove it: clear the key in MCM instead.[/*]
+[*][b]The plugin is light and must stay so.[/b] Don't remove its light flag or merge it into another plugin: the script finds its quest by its ID. That's an order.[/*]
+[/list]
+
+[size=5][b]Source[/b][/size]
+
+The source code is on [url=https://github.com/malvinly/fallout4]GitHub[/url], under GPL-3.0-or-later. Each release there is built from the tagged source. Classified documents are not required reading.
