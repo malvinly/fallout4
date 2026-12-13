@@ -64,9 +64,9 @@ That the perks were meant as a bonus is our reading. It rests on the perks' own 
 
 ## Good to know
 
-- **Built for game version 1.11.240 (Steam)** and Tales from the Commonwealth 3.02. Not yet tested in game.
+- **Tested in game on version 1.11.240 (Steam)** with Tales from the Commonwealth 3.02: a bar that paid for 12 V.A.T.S. attacks paid for 14 with either perk and 15 with both.
 - **No scripts.** It only changes one number in each of the two perks.
-- **Existing saves:** built to work when you already have a perk. Not yet seen.
+- **Existing saves:** expected to work when you already have a perk, as a perk's numbers are understood to be read from the plugin when the game loads. Not tested.
 - **Other patches:** if another mod changes these two perks, the one loaded last wins.
 - **The AP bar does not grow.** Each V.A.T.S. attack costs less, which is where the extra attacks come from. The perk texts are left as they are.
 

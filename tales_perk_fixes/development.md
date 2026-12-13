@@ -2,7 +2,7 @@
 
 For readers of the source. The mod's page is [README.md](README.md).
 
-What is said about the game below was read from `Fallout4.exe` 1.11.240 (Steam) and `Fallout4.esm`; what is said about the mod, from `3DNPC_FO4.esp` of Tales from the Commonwealth 3.02 and from the pages named, in December 2026; or it is marked as inferred or not known. The in-game checks are kept outside the repository. None has been run on a build of this source, so the mod's pages say "built for".
+What is said about the game below was read from `Fallout4.exe` 1.11.240 (Steam) and `Fallout4.esm`; what is said about the mod, from `3DNPC_FO4.esp` of Tales from the Commonwealth 3.02 and from the pages named, in December 2026; or it is marked as inferred or not known. The in-game checks are kept outside the repository. On the files of release 1.0.0's zip, in December 2026, a bar that paid for 12 V.A.T.S. attacks with neither perk paid for 14 with Perfect Weapon, 14 with Fox Hunting and 15 with both; the perks were added by console. Two rows of the table were not run, and the pages name the one a player can meet: a save that already had a perk before the fix was installed. The other is the count with the plugin switched off.
 
 ## The parts
 
@@ -29,11 +29,11 @@ There is no script and no archive.
 
 **The value is a judgment.** The texts speak of more Action Points, not of a cheaper attack, and the perks use the cost. The fix keeps the entry point and writes 1 ÷ 1.1, which pays for 1.1 times as many attacks from the same bar. It leaves the size of the bar alone: the bar on screen does not grow.
 
-**The example on the mod's page is arithmetic,** 210 AP divided by the cost of an attack, rounded down to whole attacks. Whether the game rounds the cost of an attack after the perk's factor was not read, so the counts in the game can differ by one.
+**The example on the mod's page is arithmetic,** 210 AP divided by the cost of an attack, rounded down to whole attacks. Whether the game rounds the cost of an attack after the perk's factor was not read, so the counts in the game can differ by one. The counts seen in game (12, 14, 14 and 15) are what the arithmetic gives for a bar of between 12.73 and 13 attacks: 14 is the whole part of that bar times 1.1, and 15 of that bar times 1.21.
 
-**With both perks** the two factors are expected to multiply, to 1.21 times the attacks. That separate perks' factors on one entry point each apply was not traced in the exe for this entry point.
+**With both perks** the two factors are expected to multiply, to 1.21 times the attacks. That was not traced in the exe. In game both perks counted: 15 attacks with both against 14 with one. That count fits a product of the two; a single count cannot tell a product from another way of combining them.
 
-**A save that already has a perk** is expected to get the fixed value on its next load, on the understanding that the game takes a perk's entries from the plugin and not from the save. That was not read from the exe and has not been seen.
+**A save that already has a perk** is expected to get the fixed value on its next load, on the understanding that the game takes a perk's entries from the plugin and not from the save. That was not read from the exe and was not tested: the in-game counts were made with perks added after the fix was installed.
 
 **Left alone:** each perk's other entry, the texts, how the perks are given, and the mod's other two companion perks (Social Climber, Bird Spotter), which hold no entry on a cost.
 
@@ -75,4 +75,4 @@ The zip installs, under `<game>\Data\`:
 - The tests cover how the entry is recognised, the byte reader and the arithmetic, on made-up entries and files, not on the mod's records: for those the builder checks each perk before it changes it and reads the result back.
 - The arithmetic tests check the numbers on the mod's pages. They say nothing of how the game charges an attack or combines two perks.
 - The builder's read-back covers the two records whole, through the library and byte for byte. It does not read a compressed record or one with an oversized subrecord, and stops on either. It says nothing of what the game makes of the records.
-- What the fix does in the game is covered only by the in-game checks, which have not been run.
+- What the fix does in the game is covered only by the in-game checks: four counts on one bar, one gun and one target. A save that already had a perk was not among them.
