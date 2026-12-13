@@ -4,18 +4,31 @@ Fixes two companion perks of **Tales from the Commonwealth** that make V.A.T.S. 
 
 ## What it fixes
 
-Two perks made every V.A.T.S. attack cost 10% more AP. This mod changes that one number in each, so they give the bonus their texts promise.
+Two companion perks made V.A.T.S. attacks cost **10% more AP**. With this fix they cost **~9% less AP**.
 
-**In short: with the fix, V.A.T.S. attacks cost ~9% less AP.** That is the same as 10% more attacks from a full bar.
-
-| Perk | From | Before | After |
+| Perk | Companion | Before | After |
 | --- | --- | --- | --- |
-| **Perfect Weapon** | R4-04 | V.A.T.S. attack cost × 1.1: 10% more AP per attack | cost × 0.909: about 9% less AP per attack, 10% more attacks per bar |
-| **Fox Hunting** | Audrey | V.A.T.S. attack cost × 1.1: 10% more AP per attack | cost × 0.909: about 9% less AP per attack, 10% more attacks per bar |
+| **Perfect Weapon** | R4-04 | 10% more AP per attack | ~9% less AP per attack |
+| **Fox Hunting** | Audrey | 10% more AP per attack | ~9% less AP per attack |
 
-The perks' own texts: "your VATS AP and critical hit damage has increased by 10%" and "you receive 10% more Action Points in VATS".
+~9% less AP per attack is the same as 10% more attacks from a full bar.
 
 Nothing else changes. Perfect Weapon keeps its critical damage and Fox Hunting its damage with automatic weapons. Audrey's other perk and Birdie's perk have no such problem.
+
+## The proof
+
+**1. What the perks say in game**
+
+- **Perfect Weapon:** "Thanks to your relationship with R4-04, your VATS AP and critical hit damage has increased by 10%."
+- **Fox Hunting:** "Thanks to your relationship with Audrey, you receive 10% more Action Points in VATS and 10% more damage with automatic weapons."
+
+**2. What the perks hold in the mod's plugin** (`3DNPC_FO4.esp`)
+
+- Both: `Mod VATS Attack Action Points · Multiply Value · 1.1`
+
+**3. Why that is a penalty**
+
+- That entry multiplies what a V.A.T.S. attack costs, so 1.1 is 10% more AP per attack.
 
 ## Why 0.909
 

@@ -2,18 +2,37 @@ Fixes two companion perks of [b]Tales from the Commonwealth[/b] that make V.A.T.
 
 [size=5][b]What it fixes[/b][/size]
 
-Two perks made every V.A.T.S. attack cost 10% more AP. This mod changes that one number in each, so they give the bonus their texts promise.
-
-[b]In short: with the fix, V.A.T.S. attacks cost ~9% less AP.[/b] That is the same as 10% more attacks from a full bar.
+Two companion perks made V.A.T.S. attacks cost [b]10% more AP[/b]. With this fix they cost [b]~9% less AP[/b].
 
 [list]
-[*][b]Perfect Weapon[/b] (R4-04). Before: V.A.T.S. attack cost × 1.1: 10% more AP per attack. After: cost × 0.909: about 9% less AP per attack, 10% more attacks per bar.[/*]
-[*][b]Fox Hunting[/b] (Audrey). Before: V.A.T.S. attack cost × 1.1: 10% more AP per attack. After: cost × 0.909: about 9% less AP per attack, 10% more attacks per bar.[/*]
+[*][b]Perfect Weapon[/b] (R4-04). Before: 10% more AP per attack. After: ~9% less AP per attack.[/*]
+[*][b]Fox Hunting[/b] (Audrey). Before: 10% more AP per attack. After: ~9% less AP per attack.[/*]
 [/list]
 
-The perks' own texts: "your VATS AP and critical hit damage has increased by 10%" and "you receive 10% more Action Points in VATS".
+~9% less AP per attack is the same as 10% more attacks from a full bar.
 
 Nothing else changes. Perfect Weapon keeps its critical damage and Fox Hunting its damage with automatic weapons. Audrey's other perk and Birdie's perk have no such problem.
+
+[size=5][b]The proof[/b][/size]
+
+[b]1. What the perks say in game[/b]
+
+[list]
+[*][b]Perfect Weapon:[/b] "Thanks to your relationship with R4-04, your VATS AP and critical hit damage has increased by 10%."[/*]
+[*][b]Fox Hunting:[/b] "Thanks to your relationship with Audrey, you receive 10% more Action Points in VATS and 10% more damage with automatic weapons."[/*]
+[/list]
+
+[b]2. What the perks hold in the mod's plugin[/b] ([font=Courier New]3DNPC_FO4.esp[/font])
+
+[list]
+[*]Both: [font=Courier New]Mod VATS Attack Action Points · Multiply Value · 1.1[/font][/*]
+[/list]
+
+[b]3. Why that is a penalty[/b]
+
+[list]
+[*]That entry multiplies what a V.A.T.S. attack costs, so 1.1 is 10% more AP per attack.[/*]
+[/list]
 
 [size=5][b]Why 0.909[/b][/size]
 
