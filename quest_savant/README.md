@@ -8,7 +8,8 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 - **Rank 1:** quests pay 3x XP.
 - **Rank 2:** 5x XP.
-- **Rank 3:** 5x XP, plus rank 3's 60-second boost (3x XP for kills) on every quest. Game's rule: the perk casts the boost whenever it triggers. While the boost runs, Idiot Savant can't trigger on anything else, so crafting, building, locks and the rest pay plain XP. Another quest restarts the clock.
+- **Rank 3:** 5x XP, and every quest starts rank 3's 60-second boost (3x XP for kills). Game's rule: the perk casts the boost whenever it triggers.
+- **While the boost runs,** Idiot Savant can't trigger on anything else, so crafting, building, locks and the rest pay plain XP. Another quest restarts the clock.
 - **Quests only.** Kills, crafting, building, lockpicking, hacking, speech checks and discoveries roll the dice as always.
 - **No perk, no change.** Without Idiot Savant, you play exactly as before.
 - **The game's own trigger.** The Vault Boy pops up and the perk's own script runs, as on any trigger. Only now it's every quest.

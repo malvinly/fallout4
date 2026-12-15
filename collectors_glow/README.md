@@ -4,10 +4,15 @@ Eyes front, soldier! A bobblehead is the size of a coffee mug. A perk magazine i
 
 This mod lights them up and puts a marker on each when you come near. One key makes the dead bodies around you glow for a few seconds, so the commie who dropped behind the counter gets found too. Scanning... done! Hoo-ah!
 
+![A bobblehead glowing gold in a dark room, with its marker above it](../docs/collectors_glow/images/bobblehead.jpg)
+
+![Before and after pressing the "Show bodies" key: the dead bodies glow red](../docs/collectors_glow/images/bodies-before-after.jpg)
+
 ## What it does
 
 - **Bobbleheads and perk magazines glow** when you are near, in a colour you pick.
-- **A quest marker on each,** on the compass, on screen and on the map. They report as "Bobblehead nearby" and "Magazine nearby" in the Pip-Boy's Miscellaneous list, and you can track or untrack each one separately there. The marker goes when you pick the item up or walk away.
+- **A quest marker on each,** on the compass, on screen and on the map. It goes when you pick the item up or walk away.
+- **In the Pip-Boy's Miscellaneous list** they report as "Bobblehead nearby" and "Magazine nearby". Track or untrack each one separately there.
 - **A key for bodies.** Press it and dead bodies and ash or goo piles near you glow for a set time, then stand down by themselves.
 - **Everything is a setting** in the Mod Configuration Menu (MCM). Your call, soldier:
 
@@ -38,7 +43,7 @@ This mod lights them up and puts a marker on each when you come near. One key ma
 - **Built for and tested on game version 1.11.240 (Steam).**
 - **Cheap to run:** one small search per kind every 3 seconds, and none for a kind you switched off. Bodies are looked for only when you press the key. No wasted motion.
 - **Orders take effect fast.** A change in MCM shows within 3 seconds.
-- **The key works with no menu open.**
+- **Press the key with no menu open.**
 - **Bodies in the loaded area only:** the cells around you. At most 40 bodies per press; the game is asked for the closest.
 - **Ash and goo piles always glow,** looted or not. The "skip empty bodies" switch only covers bodies.
 - **An item at the edge of the distance** is taken at the distance you set and let go at one and a half times that. No flickering in the ranks.

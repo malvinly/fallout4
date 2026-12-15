@@ -4,6 +4,8 @@ Bug fixes for the Creation Club's **Manwell Rifle** and **Manwell Carbine**. Fix
 
 Each fix aims to restore what the set's author intended, in our opinion: it uses the set's own parts and values, or the base game's, and invents nothing. The reasoning is further down.
 
+![Before and after on the Rifle's Short Ported Barrel: the fitted Short Night Vision Scope is missing, then shows](../docs/manwell_rifle_fixes/images/scope-before-after.jpg)
+
 ## What it fixes
 
 **Manwell Rifle**
@@ -25,16 +27,7 @@ Each fix aims to restore what the set's author intended, in our opinion: it uses
 - **NPCs were given .44 ammo for these .308 guns.** Now .308.
 - **Drum Magazine lacked the reload tag** the base game's drum magazines have. Added; no visible change.
 
-## Why we think this matches the author's intent
-
-This is our opinion. It rests on four things:
-
-- **Nothing is invented.** The stock handling comes from the set's own Marksman's Stock. The full stock is the set's own mesh, shipped but never used. The finish is the set's own, made for the Carbine but never attached. The ammo and the reload tag are what the base game's Hunting Rifle and drum magazines use.
-- **Where the set disagrees with itself, we follow the majority.** 24 of its 26 receivers fire one projectile. Six of the Rifle's seven barrels agree on the scope point and the stock's height.
-- **The Lucky stock now matches its description.** Without the two stray entries it is the Marksman's Stock plus 2 Luck, which is all the description claims.
-- **One judgment call: the Rifle's stock.** We gave it the whole Marksman's Stock, costs included. A V.A.T.S. shot costs 20% of the base AP cost more than before, the same as that stock costs on the Carbine. We did not add the stock's weight. The Rifle's base weight is 8 against the Carbine's 5, which we take to already include its built-in stock, so adding it would count the stock twice. The set's files do not say this outright; it is our reading of the numbers.
-
-Not changed: the guns' base damage, the quest, and the two shotgun receivers that cannot be crafted.
+**Not changed:** the guns' base damage, the quest, and the two shotgun receivers that cannot be crafted.
 
 ## Requirements
 
@@ -56,6 +49,15 @@ Not changed: the guns' base damage, the quest, and the two shotgun receivers tha
 - **The finish comes with the Lucky Marksman's Stock.** Move the stock to another Manwell Carbine and the finish goes with it. A Lucky stock you build at a workbench carries it too.
 - **The ammo fix only matters** when an NPC carries one of these guns.
 - **The two guns and twelve changed parts are named and described in English** in every game language.
+
+## Why we think this matches the author's intent
+
+This is our opinion. It rests on four things:
+
+- **Nothing is invented.** The stock handling comes from the set's own Marksman's Stock. The full stock is the set's own mesh, shipped but never used. The finish is the set's own, made for the Carbine but never attached. The ammo and the reload tag are what the base game's Hunting Rifle and drum magazines use.
+- **Where the set disagrees with itself, we follow the majority.** 24 of its 26 receivers fire one projectile. Six of the Rifle's seven barrels agree on the scope point and the stock's height.
+- **The Lucky stock now matches its description.** Without the two stray entries it is the Marksman's Stock plus 2 Luck, which is all the description claims.
+- **One judgment call: the Rifle's stock.** We gave it the whole Marksman's Stock, costs included. A V.A.T.S. shot costs 20% of the base AP cost more than before, the same as that stock costs on the Carbine. We did not add the stock's weight. The Rifle's base weight is 8 against the Carbine's 5, which we take to already include its built-in stock, so adding it would count the stock twice. The set's files do not say this outright; it is our reading of the numbers.
 
 ## For developers
 

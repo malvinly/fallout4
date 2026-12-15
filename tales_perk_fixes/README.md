@@ -1,6 +1,6 @@
 # Tales from the Commonwealth Perk Fixes
 
-Fixes two companion perks of **Tales from the Commonwealth** that make V.A.T.S. worse when they are meant to make it better.
+Fixes two companion perks of **Tales from the Commonwealth** that make V.A.T.S. worse when they are meant to make it better. The proof is further down.
 
 ## What it fixes
 
@@ -14,43 +14,6 @@ Two companion perks made V.A.T.S. attacks cost **10% more AP**. With this fix th
 ~9% less AP per attack is the same as 10% more attacks from a full bar.
 
 Nothing else changes. Perfect Weapon keeps its critical damage and Fox Hunting its damage with automatic weapons. Audrey's other perk and Birdie's perk have no such problem.
-
-## The proof
-
-**1. What the perks say in game**
-
-- **Perfect Weapon:** "Thanks to your relationship with R4-04, your VATS AP and critical hit damage has increased by 10%."
-- **Fox Hunting:** "Thanks to your relationship with Audrey, you receive 10% more Action Points in VATS and 10% more damage with automatic weapons."
-
-**2. What the perks hold in the mod's plugin** (`3DNPC_FO4.esp`)
-
-- Both: `Mod VATS Attack Action Points · Multiply Value · 1.1`
-
-**3. Why that is a penalty**
-
-- That entry multiplies what a V.A.T.S. attack costs, so 1.1 is 10% more AP per attack.
-
-## Why 0.909
-
-Both perks multiply the AP cost of a V.A.T.S. attack by 1.1. That is the bug: 1.1 on a cost is a penalty.
-
-The texts promise 10% more AP in V.A.T.S. We read that as 1.1 times as many attacks from a full bar:
-
-```
-attacks = AP ÷ cost per attack
-1.1 × attacks = AP ÷ (cost ÷ 1.1)
-1 ÷ 1.1 = 0.909
-```
-
-So the fix multiplies the cost by 0.909: each attack costs ~9% less AP (1 − 0.909 = 0.091). A cost of 0.9, a full 10% less, would give 11% more attacks, a little more than the perk promises.
-
-| The arithmetic for 210 AP and a 20 AP attack | Cost per attack | Whole attacks |
-| --- | --- | --- |
-| Without the perk | 20 | 10 |
-| Perk as shipped (× 1.1) | 22 | 9 |
-| Perk with this fix (× 0.909) | 18.2 | 11 |
-
-That the perks were meant as a bonus is our reading. It rests on the perks' own texts and on the author's wiki, which lists them as "AP +10%" and "10% more Action Points in VATS".
 
 ## Requirements
 
@@ -69,6 +32,41 @@ That the perks were meant as a bonus is our reading. It rests on the perks' own 
 - **Existing saves:** expected to work when you already have a perk, as a perk's numbers are understood to be read from the plugin when the game loads. Not tested.
 - **Other patches:** if another mod changes these two perks, the one loaded last wins.
 - **The AP bar does not grow.** Each V.A.T.S. attack costs less, which is where the extra attacks come from. The perk texts are left as they are.
+
+## The proof
+
+**1. What the perks say in game**
+
+- **Perfect Weapon:** "Thanks to your relationship with R4-04, your VATS AP and critical hit damage has increased by 10%."
+- **Fox Hunting:** "Thanks to your relationship with Audrey, you receive 10% more Action Points in VATS and 10% more damage with automatic weapons."
+
+**2. What the perks hold in the mod's plugin** (`3DNPC_FO4.esp`)
+
+- Both: `Mod VATS Attack Action Points · Multiply Value · 1.1`
+
+**3. Why that is a penalty**
+
+- That entry multiplies what a V.A.T.S. attack costs, so 1.1 is 10% more AP per attack.
+
+## Why 0.909
+
+The texts promise 10% more AP in V.A.T.S. We read that as 1.1 times as many attacks from a full bar:
+
+```
+attacks = AP ÷ cost per attack
+1.1 × attacks = AP ÷ (cost ÷ 1.1)
+1 ÷ 1.1 = 0.909
+```
+
+So the fix multiplies the cost by 0.909: each attack costs ~9% less AP (1 − 0.909 = 0.091). A cost of 0.9, a full 10% less, would give 11% more attacks, a little more than the perk promises.
+
+| The arithmetic for 210 AP and a 20 AP attack | Cost per attack | Whole attacks |
+| --- | --- | --- |
+| Without the perk | 20 | 10 |
+| Perk as shipped (× 1.1) | 22 | 9 |
+| Perk with this fix (× 0.909) | 18.2 | 11 |
+
+That the perks were meant as a bonus is our reading. It rests on the perks' own texts and on the author's wiki, which lists them as "AP +10%" and "10% more Action Points in VATS".
 
 ## For developers
 
