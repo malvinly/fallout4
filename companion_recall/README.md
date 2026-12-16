@@ -6,6 +6,8 @@ Fall in, soldier! Your companion is stuck behind a door three rooms back. Your d
 
 This mod gives you one key. Press it and your followers report to your position, on the double. Hoo-ah!
 
+![The mod's page in the Mod Configuration Menu: "Recall companions" set to the Home key](../docs/companion_recall/images/mcm.jpg)
+
 ## What it does
 
 - **One key brings your followers to you.** Your companion and Dogmeat are put on your spot, the one place sure to be on your side of every wall, and told to follow.
