@@ -10,7 +10,7 @@ Listen up, maggot! Idiot Savant is a lottery ticket, not a battle plan. Anything
 
 This mod takes the gamble out of quests. Complete a quest and Idiot Savant triggers on its XP. Every time. No reloading. Hoo-ah!
 
-[Read more](quest_savant/README.md) · [Download 1.0.1](https://github.com/malvinly/fallout4/releases/tag/quest_savant-v1.0.1)
+[Read more](quest_savant/README.md) · [Download 1.0.1](https://github.com/malvinly/fallout4/releases/tag/quest_savant-v1.0.1) · [Nexus Mods](https://www.nexusmods.com/fallout4/mods/112637)
 
 ## Get Companion Kill XP
 
@@ -20,7 +20,7 @@ This mod promotes you. Your follower lands the kill, you get the XP. All of it, 
 
 A DLL with a Mod Configuration Menu page of two sliders. It needs F4SE and the Address Library; the menu is optional.
 
-[Read more](get_companion_kill_xp/README.md) · [Download 1.1.1](https://github.com/malvinly/fallout4/releases/tag/get_companion_kill_xp-v1.1.1)
+[Read more](get_companion_kill_xp/README.md) · [Download 1.1.1](https://github.com/malvinly/fallout4/releases/tag/get_companion_kill_xp-v1.1.1) · [Nexus Mods](https://www.nexusmods.com/fallout4/mods/112669)
 
 ## Collectors Glow
 
@@ -30,7 +30,7 @@ This mod lights them up and puts a marker on each when you come near. One key ma
 
 No DLL: a light plugin, a script and nine small textures. It needs F4SE and the Mod Configuration Menu, not the Address Library.
 
-[Read more](collectors_glow/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/collectors_glow-v1.0.0)
+[Read more](collectors_glow/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/collectors_glow-v1.0.0) · [Nexus Mods](https://www.nexusmods.com/fallout4/mods/112679)
 
 ## Companion Recall
 
@@ -40,7 +40,7 @@ This mod gives you one key. Press it and your followers report to your position,
 
 No DLL: a light plugin and a script. It needs F4SE and the Mod Configuration Menu, not the Address Library. It also reaches Daniel from the Creation "Daniel - The Remnant" and, through her own transponder, Heather Casdin, when they are installed.
 
-[Read more](companion_recall/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/companion_recall-v1.0.0)
+[Read more](companion_recall/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/companion_recall-v1.0.0) · [Nexus Mods](https://www.nexusmods.com/fallout4/mods/112670)
 
 ## Manwell Rifle Fixes
 
@@ -64,7 +64,7 @@ No DLL and no script: a light plugin with the two perks. It needs Tales from the
 
 You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) for your game version, except for Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes. A mod with a DLL also needs the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) for your game version; each mod's page lists what it needs.
 
-1. Download the mod's zip from [Releases](../../releases) (Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes: from Nexus Mods).
+1. Download the mod's zip from [Releases](../../releases) or from its Nexus Mods page, linked above (Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes: from Nexus Mods).
 2. Install the zip with a mod manager, or open it and drag what is inside into `<game>\Data\`. A plugin DLL ends up in `<game>\Data\F4SE\Plugins\`.
 3. Start the game through F4SE (the two fix mods: start it as you always do).
 
