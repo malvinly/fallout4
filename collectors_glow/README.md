@@ -1,5 +1,7 @@
 # Collectors Glow
 
+**For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
+
 Eyes front, soldier! A bobblehead is the size of a coffee mug. A perk magazine is thinner than your excuses. Both sit on cluttered shelves in dark rooms, and you have been marching right past them. That is government-issue morale you are leaving behind, and Uncle Sam does not leave morale behind.
 
 This mod lights them up and puts a marker on each when you come near. One key makes the dead bodies around you glow for a few seconds, so the commie who dropped behind the counter gets found too. Scanning... done! Hoo-ah!
@@ -28,6 +30,7 @@ This mod lights them up and puts a marker on each when you come near. One key ma
 
 ## Requirements
 
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version and tested only on it. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - [F4SE](https://f4se.silverlock.org/), for your game version.
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497), for your game version.
 
@@ -40,7 +43,6 @@ This mod lights them up and puts a marker on each when you come near. One key ma
 
 ## Good to know
 
-- **Built for and tested on game version 1.11.240 (Steam).**
 - **Cheap to run:** one small search per kind every 3 seconds, and none for a kind you switched off. Bodies are looked for only when you press the key. No wasted motion.
 - **Orders take effect fast.** A change in MCM shows within 3 seconds.
 - **Press the key with no menu open.**

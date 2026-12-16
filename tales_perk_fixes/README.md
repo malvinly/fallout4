@@ -1,5 +1,7 @@
 # Tales from the Commonwealth Perk Fixes
 
+**For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
+
 Fixes two companion perks of **Tales from the Commonwealth** that make V.A.T.S. worse when they are meant to make it better. The proof is further down.
 
 ## What it fixes
@@ -17,6 +19,7 @@ Nothing else changes. Perfect Weapon keeps its critical damage and Fox Hunting i
 
 ## Requirements
 
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version and tested only on it. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - **Tales from the Commonwealth** (`3DNPC_FO4.esp`).
 
 ## Install
@@ -27,7 +30,7 @@ Nothing else changes. Perfect Weapon keeps its critical damage and Fox Hunting i
 
 ## Good to know
 
-- **Tested in game on version 1.11.240 (Steam)** with Tales from the Commonwealth 3.02: a bar that paid for 12 V.A.T.S. attacks paid for 14 with either perk and 15 with both.
+- **Tested in game** with Tales from the Commonwealth 3.02: a bar that paid for 12 V.A.T.S. attacks paid for 14 with either perk and 15 with both.
 - **No scripts.** It only changes one number in each of the two perks.
 - **Existing saves:** expected to work when you already have a perk, as a perk's numbers are understood to be read from the plugin when the game loads. Not tested.
 - **Other patches:** if another mod changes these two perks, the one loaded last wins.

@@ -1,5 +1,7 @@
 # Companion Recall
 
+**For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
+
 Fall in, soldier! Your companion is stuck behind a door three rooms back. Your dog is guarding a ditch you left an hour ago. An army that cannot keep formation is a parade of stragglers, and Uncle Sam does not wait for stragglers.
 
 This mod gives you one key. Press it and your followers report to your position, on the double. Hoo-ah!
@@ -16,6 +18,7 @@ This mod gives you one key. Press it and your followers report to your position,
 
 ## Requirements
 
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - [F4SE](https://f4se.silverlock.org/), for your game version.
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497), for your game version.
 
@@ -28,7 +31,6 @@ This mod gives you one key. Press it and your followers report to your position,
 
 ## Good to know
 
-- **Built for game version 1.11.240 (Steam).**
 - **Costs nothing between presses.** No timer and no event: the script runs when you press the key and at no other time.
 - **The key works with no menu open.** Pressed with a menu open, the recall happens when the menu closes, where you stand then.
 - **Quick presses make one recall.** A second press while a recall runs is dropped. A recall that never reached its end stops blocking the key after 30 seconds.

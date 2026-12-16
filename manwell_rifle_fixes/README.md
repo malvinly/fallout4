@@ -1,5 +1,7 @@
 # Manwell Rifle Fixes
 
+**For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
+
 Bug fixes for the Creation Club's **Manwell Rifle** and **Manwell Carbine**. Fixes only: no new parts, no recipes, no change to base damage.
 
 Each fix aims to restore what the set's author intended, in our opinion: it uses the set's own parts and values, or the base game's, and invents nothing. The reasoning is further down.
@@ -31,6 +33,7 @@ Each fix aims to restore what the set's author intended, in our opinion: it uses
 
 ## Requirements
 
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - The Creation Club's **Manwell Rifle Set**.
 
 ## Install
@@ -41,7 +44,7 @@ Each fix aims to restore what the set's author intended, in our opinion: it uses
 
 ## Good to know
 
-- **Built for game version 1.11.240 (Steam)** and the set as downloaded in December 2026. If Bethesda updates the set, these 14 records keep their values until this mod is updated.
+- **Built for the set as downloaded in December 2026.** If Bethesda updates the set, these 14 records keep their values until this mod is updated.
 - **No scripts.** It only changes 14 of the set's records and three of its meshes.
 - **Existing saves:** not yet checked whether a gun you already own picks up a fix before you refit the part.
 - **Other Manwell patches:** if another mod changes the same parts, the one loaded last wins for each part.

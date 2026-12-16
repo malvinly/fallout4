@@ -1,5 +1,7 @@
 # Quest Savant
 
+**For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
+
 Listen up, maggot! Idiot Savant is a lottery ticket, not a battle plan. Anything that pays XP gets a small chance to multiply it. On a kill? A pleasant surprise. On a quest, where it would pay the most at once? The same lousy odds as everywhere else. So you reload a save before every turn-in and fish for the Vault Boy. That is a waste of perfectly good time, and Uncle Sam did not issue you time to waste.
 
 This mod takes the gamble out of quests. Complete a quest and Idiot Savant triggers on its XP. Every time. No reloading. Hoo-ah!
@@ -18,6 +20,7 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 ## Requirements
 
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version and tested only on it. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - [F4SE](https://f4se.silverlock.org/), for your game version.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327), for your game version. Without it, or with one that lacks an entry this mod asks for, the game shows an error message and closes.
 
@@ -29,7 +32,6 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 ## Good to know
 
-- **Built for and tested on game version 1.11.240 (Steam).**
 - **Game updates:** built to keep working once F4SE and the Address Library catch up, but no update has tested that yet. If it can't find what it expects, it stands down and Idiot Savant works as in the unmodified game. Its checks can't catch every change, and some updates will need a new version.
 - **In and out at any time:** no plugin file, nothing kept in your saves. No discharge papers required.
 - **Quest XP handed out by a script** isn't covered. It keeps the normal roll.

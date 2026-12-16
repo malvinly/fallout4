@@ -1,5 +1,7 @@
 # Get Companion Kill XP
 
+**For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
+
 A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
 
 This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. And do your part on an enemy, and the XP is yours whoever finishes it. Give the order and watch them work. Hoo-ah!
@@ -38,6 +40,7 @@ Only your own damage counts, as the game tracks it. Damage by followers or by an
 
 ## Requirements
 
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - [F4SE](https://f4se.silverlock.org/), for your game version.
 - [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327), for your game version. Without it, or with one that lacks an entry this mod asks for, the game shows an error message and closes.
 - Optional: [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497), for the two sliders. Without it the mod runs with its shipped settings, and you can still change them in a text file (see "Good to know").
@@ -53,7 +56,6 @@ Only your own damage counts, as the game tracks it. Damage by followers or by an
 
 ## Good to know
 
-- **Built for game version 1.11.240 (Steam).**
 - **Game updates:** built to keep working once F4SE and the Address Library catch up, but no update has tested that yet. If it can't find what it expects, it stands down and kills pay as in the unmodified game. Its checks can't catch every change, and some updates will need a new version.
 - **In and out at any time:** no plugin file, nothing kept in your saves. No discharge papers required.
 - **At a low "Damage needed", strangers work for you.** Damage an enemy enough and a turret, a settler or another enemy that finishes it pays you the full XP. That is what the setting does; raise it if you do not want that.

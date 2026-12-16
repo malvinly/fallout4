@@ -2,7 +2,7 @@
 
 My mods for Fallout 4. Each mod is a folder at the top of this repository, and each is independent of the others. A mod's `src` folder holds its source code and its `test` folder the tests that run without the game. The `docs` folder holds the Nexus descriptions. The files to install are in the zips under [Releases](../../releases), each built from the tagged source; beside each is a zip of that source with CommonLibF4 included. Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes are the exceptions: their downloads hold another author's files, changed (meshes made from the Creation's own; two records of the mod), so they are on Nexus Mods only, and only their source is here.
 
-They are built for game version 1.11.240 (Steam).
+They are built for game version 1.11.240 (Steam). Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 
 ## Quest Savant
 
