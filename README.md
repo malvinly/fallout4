@@ -50,7 +50,7 @@ Each fix aims to restore what the set's author intended, in our opinion: it uses
 
 No DLL and no script: a light plugin and three meshes. It needs the Manwell Rifle Set and nothing else.
 
-[Read more](manwell_rifle_fixes/README.md) · Download on Nexus Mods
+[Read more](manwell_rifle_fixes/README.md) · [Download on Nexus Mods](https://www.nexusmods.com/fallout4/mods/112680)
 
 ## Tales from the Commonwealth Perk Fixes
 

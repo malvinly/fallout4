@@ -38,7 +38,7 @@ Each fix aims to restore what the set's author intended, in our opinion: it uses
 
 ## Install
 
-1. Download the zip from the Files tab of the mod's page on Nexus Mods.
+1. Download the zip from the Files tab of [the mod's page on Nexus Mods](https://www.nexusmods.com/fallout4/mods/112680).
 2. Install it with a mod manager, or drag what is inside the zip into `<game>\Data\` (the game's install folder), so you end up with `<game>\Data\Manwell Rifle Fixes.esp`.
 3. Switch `Manwell Rifle Fixes.esp` on. It is a light plugin: it takes no full plugin slot.
 
