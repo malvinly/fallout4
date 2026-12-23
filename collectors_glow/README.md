@@ -30,7 +30,7 @@ This mod lights them up and puts a marker on each when you come near. One key ma
 
 ## Requirements
 
-- **Fallout 4 version 1.11.240 (Steam).** Built for this version and tested only on it. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
+- **Fallout 4 version 1.11.240 (Steam).** Built for this version. Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
 - [F4SE](https://f4se.silverlock.org/), for your game version.
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497), for your game version.
 

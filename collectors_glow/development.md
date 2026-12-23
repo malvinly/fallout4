@@ -2,7 +2,7 @@
 
 For readers of the source. The mod's page is [README.md](README.md).
 
-What is said about the game below was read from `Fallout4.esm` 1.11.240 and the game's script sources, or is marked as inferred or not known. The mod's in-game checks, which are kept outside the repository, were run on game version 1.11.240 and passed; what they did not settle is marked as not known where it comes up.
+What is said about the game below was read from `Fallout4.esm` 1.11.240 and the game's script sources, or is marked as inferred or not known. The mod's in-game checks, which are kept outside the repository, were run on version 1.0.0 with game version 1.11.240 and passed. Version 1.0.1 changed which keyword the search for bobbleheads asks for, and they have not been run on it. What they did not settle is marked as not known where it comes up.
 
 ## The parts
 
@@ -17,12 +17,12 @@ What is said about the game below was read from `Fallout4.esm` 1.11.240 and the 
 
 Every 3 seconds the script's one timer runs one look per kind:
 
-1. `FindAllReferencesWithKeyword` around the player: `BobbleheadKeyword` for bobbleheads, `PerkMagKeyword` for magazines, each out to 1.5 times its distance. One search per keyword, never a list of keywords.
+1. `FindAllReferencesWithKeyword` around the player: `FeaturedItem` for bobbleheads, `PerkMagKeyword` for magazines, each out to 1.5 times its distance. One search per keyword, never a list of keywords. The search for bobbleheads does not ask for `BobbleheadKeyword`: another mod can put that one on everyday items such as bottles and toys, and every one of them nearby would be tested on every look.
 2. Items it holds that are no longer returned, are switched off or sit in a container (picked up) lose their shader and leave the quest's reference collection for that kind.
-3. Items returned that it does not hold yet are taken when they carry the kind's second keyword (`FeaturedItem` for a bobblehead; a magazine needs none), do not carry `BlockWorkshopInteractionKeyword` (the copies on stands and racks), are drawn and are within the distance. A taken item gets the shader and joins the collection.
+3. Items returned that it does not hold yet are taken when they carry the kind's second keyword (`BobbleheadKeyword` for a bobblehead; a magazine needs none), do not carry `BlockWorkshopInteractionKeyword` (the copies on stands and racks), are drawn and are within the distance. A taken item gets the shader and joins the collection.
 4. Each kind has a quest of its own with one objective, which points at that kind's collection, so showing it marks every item in it. Two quests because the Pip-Boy tracks and untracks per quest: with both objectives on one quest, clicking either toggled both (seen in game). The magazine quest carries no script; the main quest's script drives both. It is shown again whenever an item joins, so the new item gets its marker.
 
-**Cost.** A kind with highlight and marker both off, and nothing held, returns before any search. A look with nothing near and nothing held returns after the search. The loops run over the items near and held, a handful at most. There is no per-item script and no second timer.
+**Cost.** A kind with highlight and marker both off, and nothing held, returns before any search. A look with nothing near and nothing held returns after the search. The loops run over the items near and held, a handful at most: in the game and its six DLC no placed item with `FeaturedItem` has more than 9 of them, itself included, within the 37.5 m searched at the default distance (counted from the plugins' placed references; what lists and scripts place while playing is not in the count). There is no per-item script and no second timer.
 
 **On load** the next look stops and plays the shader again on every held item: whether a loaded game still shows a shader played before the save is not known, and stop-then-play is right either way. A look that a save caught halfway goes on after the load; the timer started on load waits for it instead of starting a second look beside it.
 

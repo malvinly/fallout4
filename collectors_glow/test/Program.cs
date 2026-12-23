@@ -146,7 +146,17 @@ Check(page.RootElement.GetProperty("content").EnumerateArray().Any(c => c.TryGet
 Check(Matches(script, @"GetFormFromFile\(0x0*([0-9A-Fa-f]+),").SequenceEqual(Matches(builder, @"var mainQuest = new Quest\(Own\(0x([0-9A-Fa-f]+)\)")),
     "the script fetches the main quest by the form ID the builder gives it");
 
-const int Expected = 50;
+// ---- The search for bobbleheads ----
+// Comments cut off, so a line that is commented out does not count.
+string code = System.Text.RegularExpressions.Regex.Replace(script, @"(?m);.*$", "");
+Check(Matches(code, @"ScanKind\(player, Self, Bobbleheads, (\w+, \w+),").SequenceEqual(["FeaturedItem, BobbleheadKeyword"]),
+    "the search for bobbleheads asks for FeaturedItem and tests what it returns for BobbleheadKeyword");
+Check(code.Contains("RefCollectionAlias held, Keyword search, Keyword needed,")
+    && Matches(code, @"FindAllReferencesWithKeyword\((\w+), radius \* KeepFactor\)").SequenceEqual(["search"])
+    && Matches(code, @"If item && .*item\.HasKeyword\((\w+)\) && !item\.").SequenceEqual(["needed"]),
+    "a look searches for the first keyword it is given and tests for the second");
+
+const int Expected = 52;
 if (checks != Expected) { failed++; Console.WriteLine($"FAILED: {checks} checks ran, {Expected} are pinned"); }
 Console.WriteLine($"{checks} checks, {failed} failed");
 return failed == 0 ? 0 : 1;

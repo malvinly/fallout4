@@ -5,9 +5,9 @@ Kept cheap on purpose: one timer; a kind with both switches off and nothing held
 
 Group Keywords
 	Keyword Property BobbleheadKeyword Auto Const Mandatory
-	{Fallout4.esm. The search for bobbleheads asks for this one, the rarer of the two; of what it returns, items with FeaturedItem count.}
+	{Fallout4.esm. Of what the search for bobbleheads returns, items with this one count. The search does not ask for it: another mod can put it on everyday items such as bottles and toys, and each of those nearby would come back on every look.}
 	Keyword Property FeaturedItem Auto Const Mandatory
-	{Fallout4.esm. On the game's bobbleheads beside BobbleheadKeyword, and on its unique weapons, armor and keys.}
+	{Fallout4.esm. The search for bobbleheads asks for this one. The game has it on its bobbleheads and perk magazines, and on unique weapons, armor and keys.}
 	Keyword Property PerkMagKeyword Auto Const Mandatory
 	{Fallout4.esm. The search for magazines asks for this one, and it alone makes an item a perk magazine.}
 	Keyword Property BlockWorkshopInteractionKeyword Auto Const Mandatory
@@ -101,7 +101,7 @@ Event OnTimer(int aiTimerID)
 	Bool again = playAgain
 	playAgain = False
 	Actor player = Game.GetPlayer()
-	shownBobblehead = ScanKind(player, Self, Bobbleheads, BobbleheadKeyword, FeaturedItem, BobbleheadHighlight.GetValue() > 0, BobbleheadMarker.GetValue() > 0, BobbleheadDistance.GetValue(), BobbleheadColour.GetValueInt(), shownBobblehead, again)
+	shownBobblehead = ScanKind(player, Self, Bobbleheads, FeaturedItem, BobbleheadKeyword, BobbleheadHighlight.GetValue() > 0, BobbleheadMarker.GetValue() > 0, BobbleheadDistance.GetValue(), BobbleheadColour.GetValueInt(), shownBobblehead, again)
 	shownMagazine = ScanKind(player, MagazineQuest, Magazines, PerkMagKeyword, PerkMagKeyword, MagazineHighlight.GetValue() > 0, MagazineMarker.GetValue() > 0, MagazineDistance.GetValue(), MagazineColour.GetValueInt(), shownMagazine, again)
 	looking = False
 	StartTimer(ScanSeconds, ScanTimer)
