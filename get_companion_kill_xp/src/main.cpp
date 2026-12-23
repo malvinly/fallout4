@@ -3,14 +3,14 @@
 //
 // Get Companion Kill XP: an F4SE plugin for Fallout 4.
 //
-// When someone other than the player deals a kill, the game pays the kill's XP only if its damage test passes:
+// The game pays a kill's XP, whoever dealt the kill, the player included, only if its damage test passes (it
+// skips the test for one killer, the Mysterious Stranger):
 // the damage it has tracked on the victim, which is the player's own, has to reach a share of the victim's
 // health. This plugin stands in for that test. Its share is this plugin's setting (1% unless changed), not the
 // game's own (the game setting fXPDeathRewardHealthThreshold). And when the test says no, and the killer is a
 // follower (an actor the game flags as the player's teammate), the plugin answers yes instead, and then the XP
 // the game works out for the kill is multiplied by the follower share from the settings (100% unless changed).
-// The game pays a kill once, through its own code; this plugin never pays anything itself. A kill the player
-// deals is paid exactly as without the plugin.
+// The game pays a kill once, through its own code; this plugin never pays anything itself.
 //
 // Four places of the game are changed, all in or around its function that handles an actor's death:
 //   1. that function's entry in the actor class's table of virtual functions, to note on the thread, while the

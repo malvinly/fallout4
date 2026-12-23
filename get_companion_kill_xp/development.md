@@ -4,7 +4,7 @@ For readers of the source. The mod's page is [README.md](README.md); how to buil
 
 ## How it works
 
-The game handles every actor's death in one function. For a kill the player landed, it pays the kill's XP. For any other killer it first looks at the damage it has tracked on the victim, which it adds to only when the attacker is the player: with none, no XP; otherwise it calls a small test, "is the tracked damage at least a share of the victim's health?" (the share is the game setting `fXPDeathRewardHealthThreshold`), and pays only if the test says yes. Then one call works out the XP and the game pays it, through the one call of its reward function in the death function.
+The game handles every actor's death in one function. When the killer is the Mysterious Stranger, it pays the kill's XP. For any other killer, the player included, it first looks at the damage it has tracked on the victim, which it adds to only when the attacker is the player: with none, no XP; otherwise it calls a small test, "is the tracked damage at least a share of the victim's health?" (the share is the game setting `fXPDeathRewardHealthThreshold`), and pays only if the test says yes. Then one call works out the XP and the game pays it, through the one call of its reward function in the death function.
 
 The mod stands in for that test and changes four places, all read from game version 1.11.240:
 
@@ -13,7 +13,7 @@ The mod stands in for that test and changes four places, all read from game vers
 3. **The call of the damage test** goes to the mod. Until all four places are changed it asks the game's own test, so a failed install that could not be undone leaves the game's rule in force. From then on it refuses a kill with no tracked damage, as the removed branch did, and otherwise makes the game's comparison itself, "tracked damage at least a share of the victim's health", with the share from the mod's setting `fDamageNeededPercent` in place of the game setting. The game's own test is then no longer asked, so that game setting has no say in kill XP while the mod is installed. Only when the answer is no, the killer is a follower and the follower share is above 0, does it answer yes, and it marks the kill.
 4. **The call that works out the kill's XP** goes to the mod, which passes the game's result on, multiplied by the follower share (`fFollowerKillXPPercent`) for a marked kill and unchanged for every other.
 
-So the game pays once, through its own code, and a kill that passes the damage test is never scaled. At `fDamageNeededPercent=75` the test is the game's own as shipped: 75 / 100 is exactly the 0.75 the game's files hold. The source is in [`src`](src); [`test`](test) holds tests of the decisions, the settings files' reading, and the searches and checks, which run without the game.
+So the game pays once, through its own code, and a kill that passes the damage test is never scaled. At `fDamageNeededPercent=25` the test is the game's own as shipped: `Fallout4.esm` sets the share to 0.25, over the 0.75 built into the program, and 25 / 100 is exactly that. The source is in [`src`](src); [`test`](test) holds tests of the decisions, the settings files' reading, and the searches and checks, which run without the game.
 
 Read from the same function and not changed: the game runs its perk entry point for kill XP only when the killer is the player, so a perk that multiplies kill XP through it does not act on a follower's kill, with or without this mod.
 

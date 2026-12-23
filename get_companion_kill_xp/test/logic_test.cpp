@@ -100,10 +100,10 @@ namespace
 		Check(all.share.Fraction() == 1.0f && all.needed.Fraction() == 0.01f, "as fractions 1 and 0.01");
 		all = ResolveAll("", "[Main]\nfFollowerKillXPPercent=80\nfDamageNeededPercent=30\n");
 		Check(all.share.percent == 80.0f && all.share.source == Source::Shipped && all.needed.percent == 30.0f && all.needed.source == Source::Shipped, "without the user's file the shipped file's values count");
-		all = ResolveAll("[Main]\r\nfDamageNeededPercent=75.000000\r\n", shipped);
-		Check(all.needed.percent == 75.0f && all.needed.source == Source::User, "a setting in the user's file counts before the shipped one");
+		all = ResolveAll("[Main]\r\nfDamageNeededPercent=25.000000\r\n", shipped);
+		Check(all.needed.percent == 25.0f && all.needed.source == Source::User, "a setting in the user's file counts before the shipped one");
 		Check(all.share.percent == 100.0f && all.share.source == Source::Shipped, "and a setting the user's file lacks falls through to the shipped file by itself");
-		Check(all.needed.Fraction() == 0.75f, "75% is the fraction 0.75, the game's own share exactly");
+		Check(all.needed.Fraction() == 0.25f, "25% is the fraction 0.25, the game's own share exactly");
 		all = ResolveAll("fFollowerKillXPPercent=50\nfDamageNeededPercent=10\n", "fFollowerKillXPPercent=lots\n");
 		Check(all.share.percent == 50.0f && !all.share.invalid && all.needed.percent == 10.0f, "a usable user value hides what the shipped file has, mistakes included");
 		all = ResolveAll("fFollowerKillXPPercent=lots\n", "fFollowerKillXPPercent=60\n");
@@ -162,9 +162,9 @@ namespace
 	struct Death
 	{
 		bool  follower{ false };  // the killer is a follower
-		bool  byPlayer{ false };  // the player dealt the kill: the game does not ask its damage test
+		bool  stranger{ false };  // the Mysterious Stranger dealt the kill: the game does not ask its damage test
 		float tracked{ 0.0f };    // the damage the game tracked on the victim: the player's own
-		float needed{ 0.75f };    // the share of the health that damage has to reach, as a fraction
+		float needed{ 0.25f };    // the share of the health that damage has to reach, as a fraction
 		float share{ 1.0f };
 	};
 
@@ -181,7 +181,7 @@ namespace
 	constexpr float Health{ 100.0f };
 
 	// The game's death function as far as this mod is concerned, with the "no tracked damage" branch removed:
-	// unless the player dealt the kill it asks the damage test, and if XP is to be paid it works the XP out.
+	// unless the Mysterious Stranger dealt the kill it asks the damage test, and if XP is to be paid it works the XP out.
 	Outcome Die(const Death& a_death)
 	{
 		Outcome outcome;
@@ -189,7 +189,7 @@ namespace
 			[&] { return a_death.follower; },
 			[&] {
 				++outcome.deathCalls;
-				outcome.paid = a_death.byPlayer || PaysExperience(a_death.tracked, Health, a_death.needed, a_death.share);
+				outcome.paid = a_death.stranger || PaysExperience(a_death.tracked, Health, a_death.needed, a_death.share);
 				if (outcome.paid) {
 					outcome.experience = KillExperience(a_death.share, outcome.scaled, [&] {
 						++outcome.experienceCalls;
@@ -209,23 +209,24 @@ namespace
 	{
 		Check(Idle(), "at rest nothing is noted");
 
-		// The player's own kills are the game's.
-		auto outcome = Die({ .byPlayer = true });
-		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "the player's own kill: full XP, not scaled");
-		outcome = Die({ .follower = true, .byPlayer = true, .share = 0.2f });
-		Check(outcome.experience == FullXP && !outcome.scaled, "a kill credited to the player is never scaled, whatever is noted");
+		// A kill the game pays without asking the test.
+		auto outcome = Die({ .stranger = true });
+		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "the Mysterious Stranger's kill: full XP, not scaled");
+		outcome = Die({ .follower = true, .stranger = true, .share = 0.2f });
+		Check(outcome.experience == FullXP && !outcome.scaled, "a kill paid without the test is never scaled, whatever is noted");
 
-		// The damage test at the game's own share, 75%.
+		// The damage test at the game's own share, 25%. The player's own kill is "another's" here: the game asks the
+		// test for it too, and nothing tells the two apart.
 		outcome = Die({ .follower = true, .tracked = 80.0f, .share = 0.2f });
 		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "a follower's kill the damage test passes: full XP, not scaled");
 		outcome = Die({ .tracked = 80.0f, .share = 0.2f });
-		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "a stranger's kill the damage test passes: full XP, not scaled");
+		Check(outcome.paid && outcome.experience == FullXP && !outcome.scaled, "another's kill the damage test passes: full XP, not scaled");
 		outcome = Die({ .tracked = 10.0f });
-		Check(!outcome.paid && outcome.experienceCalls == 0, "a stranger's kill the damage test refuses: no XP");
-		Check(Die({ .tracked = 75.0f }).paid && !Die({ .tracked = 74.9f }).paid, "at 75% the test passes from 75 damage on 100 health, not below");
+		Check(!outcome.paid && outcome.experienceCalls == 0, "another's kill the damage test refuses: no XP");
+		Check(Die({ .tracked = 25.0f }).paid && !Die({ .tracked = 24.9f }).paid, "at 25% the test passes from 25 damage on 100 health, not below");
 
 		// The damage test at this mod's setting.
-		Check(Die({ .tracked = 1.0f, .needed = 0.01f }).paid && Die({ .tracked = 1.0f, .needed = 0.01f }).experience == FullXP, "at 1% a stranger's kill pays in full from 1 damage on 100 health");
+		Check(Die({ .tracked = 1.0f, .needed = 0.01f }).paid && Die({ .tracked = 1.0f, .needed = 0.01f }).experience == FullXP, "at 1% another's kill pays in full from 1 damage on 100 health");
 		Check(!Die({ .tracked = 0.99f, .needed = 0.01f }).paid, "and not below");
 		Check(Die({ .tracked = 100.0f, .needed = 1.0f }).paid && !Die({ .tracked = 99.9f, .needed = 1.0f }).paid, "at 100% only damage of the whole health passes");
 		outcome = Die({ .follower = true, .tracked = 1.0f, .needed = 0.01f, .share = 0.2f });
@@ -241,7 +242,7 @@ namespace
 
 		// No tracked damage is never enough, whatever the setting: the branch this mod removes.
 		outcome = Die({ .tracked = 0.0f, .needed = 0.01f });
-		Check(!outcome.paid, "a stranger's kill with no tracked damage: no XP, as the removed branch had it");
+		Check(!outcome.paid, "another's kill with no tracked damage: no XP, as the removed branch had it");
 		Check(!Die({ .tracked = 0.0f, .needed = 0.0f }).paid, "also at a share of 0, which the settings cannot give");
 		Check(!Die({ .tracked = -1.0f, .needed = 0.01f }).paid, "negative tracked damage counts as none");
 		Check(!Die({ .tracked = std::nanf(""), .needed = 0.01f }).paid, "tracked damage that is not a number counts as none");
@@ -272,7 +273,7 @@ namespace
 		Check(later == FullXP && !scaled, "XP worked out outside a death is passed on unchanged");
 
 		HandleDeath([] { return true; }, [&] {
-			(void)PaysExperience(0.0f, 100.0f, 0.75f, 0.2f);
+			(void)PaysExperience(0.0f, 100.0f, 0.25f, 0.2f);
 			Check(t_state.shared, "a follower's kill let through is marked");
 			scaled = false;
 			const float first = KillExperience(0.2f, scaled, [] { return FullXP; });
@@ -281,21 +282,21 @@ namespace
 		});
 
 		// A let-through kill whose XP is never worked out leaves no mark behind.
-		HandleDeath([] { return true; }, [] { (void)PaysExperience(0.0f, 100.0f, 0.75f, 0.2f); });
+		HandleDeath([] { return true; }, [] { (void)PaysExperience(0.0f, 100.0f, 0.25f, 0.2f); });
 		scaled = false;
 		Check(Idle() && KillExperience(0.2f, scaled, [] { return FullXP; }) == FullXP, "a mark that was not used is dropped with its death");
 
 		// One death handled inside another: each has its own killer.
 		HandleDeath([] { return true; }, [&] {
 			const auto inner = Die({ .follower = false, .tracked = 0.0f, .share = 0.2f });
-			Check(!inner.paid, "a stranger's kill inside a follower's kill pays nothing");
+			Check(!inner.paid, "another's kill inside a follower's kill pays nothing");
 			Check(t_state.followerKill, "and the outer death is a follower's kill again afterwards");
-			Check(PaysExperience(0.0f, 100.0f, 0.75f, 0.2f), "which is then let through");
+			Check(PaysExperience(0.0f, 100.0f, 0.25f, 0.2f), "which is then let through");
 		});
 		HandleDeath([] { return false; }, [&] {
 			const auto inner = Die({ .follower = true, .tracked = 0.0f, .share = 0.2f });
-			Check(inner.paid && inner.experience == FullXP * 0.2f, "a follower's kill inside a stranger's kill is paid its share");
-			Check(!PaysExperience(0.0f, 100.0f, 0.75f, 0.2f), "and the outer death still pays nothing");
+			Check(inner.paid && inner.experience == FullXP * 0.2f, "a follower's kill inside another's kill is paid its share");
+			Check(!PaysExperience(0.0f, 100.0f, 0.25f, 0.2f), "and the outer death still pays nothing");
 			scaled = false;
 			Check(KillExperience(0.2f, scaled, [] { return FullXP; }) == FullXP && !scaled, "nor is its XP scaled");
 		});
@@ -306,7 +307,7 @@ namespace
 		// The notes are per thread.
 		HandleDeath([] { return true; }, [] {
 			bool otherPaid{ true };
-			std::thread([&] { otherPaid = PaysExperience(0.0f, 100.0f, 0.75f, 1.0f); }).join();
+			std::thread([&] { otherPaid = PaysExperience(0.0f, 100.0f, 0.25f, 1.0f); }).join();
 			Check(!otherPaid, "a follower's kill on one thread lets nothing through on another");
 		});
 		Check(Idle(), "at rest again nothing is noted");

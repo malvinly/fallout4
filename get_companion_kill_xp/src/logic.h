@@ -20,10 +20,10 @@ namespace GetCompanionKillXP
 	// The two settings, as the Mod Configuration Menu names them in its settings files (section [Main]).
 	//   fFollowerKillXPPercent  the share of a kill's XP that a follower's kill pays when the damage test below
 	//                           refuses it: 0 to 100
-	//   fDamageNeededPercent    the damage test: a kill someone else than the player dealt pays its full XP once
+	//   fDamageNeededPercent    the damage test: a kill, the player's own included, pays its full XP once
 	//                           the player's own damage on the victim reached this share of the victim's health:
 	//                           1 to 100. It stands in for the game's own share (the game setting
-	//                           fXPDeathRewardHealthThreshold, 0.75 in the game's own files) wherever the game asks
+	//                           fXPDeathRewardHealthThreshold, 0.25 in Fallout4.esm) wherever the game asks
 	//                           the test in its death function.
 	inline constexpr std::string_view ShareName{ "fFollowerKillXPPercent" };
 	inline constexpr std::string_view NeededName{ "fDamageNeededPercent" };
@@ -238,8 +238,8 @@ namespace GetCompanionKillXP
 		return a_original();
 	}
 
-	// Hook 2, in place of the game's call of its damage test, which decides whether a kill that someone else
-	// than the player dealt pays XP. The game's test is "tracked >= share * health", with the share a game
+	// Hook 2, in place of the game's call of its damage test, which decides whether a kill pays XP, the
+	// player's own included. The game's test is "tracked >= share * health", with the share a game
 	// setting; here the share is a_needed, this mod's setting, and the game's own test is not asked.
 	//
 	// The game used to skip the test, and the XP, when no damage was tracked at all; this mod removes that

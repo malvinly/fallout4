@@ -23,7 +23,7 @@
 			"id": "fDamageNeededPercent:Main",
 			"text": "Damage needed (%)",
 			"type": "slider",
-			"help": "Deal this much of an enemy's health to get full XP no matter who kills it. Game default: 75.",
+			"help": "Deal this much of an enemy's health to get full XP no matter who kills it, you included. Game default: 25.",
 			"valueOptions": {
 				"min": 1,
 				"max": 100,
@@ -32,7 +32,7 @@
 			}
 		},
 		{
-			"text": "Your own kills always give full XP. Changes apply on the next save or load.",
+			"text": "Changes apply on the next save or load.",
 			"type": "text"
 		}
 	]

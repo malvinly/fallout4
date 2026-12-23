@@ -2,7 +2,7 @@
 
 **For Fallout 4 version 1.11.240 (Anniversary Edition). Not tested on OG (1.10.163) or next-gen (1.10.984).**
 
-A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
+A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you dealt a quarter of the enemy's health in damage yourself. That is no way to reward leadership!
 
 This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. And do your part on an enemy, and the XP is yours whoever finishes it. Give the order and watch them work. Hoo-ah!
 
@@ -11,8 +11,7 @@ This mod promotes you. Your follower lands the kill, you get the XP. All of it, 
 ## What it does
 
 - **A follower's kill pays you.** Your companion, Dogmeat, anyone the game counts as your teammate when the kill lands. No damage from you required.
-- **A kill by anyone else pays you once you have done your part.** The game wants 75% of the enemy's health in damage from you. Here it is 1%, or the number you set.
-- **Your own kills: untouched.** Full XP, as always.
+- **Any other kill pays you once you have done your part.** The game wants 25% of the enemy's health in damage from you, even when you land the kill yourself. Here it is 1%, or the number you set.
 - **Two sliders in the Mod Configuration Menu.** A change counts from the next time the game saves or loads, no restart.
   - **"Follower kill XP"** (0 to 100, ships at 100): the share of a follower's kill XP that you get, in percent.
   - **"Damage needed"** (1 to 100, ships at 1): the damage you must do yourself before a kill by anyone pays in full, in percent of the enemy's health.
@@ -23,13 +22,13 @@ Only your own damage counts, as the game tracks it. Damage by followers or by an
 
 | Who lands the kill | You did at least "Damage needed" | You did less, or none |
 | --- | --- | --- |
-| You | full | full |
 | A follower | full | "Follower kill XP" percent of it |
-| Anyone else | full | none |
+| You, or anyone else | full | none |
 
 - **"Anyone else"** is a settler, a turret, a dismissed companion, or two enemies fighting each other.
 - **"Follower kill XP" counts only for enemies you did less than "Damage needed" to.** Damage one enough and a follower's kill of it pays in full, as anyone's would.
-- **Set "Damage needed" to 75** and kills by anyone else pay as in the unmodified game.
+- **Set "Damage needed" to 25** and kills by you or anyone else pay as in the unmodified game. Above 25 they pay less often than without the mod, your own included.
+- **The Mysterious Stranger's kills** pay in full whatever damage you did, as in the unmodified game.
 
 ## How it differs from other mods
 
@@ -52,7 +51,9 @@ Only your own damage counts, as the game tracks it. Damage by followers or by an
 3. Start the game through F4SE. Report for duty.
 4. Optional: open the pause menu, Mod Config, Get Companion Kill XP, and set the two sliders. A change counts from the next time the game saves (a quicksave, an auto-save, sleeping in Survival) or loads a save.
 
-**Coming from 1.0.0:** `GetCompanionKillXP.ini` beside the DLL is no longer read. Delete it, and set your share again with the "Follower kill XP" slider. The default is new too: once you did 1% of an enemy's health in damage, a kill by anyone pays in full, a follower's included. Set "Damage needed" to 75 for the game's own rule, which is what 1.0.0 had.
+**Coming from 1.0.0:** `GetCompanionKillXP.ini` beside the DLL is no longer read. Delete it, and set your share again with the "Follower kill XP" slider. The default is new too: once you did 1% of an enemy's health in damage, a kill by anyone pays in full, a follower's included. Set "Damage needed" to 25 for the game's own rule, which is what 1.0.0 had.
+
+**If you set "Damage needed" to 75** because this page used to call that the game's own rule: the game's number is 25. The menu page of version 1.1.1 has the same mistake ("Game default: 75"), and it also says that your own kills always give full XP. They follow the same rule as everyone else's.
 
 ## Good to know
 

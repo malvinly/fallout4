@@ -14,7 +14,7 @@ This mod takes the gamble out of quests. Complete a quest and Idiot Savant trigg
 
 ## Get Companion Kill XP
 
-A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you did most of the damage yourself. That is no way to reward leadership!
+A good officer delegates, soldier! But send your squad in alone and the game pays you nothing for their kills. Not one point, unless you dealt a quarter of the enemy's health in damage yourself. That is no way to reward leadership!
 
 This mod promotes you. Your follower lands the kill, you get the XP. All of it, or the share you set. And do your part on an enemy, and the XP is yours whoever finishes it. Give the order and watch them work. Hoo-ah!
 
