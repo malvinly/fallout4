@@ -4,13 +4,13 @@
 
 Inspection time! That yard is full of junk, your settlers are about to build on it, and you have no idea which floor is holding up the future. Guess wrong and the new shack hangs in mid-air. I have seen better planning from a radroach!
 
-This mod shows you the plan first. Press one key and everything that Settler Built Settlements will build there stands in front of you in see-through red. Walk through it, see what it stands on, then start swinging. Hoo-ah!
+This mod shows you the plan first. Press one hotkey and everything that Settler Built Settlements will build there stands in front of you in see-through red. Walk through it, see what it stands on, then start swinging. Hoo-ah!
 
 ![A settlement with the preview on: the plan stands there in see-through red simple shapes](../docs/settler_built_settlements_preview/images/preview.jpg)
 
 ## What it does
 
-- **One key shows the plan** of the settlement you are in, every piece at its own place. Press it again and it is gone.
+- **One hotkey shows the plan** of the settlement you are in, every piece at its own place. Press it again and it is gone.
 - **You cannot bump into it.** The red pieces have no collision: you walk through them, workshop mode does not pick them, and you can scrap the real thing behind one.
 - **Simple shapes, plain orders.** A couch is a couch, a bed is a bed, a wall is a wall, each at the size of the real one. The fine detail is left out: a hole in a broken roof is not drawn, and a junk wall is boards with beams as deep as its junk.
 - **It cleans up after itself.** The preview goes when you load a save and when you leave the settlement.
@@ -30,7 +30,7 @@ It covers the 21 settlements that Settler Built Settlements has plans for: Abern
 
 ## Install
 
-1. Download the main file from the Files tab of the mod's page on Nexus Mods. It is the simple version, the one we recommend; the optional file, which goes on top of it, is [the detailed version](#the-detailed-version-optional).
+1. Download the main file from the Files tab of [the mod's page on Nexus Mods](https://www.nexusmods.com/fallout4/mods/113135). It is the simple version, the one we recommend; the optional file, which goes on top of it, is [the detailed version](#the-detailed-version-optional).
 2. Install it with a mod manager, or drag what is inside the zip into `<game>\Data\` (the game's install folder), so you end up with `<game>\Data\Settler Built Settlements Preview.esp`.
 3. Switch `Settler Built Settlements Preview.esp` on. It is a light plugin: it takes no full plugin slot. Its place in the load order does not matter.
 4. Start the game through F4SE. In MCM, open Settler Built Settlements Preview and set a key for "Show or hide the preview". Report for duty.

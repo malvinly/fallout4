@@ -12,7 +12,7 @@ What is said about Settler Built Settlements below was read from its plugins and
 | The shapes | [`src/builder/Shapes.cs`](src/builder/Shapes.cs) | The simple shapes: 88 of them, made of boxes, cylinders and slanted slabs. |
 | The table | [`src/builder/models.tsv`](src/builder/models.tsv) | Which shape stands for which of the 424 models the plans use, and which way it faces. |
 | The script | [`src/scripts/SettlerBuiltSettlementsPreview/MainScript.psc`](src/scripts/SettlerBuiltSettlementsPreview/MainScript.psc) | On the plugin's quest. Everything the mod does at run time. |
-| The MCM page | [`src/mcm`](src/mcm) | One key. |
+| The MCM page | [`src/mcm`](src/mcm) | One hotkey. |
 
 ## What a plan is
 

@@ -64,11 +64,11 @@ No DLL and no script: a light plugin with the two perks. It needs Tales from the
 
 Inspection time! That yard is full of junk, your settlers are about to build on it, and you have no idea which floor is holding up the future. Guess wrong and the new shack hangs in mid-air. I have seen better planning from a radroach!
 
-This mod shows you the plan first. Press one key and everything that Settler Built Settlements will build there stands in front of you in see-through red. Walk through it, see what it stands on, then start swinging. Hoo-ah!
+This mod shows you the plan first. Press one hotkey and everything that Settler Built Settlements will build there stands in front of you in see-through red. Walk through it, see what it stands on, then start swinging. Hoo-ah!
 
 No DLL: a light plugin, a script and 23 models of simple shapes. An optional second file puts the real models in their place. It needs [Settler Built Settlements](https://www.nexusmods.com/fallout4/mods/84015), F4SE and the Mod Configuration Menu.
 
-[Read more](settler_built_settlements_preview/README.md) · Download on Nexus Mods
+[Read more](settler_built_settlements_preview/README.md) · [Download on Nexus Mods](https://www.nexusmods.com/fallout4/mods/113135)
 
 ## Install
 
