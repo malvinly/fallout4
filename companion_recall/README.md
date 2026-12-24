@@ -37,7 +37,7 @@ This mod gives you one key. Press it and your followers report to your position,
 - **The key works with no menu open.** Pressed with a menu open, the recall happens when the menu closes, where you stand then.
 - **Quick presses make one recall.** A second press while a recall runs is dropped. A recall that never reached its end stops blocking the key after 30 seconds.
 - **No deserting mid-playthrough.** It has a script and a quest, which a save keeps. Don't remove it: clear the key in MCM instead.
-- **The plugin is light and must stay so.** Don't remove its light flag or merge it into another plugin: the script finds its quest by its ID. That's an order.
+- **The plugin is light and must stay so.** Don't remove its light flag or merge it into another plugin: saves and the script find its quest by its ID. That's an order.
 
 ## Heather Casdin
 
