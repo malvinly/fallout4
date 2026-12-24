@@ -1,0 +1,13 @@
+Settler Built Settlements Preview
+
+The models show where the building plans for Settler Built Settlements put
+things. Those layouts are the work of the plans' authors. They are here only
+as a preview for players who have Settler Built Settlements installed, and
+the licence in the file beside this one does not cover them.
+
+That licence (GPL-3.0-or-later) covers the rest: the plugin, the script, the
+shapes, and the source code. Its address stands in the permissions of the
+mod's page on Nexus Mods.
+
+This mod is not affiliated with or endorsed by Bethesda Softworks or
+ZeniMax Media.

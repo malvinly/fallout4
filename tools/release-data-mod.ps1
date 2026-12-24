@@ -20,11 +20,15 @@
 # 6. Makes a draft release with both zips and their SHA-256 in its notes. Nobody sees a draft until it is
 #    published by hand: install its zip and run the mod's in-game checks first.
 #    A mod whose project says <GitHubZip>false</GitHubZip> holds files that must not be uploaded to GitHub (meshes
-#    made from a Creation's own, or changed records of another author's mod): its draft carries the source zip alone, and the built zip stays in the folder
+#    made from a Creation's own, changed records of another author's mod, or the layouts of its building plans): its draft carries the source zip alone, and the built zip stays in the folder
 #    this script names (build\release, which is not committed), to be uploaded to Nexus Mods by hand. Apart from
 #    that line, a built zip that holds a mesh is refused for GitHub, and so is a built zip with a plugin that
 #    names a master other than the game's own (Fallout4.esm and the DLC): such a plugin patches someone else's
 #    content. A source zip that holds a plugin, an archive or a mesh is refused too.
+#
+# A mod whose build.ps1 has a -Detailed switch has a second, optional download: it is built, searched and zipped in the same way as
+# <modid>-<version>-detailed.zip, and goes where the built zip goes, build\release. It is never uploaded to GitHub: the
+# script refuses such a mod unless its project says <GitHubZip>false</GitHubZip>.
 #
 # -DryRun stops after step 5, leaves both zips in the folder it names, and makes no release. With -DryRun and
 # -WorkingTree the mod is built from the working folder instead of a tag (the tag then only gives the names,
@@ -96,6 +100,11 @@ try {
     $zipFlags = [regex]::Matches($projectText, '<GitHubZip>([^<]*)</GitHubZip>')
     if ($zipFlags.Count -gt 1 -or ($zipFlags.Count -eq 1 -and $zipFlags[0].Groups[1].Value -cne 'false')) { throw "$project may say <GitHubZip>false</GitHubZip> once, or nothing." }
     $zipToGitHub = $zipFlags.Count -eq 0
+    $hasDetailed = (Get-Command $build).Parameters.ContainsKey('Detailed')
+    if ($hasDetailed -and $zipToGitHub) { throw "$build has a -Detailed switch, but $project does not say <GitHubZip>false</GitHubZip>: a detailed download is never uploaded to GitHub." }
+    $keep = Join-Path $repo 'build\release'
+    $old = @(Get-ChildItem -LiteralPath $keep -Filter "$modId-$version*.zip" -File -ErrorAction Ignore | ForEach-Object Name)
+    if ($old -and -not $DryRun -and -not $zipToGitHub) { throw "$keep still holds $($old -join ' and ') from an earlier run. Move or delete it first, so that it is not taken for what this run builds." }
     Write-Host "Tag $Tag -> folder '$modId', version '$version', name '$name'"
 
     & $build -GamePath $GamePath
@@ -103,33 +112,45 @@ try {
     $plugins = @(Get-ChildItem -LiteralPath $dist -Filter '*.esp' -File)
     if ($plugins.Count -ne 1) { throw "The build left $($plugins.Count) .esp files in '$dist', not one." }
 
-    # 3. The scan, on the folders in play here: the repository, the folder built from, the profile, temp, the user
-    $texts = @($repo, $source, $env:USERPROFILE, $env:TEMP, $env:USERNAME, $env:COMPUTERNAME | Where-Object { $_ } | Select-Object -Unique)
-    & (Join-Path $source 'tools\scan-built-files.ps1') -Path $dist -Text $texts -Allow $Allow -AtLeast 3
-    if ($LASTEXITCODE) { throw 'A built file holds a folder or user name of this machine, or the check could not be trusted.' }
-
-    # 4. The licence
-    Copy-Item -LiteralPath (Join-Path $source 'LICENSE') -Destination (Join-Path $dist "$($plugins[0].BaseName)-LICENSE.txt")
-
-    # 5. The two zips
+    # Steps 3 to 5 for one built folder: the scan, the licence and the zip
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    function Compress-Built([string] $Folder, [string] $ZipPath) {
+        # 3. The scan, on the folders in play here: the repository, the folder built from, the profile, temp, the user
+        $texts = @($repo, $source, $env:USERPROFILE, $env:TEMP, $env:USERNAME, $env:COMPUTERNAME | Where-Object { $_ } | Select-Object -Unique)
+        & (Join-Path $source 'tools\scan-built-files.ps1') -Path $Folder -Text $texts -Allow $Allow -AtLeast 3 | Out-Host
+        if ($LASTEXITCODE) { throw 'A built file holds a folder or user name of this machine, or the check could not be trusted.' }
+
+        # 4. The licence
+        Copy-Item -LiteralPath (Join-Path $source 'LICENSE') -Destination (Join-Path $Folder "$($plugins[0].BaseName)-LICENSE.txt")
+
+        # 5. The zip
+        $root = (Resolve-Path -LiteralPath $Folder).Path
+        $zip = [IO.Compression.ZipFile]::Open($ZipPath, 'Create')
+        try {
+            foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File -Force | Sort-Object FullName) {
+                $rel = [IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')
+                Write-Host "  $rel  ($($file.Length) bytes)"
+                [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $rel, 'Optimal')
+            }
+        } finally { $zip.Dispose() }
+        $hash = (Get-FileHash -LiteralPath $ZipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+        Write-Host "Zip: $ZipPath, SHA-256 $hash"
+        # Each installed file's own hash too: a zip's hash changes with its file times, a file's does not
+        $fileHashes = (Get-ChildItem -LiteralPath $root -Recurse -File -Force | Sort-Object FullName | ForEach-Object {
+                "``$((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())``  $([IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/'))" }) -join "`n"
+        Write-Host $fileHashes
+        return $hash, $fileHashes
+    }
+    $root = (Resolve-Path -LiteralPath $dist).Path
     $zipName = "$modId-$version.zip"
     $zipPath = Join-Path $out $zipName
-    $root = (Resolve-Path -LiteralPath $dist).Path
-    $zip = [IO.Compression.ZipFile]::Open($zipPath, 'Create')
-    try {
-        foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File -Force | Sort-Object FullName) {
-            $rel = [IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')
-            Write-Host "  $rel  ($($file.Length) bytes)"
-            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $rel, 'Optimal')
-        }
-    } finally { $zip.Dispose() }
-    $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-    Write-Host "Zip: $zipPath, SHA-256 $hash"
-    # Each installed file's own hash too: a zip's hash changes with its file times, a file's does not
-    $fileHashes = (Get-ChildItem -LiteralPath $root -Recurse -File -Force | Sort-Object FullName | ForEach-Object {
-            "``$((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())``  $([IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/'))" }) -join "`n"
-    Write-Host $fileHashes
+    $hash, $fileHashes = Compress-Built $dist $zipPath
+    if ($hasDetailed) {
+        & $build -GamePath $GamePath -Detailed
+        $detailedName = "$modId-$version-detailed.zip"
+        $detailedPath = Join-Path $out $detailedName
+        $detailedHash, $detailedFileHashes = Compress-Built (Join-Path $source "$modId\dist-detailed") $detailedPath
+    }
 
     $sourceName = "$modId-$version-source.zip"
     $sourcePath = Join-Path $out $sourceName
@@ -146,7 +167,7 @@ try {
 
     # A second look at what would be uploaded, which does not depend on the project's <GitHubZip> line being
     # there: a mesh, loose or named in an archive (an archive's list of names is not compressed), is a file of
-    # the game or made from one, and a zip that holds one is never uploaded to GitHub.
+    # the game, made from one, or laid out after another author's work, and a zip that holds one is never uploaded to GitHub.
     $gameFiles = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force | Where-Object {
             $_.Extension -eq '.nif' -or ($_.Extension -eq '.ba2' -and [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($_.FullName)) -match '(?i)\.nif') } | ForEach-Object Name)
     if ($gameFiles -and $zipToGitHub) {
@@ -177,7 +198,7 @@ try {
 
     if ($DryRun) {
         Write-Host "Dry run: no release made. The files are in $out"
-        if (-not $zipToGitHub) { Write-Host "A release of this mod puts only the source zip on GitHub; $zipName is for Nexus Mods." }
+        if (-not $zipToGitHub) { Write-Host "A release of this mod puts only the source zip on GitHub; $($hasDetailed ? "$zipName and $detailedName are" : "$zipName is") for Nexus Mods." }
         return
     }
 
@@ -190,16 +211,22 @@ try {
     } else {
         # The built zip is kept before anything is published about it: a zip cannot be made again with the
         # same hash, since it holds its files' times.
-        $keep = Join-Path $repo 'build\release'
         New-Item -ItemType Directory -Force -Path $keep | Out-Null
         $keptZip = Join-Path $keep $zipName
         Copy-Item -LiteralPath $zipPath -Destination $keptZip -Force
         if ((Get-FileHash -LiteralPath $keptZip -Algorithm SHA256).Hash.ToLowerInvariant() -cne $hash) { throw "The copy of $zipName in $keep is not the zip that was built." }
-        $notes = "The source at this tag. The files to install are not on GitHub: ${zipName} holds another author's files, changed, and is published on Nexus Mods only. It was built from this source on a machine with the game installed.`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file:`n$fileHashes"
+        if ($hasDetailed) {
+            $keptDetailed = Join-Path $keep $detailedName
+            Copy-Item -LiteralPath $detailedPath -Destination $keptDetailed -Force
+            if ((Get-FileHash -LiteralPath $keptDetailed -Algorithm SHA256).Hash.ToLowerInvariant() -cne $detailedHash) { throw "The copy of $detailedName in $keep is not the zip that was built." }
+        }
+        $notes = "The source at this tag. The files to install are not on GitHub: ${zipName} holds other authors' work and is published on Nexus Mods only. It was built from this source on a machine with the game installed.`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file:`n$fileHashes"
+        if ($hasDetailed) { $notes += "`n`nThe optional detailed download, also on Nexus Mods only. SHA-256 of ${detailedName}: ``$detailedHash```n`nSHA-256 of each file it installs:`n$detailedFileHashes" }
         & gh release create $Tag $sourcePath --draft --verify-tag --title "$name $version" --notes $notes
-        if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE. The built zip is in $keptZip." }
+        if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE. What was built is in $keep." }
         Write-Host "Draft release made with the source zip alone. The built zip is not uploaded: $keptZip"
-        Write-Host 'Install it and run the in-game checks before publishing the draft or uploading the zip to Nexus Mods.'
+        if ($hasDetailed) { Write-Host "Nor is the detailed one: $keptDetailed" }
+        Write-Host 'Install what is there and run the in-game checks before publishing the draft or uploading anything to Nexus Mods.'
     }
 }
 finally {

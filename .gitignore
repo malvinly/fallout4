@@ -2,6 +2,10 @@
 /build/
 /.xmake/
 /*/dist/
+/*/dist-detailed/
+
+# copies of other authors' mods that a build reads, never committed
+/reference-mods/
 
 # editor and project files
 /vsxmake*/
@@ -15,6 +19,7 @@ obj/
 
 # the in-game check tables and what has been seen of them: kept on the owner's machine
 /in-game-checks.md
+/in-game-checks-archive.md
 
 # writing style
 /style/

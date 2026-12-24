@@ -1,0 +1,16 @@
+Settler Built Settlements Preview, the optional detailed models
+
+The models show where the building plans for Settler Built Settlements put
+things. Those layouts are the work of the plans' authors. The models are
+drawn with copies of models: Bethesda Softworks' from the game and its DLC,
+and those of Settler Built Settlements, which are the work of their authors.
+They are here only as a preview for players who have Settler Built
+Settlements installed, and the licence in the file beside this one covers
+neither the layouts nor the models.
+
+That licence (GPL-3.0-or-later) covers the source code of the program that
+made these files. Its address stands in the permissions of the mod's page on
+Nexus Mods.
+
+This mod is not affiliated with or endorsed by Bethesda Softworks or
+ZeniMax Media.

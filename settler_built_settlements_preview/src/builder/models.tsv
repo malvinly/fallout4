@@ -1,0 +1,425 @@
+# which shape of Shapes.cs stands for which model: model, shape, quarter turns to the left, the shape's own numbers
+architecture\buildings\residential\res01moderndoor01rrstatic.nif	door	0
+architecture\buildings\residential\res01modernrubblesm01.nif	heap	1
+architecture\shacks\metal\shackmetalmidroof01.nif	slab	0
+architecture\shacks\metal\shackmetalmidroof02.nif	gable	1
+architecture\shacks\metal\shackmetalwallflat01.nif	slab	0
+architecture\shacks\metal\shackmetalwallflat02.nif	planks	0
+architecture\shacks\metal\shackmetalwalloutercap01a.nif	awning	0
+architecture\shacks\metal\shackmetalwalloutercap02a.nif	slab	0
+architecture\shacks\prefabs\shackprefab3way01.nif	hut	0	0	210	0	0	0	2	0	0	0	0.1
+architecture\shacks\prefabs\shackprefabcornersm01.nif	hut	0	0	210	0	0	2	2	0	0	0.14	0.11
+architecture\shacks\shackbalconyfloor01.nif	slab	0
+architecture\shacks\shackbalconyrailing01.nif	railing	0
+architecture\shacks\shackbalconyrailing02.nif	railing	0
+architecture\shacks\shackbalconyrailing03.nif	fence	0
+architecture\shacks\shackbalconyrailing04.nif	slab	0
+architecture\shacks\shackbalconyrailingdbl01.nif	fence	0
+architecture\shacks\shackbalconystairs01.nif	stairs	1	0.25	0.8
+architecture\shacks\shackdoor01.nif	door	0
+architecture\shacks\shackfreecolumnint01.nif	slab	0
+architecture\shacks\shackmidfloor01.nif	slab	0
+architecture\shacks\shackmidfloor01foundation.nif	slab	0
+architecture\shacks\shackmidfloor01foundation02.nif	deck	0
+architecture\shacks\shackmidfloor02.nif	slab	0
+architecture\shacks\shackmidfloortoroof01.nif	slab	0
+architecture\shacks\shackmidroof01.nif	slab	0
+architecture\shacks\shackmidroof02.nif	roof	0
+architecture\shacks\shackmidroof02hole02.nif	roof	0
+architecture\shacks\shackmidroof03.nif	roof	0
+architecture\shacks\shackmidroof03hole01.nif	roof	0
+architecture\shacks\shackmidroof03hole02.nif	roof	0
+architecture\shacks\shackmidroof04.nif	roof	0
+architecture\shacks\shackmidroof05.nif	roof	0
+architecture\shacks\shackmidstairwell01.nif	stairwell	1
+architecture\shacks\shackprefabmid01.nif	hut	0	0	210	0	0	0	0	0
+architecture\shacks\shackprefabmidtop01.nif	hut	0	0	215	1	0	0	0	0	0.09	0	0.1
+architecture\shacks\shackstairs02.nif	stairs	1
+architecture\shacks\shacksteps01.nif	steps	1
+architecture\shacks\shackwallflat01.nif	planks	0
+architecture\shacks\shackwallflat02.nif	planks	0
+architecture\shacks\shackwallflat03.nif	slab	0
+architecture\shacks\shackwallflat04.nif	planks	0
+architecture\shacks\shackwallflatend01.nif	planks	0
+architecture\shacks\shackwallflatend02.nif	planks	0
+architecture\shacks\shackwallouter01b.nif	hut	0	0	150	1	2	0	0	0	0.27
+architecture\shacks\shackwallouter03.nif	hut	0	0	150	1	1	0	0	0	0.27
+architecture\shacks\shackwallouter03b.nif	hut	0	0	150	1	1	0	0	0	0.27
+architecture\shacks\shackwallouter04a.nif	hut	0	0	150	1	2	0	0	0	0.27
+architecture\shacks\shackwallouter04b.nif	hut	0	0	150	1	2	0	0	0	0.27
+architecture\shacks\shackwallouter04c.nif	hut	0	0	150	1	2	0	0	0	0.27
+architecture\shacks\shackwallouter05a.nif	hut	0	0	150	1	2	0	0	0	0.27
+architecture\shacks\shackwalloutercap01.nif	awning	0
+architecture\shacks\shackwalloutercap01b.nif	awning	0
+architecture\shacks\shackwalloutercap01door01.nif	awning	0	0.36	0.7
+architecture\shacks\shackwalloutercap03.nif	awning	0
+architecture\shacks\shackwalloutercrnincap01.nif	corner	0	1
+architecture\shacks\shackwalloutercrnout01a.nif	hut	0	0	170	1	2	2	0	0	0.27	0.18
+architecture\shacks\vss\furn\militarybed.nif	bed	0
+architecture\shacks\vss\others\housekroofflatintact02.nif	crossgable	0
+architecture\shacks\vss\others\housekroofflatintact03.nif	gable	2
+architecture\shacks\vss\others\shackbridge01.nif	deck	0
+architecture\shacks\vss\others\shackwallflatend01.nif	planks	0
+architecture\shacks\vss\others\shackwallflatend02.nif	planks	0
+architecture\shacks\vss\prefabs\shackprefab3way01.nif	hut	0	264	460	0	0	0	2	0	0	0	0.1
+architecture\shacks\vss\prefabs\shackprefab3way02.nif	hut	2	264	460	0	0	0	2	0
+architecture\shacks\vss\prefabs\shackprefabcompletesm01.nif	hut	0	256	410	2	2	2	2	2	0.06	0.07	0.06	0.1
+architecture\shacks\vss\prefabs\shackprefabcornerlg01.nif	hut	0	264	460	0	0	2	2	0	0	0.12	0.11
+architecture\shacks\vss\prefabs\shackprefabcornersm01.nif	hut	0	264	460	0	0	2	2	0	0	0.14	0.11
+architecture\shacks\vss\shackprefabmid01.nif	hut	0	264	460	0	0	0	0	0
+architecture\shacks\vss\shackprefabmidtop01.nif	hut	0	264	460	1	0	0	0	0	0.09	0	0.1
+architecture\shacks\vss\shackwallouter01a.nif	hut	0	264	400	1	2	0	0	0	0.27
+architecture\shacks\vss\shackwallouter01b.nif	hut	0	264	400	1	2	0	0	0	0.27
+architecture\shacks\vss\shackwallouter03.nif	hut	0	264	400	1	1	0	0	0	0.27
+architecture\shacks\vss\shackwallouter03b.nif	hut	0	264	400	1	1	0	0	0	0.27
+architecture\shacks\vss\shackwallouter04a.nif	hut	0	264	400	1	2	0	0	0	0.27
+architecture\shacks\vss\shackwallouter04b.nif	hut	0	264	400	1	2	0	0	0	0.27
+architecture\shacks\vss\shackwallouter05b.nif	hut	0	264	400	1	2	0	0	0	0.27
+architecture\shacks\vss\shackwalloutercrnout01a.nif	hut	0	264	400	1	2	2	0	0	0.27	0.18
+architecture\shacks\vss\shackwalloutercrnout03a.nif	hut	0	264	400	1	2	2	0	0	0.27	0.18
+architecture\shacks\vss\shackwalloutercrnout03b.nif	hut	0	264	400	1	1	2	0	0	0.27	0.18
+architecture\shacks\workshop_shackstairs01.nif	stairs	1
+dlc02\setdressing\catbowl\dlc02_catbowlstatic.nif	drum	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretebalconyfloor01.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretemidfloor01foundation.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretemidroof02.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcreteupperfloor01.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretewall01.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretewall01b.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretewall01c.nif	opening	2	0.2	0.8	0.4	0.9
+dlc02\setdressing\workshop\concretewalls\workshopconcretewall01doorway.nif	opening	0	0.3	0.7	0	0.8
+dlc02\setdressing\workshop\concretewalls\workshopconcretewall02.nif	slab	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretewallangledfloor01.nif	triangle	0
+dlc02\setdressing\workshop\concretewalls\workshopconcretewallcurve01.nif	curve	0
+dlc02\setdressing\workshop\gardenplot\dlc02_gardenplot01.nif	slab	0
+dlc02\setdressing\workshop\vehicles\dlc02_bus01.nif	bus	0
+dlc02\setdressing\workshop\workshopcampfire01.nif	campfire	0
+dlc02\setdressing\workshop\workshopmetalbarrel01staticfiregrating.nif	barrel	0
+dlc02\setdressing\workshop\workshopoillamp.nif	lamp	0
+dlc02\setdressing\workshop\workshopoillamppost.nif	lamppost	0
+dlc02\setdressing\workshop\workshopwaxcandle01.nif	candles	0
+dlc02\setdressing\workshop\workshopwaxcandleswallsconce.nif	candles	1
+dlc03\architecture\barnworkshop\dlc03barndoorsm01.nif	door	0
+dlc03\architecture\barnworkshop\dlc03barndoorsm02.nif	door	0
+dlc03\architecture\barnworkshop\dlc03barnfloormesh01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnfloorwood01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnfloorwoodhalf01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnfloorwoodsmsq01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnouthousea02.nif	hut	0	0	255	-1	0	2	2	2	0.1	0	0.1
+dlc03\architecture\barnworkshop\dlc03barnouthouseb01.nif	hut	0	0	180	-1	0	2	2	2	0.1	0	0.1
+dlc03\architecture\barnworkshop\dlc03barnouthouseb02.nif	hut	0	0	255	-1	0	2	2	2	0.1	0	0.1
+dlc03\architecture\barnworkshop\dlc03barnouthousechair01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnouthousedoor01.nif	door	0
+dlc03\architecture\barnworkshop\dlc03barnouthousedoor02.nif	door	0
+dlc03\architecture\barnworkshop\dlc03barnpost01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnpost02.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnroofa01.nif	slope	0
+dlc03\architecture\barnworkshop\dlc03barnroofa02.nif	slope	0
+dlc03\architecture\barnworkshop\dlc03barnroofa03.nif	slope	0
+dlc03\architecture\barnworkshop\dlc03barnroofb01.nif	slope	0
+dlc03\architecture\barnworkshop\dlc03barnroofb02.nif	slope	0
+dlc03\architecture\barnworkshop\dlc03barnroofb03.nif	slope	0
+dlc03\architecture\barnworkshop\dlc03barnroofcap02.nif	cupola	0
+dlc03\architecture\barnworkshop\dlc03barnroofcorin01.nif	hip	0
+dlc03\architecture\barnworkshop\dlc03barnroofflata01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnroofflatb01.nif	canopy	0
+dlc03\architecture\barnworkshop\dlc03barnroofprefd01.nif	gambrel	0
+dlc03\architecture\barnworkshop\dlc03barnwalla01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnwalla02.nif	opening	0	0.15	0.4	0.6	1
+dlc03\architecture\barnworkshop\dlc03barnwalla03.nif	opening	0	0.5	0.8	0.2	0.7
+dlc03\architecture\barnworkshop\dlc03barnwalla04.nif	opening	3	0.35	0.75	0	0.7
+dlc03\architecture\barnworkshop\dlc03barnwallb01.nif	opening	0	0.35	0.7	0	0.62
+dlc03\architecture\barnworkshop\dlc03barnwallb02.nif	opening	0	0.35	0.65	0	0.7
+dlc03\architecture\barnworkshop\dlc03barnwallc01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnwallf01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnwalltopa01.nif	slab	0
+dlc03\architecture\barnworkshop\dlc03barnwalltoparchl01.nif	wedge	0	0	0.05	0.2	1
+dlc03\architecture\barnworkshop\dlc03barnwalltoparchr01.nif	wedge	0	0.05	0	1	0.2
+dlc03\architecture\barnworkshop\dlc03barnwalltopfasciar01.nif	wedge	0	0	0.85	1	1
+dlc03\architecture\barnworkshop\dlc03barnwalltopslantl01.nif	wedge	0	0	0.43	0.57	1
+dlc03\architecture\barnworkshop\dlc03barnwalltopslantr01.nif	wedge	0	0.43	0	1	0.57
+dlc03\setdressing\boatingbuoy\buoyhanghookllg01.nif	hanging	0
+dlc03\setdressing\boatingbuoy\buoyropewall02.nif	hanging	0
+dlc03\setdressing\boatingbuoy\buoyropewall03.nif	hanging	0
+dlc03\setdressing\boatingbuoy\buoyropewall04.nif	hanging	0
+dlc03\setdressing\boatingbuoy\buoywallclusterlg01.nif	hanging	0
+dlc03\setdressing\boatingbuoy\buoywallclustermed02.nif	hanging	0
+dlc03\setdressing\childrenofatom\dlc03workshoplanternbottle02.nif	lamp	1
+dlc03\setdressing\dlc03lobstercage01.nif	crate	0
+dlc03\setdressing\fishbasket\dlc03_fishbasket.nif	drum	0
+dlc03\setdressing\fishnets\fishnetfallencrates01.nif	heap	1
+dlc03\setdressing\fishnets\fishnetfallencrates02.nif	heap	1
+dlc03\setdressing\fishracks\fishrackstandingshort01.nif	frame	0
+dlc03\setdressing\fishracks\fishrackstandingtall01.nif	frame	0
+dlc03\setdressing\fishracks\fishracktable01long01.nif	rack	3
+dlc03\setdressing\fishracks\fishracktable02long01.nif	rackpeak	0
+dlc03\setdressing\fishracks\fishracktable03long01.nif	table	0
+dlc03\setdressing\picnicgrill\dlc03_picnicgrill01.nif	roundtable	0
+dlc03\setdressing\signage\dlc03workshopsignecholumberlake_gen01.nif	slab	0
+dlc03\setdressing\tannery\dlc03tanneryhides01.nif	trestle	0
+dlc03\setdressing\tannery\dlc03tanneryhides02.nif	trestle	0
+dlc03\setdressing\tannery\dlc03tanneryhides03.nif	trestle	0
+dlc04\architecture\nukaworld\wildwest\dlc04ww_hitchpost01.nif	frame	0
+dlc04\setdressing\trash can\dlc04_trashcan01.nif	chest	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhsdoorsm02.nif	door	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhsroofa01.nif	slope	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhsroofa02.nif	slope	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhsroofcorin01.nif	hip	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhsroofflata01.nif	glass	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhswalla01.nif	glass	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhswalla02.nif	glass	0
+dlc05\architecture\workshop\greenhouseworkshop\dlc05grnhswalltopa01.nif	glass	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffframe1x1x1a.nif	scaffold	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffframe2x1x1a.nif	scaffold	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffframe2x1x1b.nif	scaffold	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffframe2x2x1a.nif	scaffold	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffframe2x2x1b.nif	scaffold	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffplatform1x1a.nif	slab	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffplatform1x1c.nif	slab	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffplatform1x2a.nif	slab	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffplatform1x2b.nif	slab	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffplatform1x2c.nif	slab	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffrailx1a.nif	railing	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffrailx2a.nif	railing	0
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scafframpa.nif	slope	3
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scafframpb.nif	slope	3
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffstaira.nif	slope	3
+dlc05\architecture\workshop\scaffoldworkshop\dlc05scaffwatchtowerb.nif	watchtower	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsdoorsm01.nif	door	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsdoorsm02.nif	door	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsfloormesh03.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsfloormesh04.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsfloorslate01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsfloorwood01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsfloorwoodhalf01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhspost01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhspost02.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsprefabfull01.nif	warehouse	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsroofa01.nif	slope	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsroofb01.nif	slope	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsroofb02.nif	slope	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsroofb03.nif	slope	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhsroofflatb01.nif	canopy	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalla01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalla02.nif	opening	0	0.35	0.75	0.55	0.9
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalla03.nif	opening	0	0.3	0.55	0.45	0.8
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswallb01.nif	opening	0	0.35	0.7	0	0.7
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalle01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalle02.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltopa01.nif	slab	0
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltoparchl01.nif	wedge	0	0	0.05	0.2	1
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltoparchr01.nif	wedge	0	0.05	0	1	0.2
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltopb01.nif	picture	2
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltopfascial01.nif	wedge	0	0	0.85	1	1
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltopfasciar01.nif	wedge	0	0	0.85	1	1
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltopslantl01.nif	wedge	0	0	0.43	0.57	1
+dlc05\architecture\workshop\warehouseworkshop\dlc05wrhswalltopslantr01.nif	wedge	0	0.43	0	1	0.57
+dlc05\setdressing\dlc05workshopstockade\dlc05workshopstockade01.nif	stocks	0
+dlc05\setdressing\workshop\boxcars\dlc05_boxcar_03c.nif	boxcar	0
+dlc05\setdressing\workshop\boxcars\dlc05_boxcar_door01.nif	slab	0
+dlc05\setdressing\workshop\boxcars\dlc05_boxcarmid_01c.nif	boxcar	0
+dlc05\setdressing\workshop\dlc05workshopclocknuka.nif	picture	0
+dlc06\architecture\overseercapsule\dlc06overseercapsule01.nif	duffle	1
+dlc06\furniture\workshopweightbench\workshopweightbench01.nif	weights	0
+dlc06\setdressing\vault88trunk\dlc06vault88trunkdirty.nif	chest	0
+dlc06\setdressing\vaultcharacterstatues\vaultgirlstatue.nif	figure	0
+dlc06\setdressing\vaultsecuritydesk\dlc06vaultsecuritydesk01.nif	cornerdesk	0
+dlc06\setdressing\vaultworkshop\dlc06vaultsafetyposter01dirty.nif	slab	0
+furniture\hightech\loungechair01acleanchair01.nif	lounger	3
+furniture\hospital\wheelchair01.nif	chair	2
+furniture\hospital\workshophospitalbed01.nif	bed	0
+furniture\industrial\industrialmetalstool01.nif	chair	2
+furniture\militarycot\militarycot01frame.nif	bed	0
+furniture\militarycot\workshopmilitarycot01.nif	bed	0
+furniture\moderndomestic\moderndomesticcouch01.nif	couch	2
+furniture\moderndomestic\moderndomesticloungechair01.nif	chair	2
+furniture\moderndomestic\moderndomesticloungechair02.nif	couch	2
+furniture\parkbench01.nif	bench	2
+furniture\sleepingbag01.nif	mattress	0
+furniture\workshop\workshopscavengingstation01.nif	scavenging	0
+landscape\plants\cornstalk01.nif	crop	0
+landscape\plants\floramutfruit01.nif	crop	0
+landscape\plants\melonvine01.nif	vine	1
+landscape\plants\tatoplant01.nif	crop	2
+landscape\plants\tatoplant02.nif	crop	3
+props\daisyrug.nif	disc	0
+props\footlocker01.nif	chest	0
+props\welcomemat\welcomemat2.nif	slab	0
+props\welcomemat\welcomemat3.nif	slab	0
+scol\dlccoast.esm\cm00002b79.nif	frame	0
+scol\dlccoast.esm\cm00002b7a.nif	frame	0
+scol\fallout4.esm\cm002239cb.nif	cages	0
+scol\fallout4.esm\cm002239d1.nif	cages	0
+setdressing\ammo\ammobox01.nif	carrycase	0
+setdressing\autoengine\enginecar01.nif	heap	1
+setdressing\basketballhoop\basketballhoop01nopole.nif	hoop	0
+setdressing\bricksblocks\cinderblocks04.nif	slab	0
+setdressing\bricksblocks\cinderblocksingle03.nif	slab	0
+setdressing\bricksblocks\cinderblocksquare02.nif	slab	0
+setdressing\bricksblocks\cinderblockstairs01.nif	stairs	0
+setdressing\building\bathtubbroken01.nif	tub	0	0.15
+setdressing\building\bedmetal01.nif	bed	0
+setdressing\building\refrigeratorbrokendoor01.nif	slab	0
+setdressing\building\stalls\brstalldoor02.nif	door	0
+setdressing\cigarettemachine\cigarettemachine.nif	drawers	0	1	1
+setdressing\concmuseum\pictureabstractrect01framed01.nif	picture	1
+setdressing\concmuseum\pictureabstractrect01framed02.nif	picture	1
+setdressing\concmuseum\pictureframe01.nif	picture	0
+setdressing\concmuseum\pictureframe02.nif	picture	0
+setdressing\concmuseum\pictureframe03.nif	picture	0
+setdressing\concmuseum\pictureframe05.nif	picture	0
+setdressing\concmuseum\pictureframe06.nif	picture	0
+setdressing\concmuseum\pictureframe07.nif	picture	0
+setdressing\concmuseum\pictureframerect03.nif	picture	0
+setdressing\concmuseum\pictureframerect05.nif	picture	0
+setdressing\concmuseum\pictureframerect06.nif	picture	0
+setdressing\concmuseum\pictureframerect07.nif	picture	0
+setdressing\concmuseum\woodbarrel01.nif	barrel	0
+setdressing\concmuseum\woodcrate01.nif	crate	0
+setdressing\concmuseum\woodcrate02.nif	crate	0
+setdressing\concmuseum\woodcrate03.nif	crate	0
+setdressing\cooler\cooler01.nif	chest	0
+setdressing\crates\woodencrate02dest.nif	crate	0
+setdressing\diner\dinerintbooth01.nif	diner	0
+setdressing\diner\dinerintboothsingle01.nif	lounger	0
+setdressing\doghouse\doghouse01.nif	house	0
+setdressing\doors\paintedwooddoor01.nif	door	0
+setdressing\doors\paintedwooddoorwin01.nif	door	0
+setdressing\doors\workshop_bldwoodpdoorbroke02.nif	door	0
+setdressing\doors\workshop_indmetaldoor01.nif	door	0
+setdressing\doors\workshop_metalmeshdoorsm01.nif	door	0
+setdressing\doors\workshop_steamtmetaldoor01.nif	door	0
+setdressing\dufflebag\dufflebag.nif	duffle	0
+setdressing\federalistfurniture\federalistbookcase01.nif	shelves	3	4
+setdressing\federalistfurniture\federalistbookcaseshort01.nif	shelves	3	2
+setdressing\federalistfurniture\federalistchair01.nif	chair	2
+setdressing\federalistfurniture\federalistcouch01.nif	couch	2
+setdressing\federalistfurniture\federalistfilingcabinet01.nif	drawers	0	4
+setdressing\federalistfurniture\federaliststool01.nif	stool	1
+setdressing\federalistfurniture\federalisttablesquare01.nif	table	0
+setdressing\federalistfurniture\federalisttablesquarelong01.nif	table	0
+setdressing\fencesgrates\deerfence_long02.nif	slab	0
+setdressing\fencesgrates\deerfence_nopost01.nif	slab	0
+setdressing\fencesgrates\picketfence\picketfenceb_endr02.nif	fence	1
+setdressing\fencesgrates\picketfence\picketfenceb_short01.nif	fence	2
+setdressing\firstaidhanging\firstaidkithanging_pharm_dirty.nif	carrycase	0
+setdressing\firstaidkit\firstaidkitpharm.nif	chest	0
+setdressing\firstaidkit\firstaidkitvandalized.nif	chest	0
+setdressing\garage\cabinetgarage01.nif	drawers	0	2
+setdressing\garage\cabinetgarage02.nif	shelves	0	5
+setdressing\garage\cabinetgarage03.nif	shelves	0	2	1
+setdressing\garage\cabinetgarage04.nif	shelves	0	2	1
+setdressing\garage\cabinetgarage05.nif	shelves	0	2
+setdressing\garage\cartdiagnosticgarage01.nif	drawers	2	3
+setdressing\garage\toolrackgarage01.nif	slab	0
+setdressing\grill\grill01.nif	grill	0
+setdressing\handcart\handcart01.nif	frame	1
+setdressing\hightech\filecabinetset01acleanshort01.nif	drum	0
+setdressing\hightech\filecabinetset01acleantall01.nif	drum	0
+setdressing\hightech\filecabinetset01acleantall01static01.nif	drum	0
+setdressing\hightech\hightechashtray_01.nif	goblet	0
+setdressing\hightech\hightechofficechair.nif	chair	2
+setdressing\hightech\hightechroundtable01.nif	roundtable	0
+setdressing\hightech\hightechtable01_main.nif	desk	0
+setdressing\hightech\hightechtrashcan01.nif	rocket	0
+setdressing\hightech\potted plant set_potaplant01.nif	potplant	0
+setdressing\hightech\potted plant set_potaplant02.nif	potplant	0
+setdressing\hightech\potted plant set_potaplant03.nif	potplant	0
+setdressing\hightech\potted plant set_potaplant04.nif	potplant	0	0.1
+setdressing\hightech\potted plant set_potbplant01.nif	potplant	0
+setdressing\hightech\potted plant set_potbplant02.nif	potplant	0
+setdressing\hightech\potted plant set_potbplant03.nif	potplant	0
+setdressing\hightech\potted plant set_potbplant04.nif	potplant	0	0.1
+setdressing\hospital\gurney01static.nif	bed	1
+setdressing\icemachine\icemachine01.nif	chest	0
+setdressing\junkwalls\junkwall01.nif	planks	0	0.2
+setdressing\junkwalls\junkwall01a.nif	planks	0	0.2
+setdressing\junkwalls\junkwall02.nif	planks	0	0.1
+setdressing\junkwalls\junkwall02a.nif	planks	0	0.2
+setdressing\junkwalls\junkwall03.nif	planks	0	0.4
+setdressing\junkwalls\junkwall03a.nif	planks	0	0.4
+setdressing\junkwalls\junkwallcorner01.nif	corner	2
+setdressing\junkwalls\junkwallcorner01a.nif	corner	2
+setdressing\junkwalls\junkwalldoor01.nif	opening	0	0.35	0.65	0	0.75	0.1
+setdressing\junkwalls\junkwalldoor01a.nif	opening	0	0.35	0.65	0	0.75	0.1
+setdressing\junkwalls\junkwallgate01.nif	fence	2	0.8
+setdressing\lightfixtures\workshopindcatlight.nif	lamp	1
+setdressing\magazinerack\magrackworkshop.nif	drum	0
+setdressing\mattress\mattress.nif	mattress	0
+setdressing\metalbarrel\metalbarrel01.nif	barrel	0
+setdressing\metalbarrel\metalbarrel03.nif	barrel	0
+setdressing\metalbox\metalbox.nif	chest	0
+setdressing\metalfurniture\metaltable01.nif	table	0	1
+setdressing\metalfurniture\metaltable02.nif	table	0	1
+setdressing\minutemen\flagwallminutemen01.nif	slab	0
+setdressing\moderndomestic\moderndomestictablelrg01.nif	table	0
+setdressing\moderndomestic\moderndomestictablesmall01.nif	table	0	1
+setdressing\nukacolamachine\nukacolamachine01.nif	drawers	0	1
+setdressing\office\officeboxpapers03.nif	chest	0
+setdressing\office\officecouch01.nif	couch	2
+setdressing\office\officedesk01.nif	desk	0
+setdressing\office\officefilecabinet02.nif	drawers	0	4
+setdressing\office\officefilecabinet03.nif	drawers	0	2
+setdressing\office\officefilecabinetempty01.nif	shelves	0	4
+setdressing\park\picnictable01.nif	picnic	0
+setdressing\patiofurniture\chairpatio01.nif	chair	0
+setdressing\patiofurniture\tablepatio01.nif	parasol	0
+setdressing\playerhouse_ruin\pictureframemodern05.nif	picture	0
+setdressing\playerhouse_ruin\pictureframemodern06.nif	picture	0
+setdressing\playerhouse_ruin\playerhouse_ruin_chair01.nif	couch	2
+setdressing\playerhouse_ruin\playerhouse_ruin_chairkitchen01.nif	chair	2
+setdressing\playerhouse_ruin\playerhouse_ruin_chairkitchen03.nif	chair	2
+setdressing\playerhouse_ruin\playerhouse_ruin_coffeetable01.nif	table	0
+setdressing\playerhouse_ruin\playerhouse_ruin_couch01.nif	couch	2
+setdressing\playerhouse_ruin\playerhouse_ruin_dresser01.nif	drawers	0	3	1
+setdressing\playerhouse_ruin\playerhouse_ruin_dresser02.nif	drawers	0	4	1
+setdressing\playerhouse_ruin\playerhouse_ruin_endtable01.nif	table	0
+setdressing\playerhouse_ruin\playerhouse_ruin_endtable02.nif	drawers	0	1	1
+setdressing\playerhouse_ruin\playerhouse_ruin_kitchenbar01.nif	chest	0
+setdressing\playerhouse_ruin\playerhouse_ruin_ottoman01.nif	slab	0
+setdressing\playerhouse_ruin\playerhouse_ruin_rug02.nif	slab	0
+setdressing\playerhouse_ruin\playerhouse_ruin_rug03.nif	slab	0
+setdressing\playerhouse_ruin\playerhouse_ruin_rug04.nif	slab	0
+setdressing\playerhouse_ruin\playerhouse_ruin_wetbar01.nif	drawers	0	3	1
+setdressing\playerhouse_ruin\playerhouse_ruin_wetbar02.nif	shelves	0	2	0	1
+setdressing\radio\radio1.nif	radio	0
+setdressing\safefloor\safefloor01.nif	slab	0
+setdressing\shippingcrates\shippingcrate01.nif	slab	0
+setdressing\signage\workshop_signdrugs01.nif	slab	0
+setdressing\signage\workshop_signgenliqours02.nif	slab	0
+setdressing\steamertrunk\steamertrunk.nif	chest	0
+setdressing\suitcase\suitcase01.nif	suitcase	0
+setdressing\taxidermy\taxidermymirelurk01.nif	slab	0
+setdressing\taxidermy\taxidermyradstag01.nif	slab	0
+setdressing\tires\tire03.nif	tyres	0	1
+setdressing\tires\tirepile01.nif	tyres	0	8
+setdressing\tires\tirepile02.nif	tyres	2	6
+setdressing\tires\tirestack01.nif	tyres	0	3
+setdressing\tires\tirewall01.nif	tyres	0	8
+setdressing\toolbox\toolbox.nif	carrycase	0
+setdressing\toolbox\toolbox_large.nif	chest	0
+setdressing\toolbox\toolchest.nif	drawers	1	5
+setdressing\trashbin\trashbin01.nif	chest	0
+setdressing\trashcan\trashcan01.nif	chest	0
+setdressing\utilitysink\utilitysink.nif	tub	0	0.5
+setdressing\vault\vault_bed01.nif	bed	0
+setdressing\vault\vault_chairfolding02.nif	chair	2
+setdressing\vault\vault_crate_01.nif	chest	0
+setdressing\vault\vault_floormat_large_03.nif	slab	0
+setdressing\vault\vault_floormat_medium_02.nif	mat3	0
+setdressing\vault\vault_floormat_small_01.nif	slab	0
+setdressing\vault\vault_locker_01.nif	drawers	0	1
+setdressing\vehicles\airplane_seat_couch_01.nif	couch	2
+setdressing\waterpump\waterpump01.nif	pump	1
+setdressing\woodcrate\woodcrate.nif	crate	0
+setdressing\woodfurniturefancy\fancybureau01.nif	drawers	0	5
+setdressing\woodfurniturefancy\fancytablecircle01.nif	table	0
+setdressing\woodfurniturefancy\fancytablecirclehalf01.nif	table	0
+setdressing\woodfurniturefancy\fancytabledinner01.nif	table	0
+setdressing\woodfurniturefancy\fancytabledinner03.nif	table	0
+setdressing\woodfurniturefancy\fancytablerectangle01.nif	table	0
+setdressing\workshop\raidertents\workshop_raidertent01.nif	tent	0
+setdressing\workshop\safety\guardpost01.nif	ring	0
+setdressing\workshop\safety\guardtower01.nif	guardtower	0
+setdressing\workshop\workshopbell01.nif	bellpost	0
+vehicles\automotive\carframe04.nif	carframe	0

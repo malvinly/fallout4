@@ -1,0 +1,20 @@
+{
+	"minMcmVersion": 4,
+	"modName": "SettlerBuiltSettlementsPreview",
+	"displayName": "Settler Built Settlements Preview",
+	"pluginRequirements": [
+		"Settler Built Settlements Preview.esp"
+	],
+	"content": [
+		{
+			"text": "Key",
+			"type": "section"
+		},
+		{
+			"id": "togglePreview",
+			"text": "Show or hide the preview",
+			"type": "hotkey",
+			"help": "At a settlement: shows what its building supplies will build, in red and without collision. Press again to hide it. It also hides when you leave the settlement or load a save. Hide it and save before removing this mod."
+		}
+	]
+}

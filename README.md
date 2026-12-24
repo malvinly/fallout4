@@ -1,8 +1,8 @@
 # Fallout 4 mods
 
-My mods for Fallout 4. Each mod is a folder at the top of this repository, and each is independent of the others. A mod's `src` folder holds its source code and its `test` folder the tests that run without the game. The `docs` folder holds the Nexus descriptions. The files to install are in the zips under [Releases](../../releases), each built from the tagged source; beside each is a zip of that source with CommonLibF4 included. Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes are the exceptions: their downloads hold another author's files, changed (meshes made from the Creation's own; two records of the mod), so they are on Nexus Mods only, and only their source is here.
+My mods for Fallout 4. Each mod is a folder at the top of this repository, and each is independent of the others. A mod's `src` folder holds its source code and its `test` folder the tests that run without the game. The `docs` folder holds the Nexus descriptions. The files to install are in the zips under [Releases](../../releases), each built from the tagged source; beside each is a zip of that source with CommonLibF4 included. Manwell Rifle Fixes, Tales from the Commonwealth Perk Fixes and Settler Built Settlements Preview are the exceptions: their downloads hold other authors' work (meshes made from the Creation's own; two records of the mod; the layouts of the building plans, and in its optional file copies of models of the game and of the mod), so they are on Nexus Mods only, and only their source is here.
 
-They are built for game version 1.11.240 (Steam). Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work.
+They are built for game version 1.11.240 (Steam). Other versions, "OG" (1.10.163) and "next-gen" (1.10.984) among them, are not tested and may not work. Settler Built Settlements Preview is the exception: it is built for 1.10.163 and not tested on the others.
 
 ## Quest Savant
 
@@ -60,11 +60,21 @@ No DLL and no script: a light plugin with the two perks. It needs Tales from the
 
 [Read more](tales_perk_fixes/README.md) · Download on Nexus Mods
 
+## Settler Built Settlements Preview
+
+Inspection time! That yard is full of junk, your settlers are about to build on it, and you have no idea which floor is holding up the future. Guess wrong and the new shack hangs in mid-air. I have seen better planning from a radroach!
+
+This mod shows you the plan first. Press one key and everything that Settler Built Settlements will build there stands in front of you in see-through red. Walk through it, see what it stands on, then start swinging. Hoo-ah!
+
+No DLL: a light plugin, a script and 23 models of simple shapes. An optional second file puts the real models in their place. It needs [Settler Built Settlements](https://www.nexusmods.com/fallout4/mods/84015), F4SE and the Mod Configuration Menu.
+
+[Read more](settler_built_settlements_preview/README.md) · Download on Nexus Mods
+
 ## Install
 
 You need the [Fallout 4 Script Extender](https://f4se.silverlock.org/) for your game version, except for Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes. A mod with a DLL also needs the [Address Library for F4SE Plugins](https://www.nexusmods.com/fallout4/mods/47327) for your game version; each mod's page lists what it needs.
 
-1. Download the mod's zip from [Releases](../../releases) or from its Nexus Mods page, linked above (Manwell Rifle Fixes and Tales from the Commonwealth Perk Fixes: from Nexus Mods).
+1. Download the mod's zip from [Releases](../../releases) or from its Nexus Mods page, linked above (Manwell Rifle Fixes, Tales from the Commonwealth Perk Fixes and Settler Built Settlements Preview: from Nexus Mods).
 2. Install the zip with a mod manager, or open it and drag what is inside into `<game>\Data\`. A plugin DLL ends up in `<game>\Data\F4SE\Plugins\`.
 3. Start the game through F4SE (the two fix mods: start it as you always do).
 
@@ -78,7 +88,7 @@ Remove the mod in your mod manager, or delete its files from `<game>\Data\`. Eac
 
 ## Build
 
-The mods without a DLL are built another way, on a machine with the game: see the development.md of [Collectors Glow](collectors_glow/development.md#build), [Companion Recall](companion_recall/development.md#build), [Manwell Rifle Fixes](manwell_rifle_fixes/development.md#build) and [Tales from the Commonwealth Perk Fixes](tales_perk_fixes/development.md#build).
+The mods without a DLL are built another way, on a machine with the game: see the development.md of [Collectors Glow](collectors_glow/development.md#build), [Companion Recall](companion_recall/development.md#build), [Manwell Rifle Fixes](manwell_rifle_fixes/development.md#build), [Tales from the Commonwealth Perk Fixes](tales_perk_fixes/development.md#build) and [Settler Built Settlements Preview](settler_built_settlements_preview/development.md#build).
 
 To build the DLL mods yourself you need [XMake](https://xmake.io) 3.0 or later and a C++23 compiler (Visual Studio 2022 or later with the C++ tools).
 

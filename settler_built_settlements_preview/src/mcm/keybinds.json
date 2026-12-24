@@ -1,0 +1,14 @@
+{
+	"modName": "SettlerBuiltSettlementsPreview",
+	"keybinds": [
+		{
+			"id": "togglePreview",
+			"desc": "Show or hide the preview",
+			"action": {
+				"type": "CallGlobalFunction",
+				"script": "SettlerBuiltSettlementsPreview:MainScript",
+				"function": "ToggleFromKey"
+			}
+		}
+	]
+}
