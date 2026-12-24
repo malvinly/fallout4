@@ -1,6 +1,6 @@
 # Settler Built Settlements Preview
 
-**Built for Fallout 4 version 1.10.163 (OG). Not tested on 1.10.984 (next-gen) or 1.11.240 (Anniversary Edition).**
+**Built for Fallout 4 version 1.10.163 (OG), the version [Life in the Ruins](https://www.nexusmods.com/fallout4/mods/62971) runs on. Not tested on 1.10.984 (next-gen) or 1.11.240 (Anniversary Edition).**
 
 Inspection time! That yard is full of junk, your settlers are about to build on it, and you have no idea which floor is holding up the future. Guess wrong and the new shack hangs in mid-air. I have seen better planning from a radroach!
 
@@ -25,6 +25,8 @@ It covers the 21 settlements that Settler Built Settlements has plans for: Abern
 - What Settler Built Settlements itself requires; its page has the list.
 - [F4SE](https://f4se.silverlock.org/), for your game version.
 - [Mod Configuration Menu](https://www.nexusmods.com/fallout4/mods/21497), for your game version.
+
+**Why 1.10.163?** We built it while playing [Life in the Ruins](https://www.nexusmods.com/fallout4/mods/62971), a Wabbajack mod list that runs on that version. You do not need the list to use this mod. It may well work on a newer game, with the F4SE and Mod Configuration Menu made for that version, but we have not tried it. If you do, report back, soldier!
 
 ## Install
 
