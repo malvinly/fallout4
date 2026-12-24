@@ -44,9 +44,9 @@ The main file is the simple version, and the one we recommend: small, light to d
 - **Keep both files on the same version.** When you update one, update the other, or the preview may stand in the wrong place.
 - **To go back,** turn the optional file off in your mod manager. If you installed by hand, install the main file again and let it overwrite.
 
-Left, the simple version. Right, the same plan in the detailed version.
+From left to right: the simple version, the detailed version, and what gets built.
 
-![The same view twice: the simple shapes on the left, the detailed models on the right](../docs/settler_built_settlements_preview/images/simple-and-detailed.jpg)
+![The same view three times: a pile of crates and barrels as a simple red shape, as detailed red models, and as the real thing](../docs/settler_built_settlements_preview/images/simple-and-detailed.jpg)
 
 ## Good to know
 
