@@ -7,7 +7,7 @@
     <RootNamespace>CodsworthStuckFix</RootNamespace>
     <AssemblyName>CodsworthStuckFixBuilder</AssemblyName>
     <!-- The mod's version: the one place it is set. The release script reads this line. -->
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <!-- The mod's name, which the release script reads for a mod without a Mod Configuration Menu page. -->
     <Product>Codsworth Stuck Fix</Product>
     <!-- The mod is one loose script: the release script then expects no plugin in what is built. -->
