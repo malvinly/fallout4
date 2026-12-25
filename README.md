@@ -76,7 +76,7 @@ For game version 1.10.163 ("OG") with Creation Club content: fixes the freeze of
 
 No DLL and no plugin: one script. It needs nothing else.
 
-[Read more](codsworth_stuck_fix/README.md) · Not released yet
+[Read more](codsworth_stuck_fix/README.md) · [Download 1.0.0](https://github.com/malvinly/fallout4/releases/tag/codsworth_stuck_fix-v1.0.0)
 
 ## Install
 
