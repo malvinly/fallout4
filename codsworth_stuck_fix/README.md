@@ -14,6 +14,16 @@ You leave Vault 111, walk home to Sanctuary and talk to Codsworth. Then:
 - Waiting does not help, and neither does another answer in the talk.
 - It does not happen every time. Loading a save from before you left the vault and walking out again can end differently.
 
+## Which versions need it
+
+| Game version | Needs this mod? |
+| --- | --- |
+| **1.10.163** (OG, old-gen) | **Yes**, if Codsworth gets stuck as described above. |
+| **1.11.240** (Anniversary Edition) | **No.** It already has Bethesda's newer version of the script that causes this. |
+| **1.10.984** (next-gen) | **No.** It already has Bethesda's newer version of the script that causes this. |
+
+Other versions are not checked.
+
 ## The cause
 
 The main quest is already frozen when you reach Codsworth. He is only where it shows.
@@ -24,16 +34,6 @@ The main quest is already frozen when you reach Codsworth. He is only where it s
 - In that game another mod was setting a stage on the same Creation Club quest at that moment. Whether the freeze needs that is not known.
 
 Bethesda has since rewritten that script. The newer one no longer asks: it goes by the stage number the game tells it. This mod brings the same behaviour to 1.10.163.
-
-## Which versions need it
-
-| Game version | Needs this mod? |
-| --- | --- |
-| **1.10.163** (OG, old-gen) | **Yes**, if Codsworth gets stuck as described above. It has the old script. |
-| **1.11.240** (Anniversary Edition) | **No.** It already has Bethesda's newer script. |
-| **1.10.984** (next-gen) | **No.** It already has the same newer script. |
-
-Other versions are not checked.
 
 ## Requirements
 
