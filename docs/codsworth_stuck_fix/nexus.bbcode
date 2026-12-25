@@ -1,0 +1,70 @@
+[b]For Fallout 4 version 1.10.163 ("OG", "old-gen"). Versions 1.10.984 (next-gen) and 1.11.240 (Anniversary Edition) do not need it. See "Which versions need it".[/b]
+
+Fixes a freeze of the main quest at the start of the game: Codsworth gets stuck in Sanctuary, does not give you the holotape and does not search the houses. It can happen on game version 1.10.163 with Creation Club content installed.
+
+[size=5][b]The problem[/b][/size]
+
+You leave Vault 111, walk home to Sanctuary and talk to Codsworth. Then:
+
+[list]
+[*]Codsworth stands still after the talk. He does not start to search the houses in Sanctuary with you.[/*]
+[*]He does not give you the holotape ("Hi, Honey!"), even when you pass the persuasion check.[/*]
+[*]The quest [b]Out of Time[/b] does not advance, so he never sends you on to Concord.[/*]
+[*]Waiting does not help, and neither does another answer in the talk.[/*]
+[*]It does not happen every time. Loading a save from before you left the vault and walking out again can end differently.[/*]
+[/list]
+
+[size=5][b]The cause[/b][/size]
+
+The main quest is already frozen when you reach Codsworth. He is only where it shows.
+
+[list]
+[*]Creation Club quests wait for you to leave the vault. They share one script of the game for that, [font=Courier New]CreationClub:StartAfterCharGenScript[/font]. Quests of other mods can use it too.[/*]
+[*]In game version 1.10.163, every quest with that script asks the main quest a question each time the main quest moves on a stage.[/*]
+[*]In a save made while Codsworth was stuck, one of those questions had never come back. The main quest was held by it, and 17 other scripts were waiting in line, Codsworth's search among them.[/*]
+[*]In that game another mod was setting a stage on the same Creation Club quest at that moment. Whether the freeze needs that is not known.[/*]
+[/list]
+
+Bethesda has since rewritten that script. The newer one no longer asks: it goes by the stage number the game tells it. This mod brings the same behaviour to 1.10.163.
+
+[size=5][b]Which versions need it[/b][/size]
+
+[list]
+[*][b]1.10.163[/b] (OG, old-gen): [b]Yes[/b], if Codsworth gets stuck as described above. It has the old script.[/*]
+[*][b]1.11.240[/b] (Anniversary Edition): [b]No.[/b] It already has Bethesda's newer script.[/*]
+[*][b]1.10.984[/b] (next-gen): [b]No.[/b] It already has the same newer script.[/*]
+[/list]
+
+Other versions are not checked.
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][b]Fallout 4 version 1.10.163.[/b][/*]
+[*]Nothing else. No F4SE, no plugin, no load order.[/*]
+[/list]
+
+[size=5][b]Install[/b][/size]
+
+[list=1]
+[*]Download the zip from the Files tab.[/*]
+[*]Install it with a mod manager, or drag what is inside the zip into [font=Courier New]<game>\Data\[/font] (the game's install folder), so you end up with [font=Courier New]<game>\Data\Scripts\CreationClub\StartAfterCharGenScript.pex[/font].[/*]
+[*]Load a save from [b]before you left Vault 111[/b], or start a new game.[/*]
+[/list]
+
+If you install by hand, the game must be set up to use loose files, as for any mod with loose files.
+
+[size=5][b]Good to know[/b][/size]
+
+[list]
+[*][b]Tested in game[/b] on 1.10.163, with Creation Club content and many other mods: four runs out of four from one save inside the vault, two with the persuasion check passed and two with the food refused. Codsworth searched the houses each time, and gave the holotape after the persuasion. The same setup had got stuck several times before. The freeze does not happen every time, so this is strong evidence, not proof.[/*]
+[*][b]Already stuck?[/b] Go back to a save from inside the vault. A save made while the main quest is frozen has the freeze in it, and this mod is not expected to free it.[/*]
+[*][b]What it changes:[/b] one script, the one named above. The Creation Club quests still start when you leave the vault. A quest that is added to a game where you have left it already starts 5 seconds later, not at once, as in the newer game.[/*]
+[*][b]It is not a delay mod.[/b] The quests are neither spread out nor held back.[/*]
+[*][b]Another mod with the same file:[/b] if another mod replaces [font=Courier New]Scripts\CreationClub\StartAfterCharGenScript.pex[/font], only one of the two can win. Let this one win, or choose the other.[/*]
+[*][b]It fixes this one cause.[/b] Codsworth can get stuck for other reasons, and a mod can have a script of its own that asks the main quest in the same way. The new script still asks the main quest one question, when a quest that uses it starts up; Bethesda's does the same.[/*]
+[/list]
+
+[size=5][b]How it was made[/b][/size]
+
+The script is written by us and does what Bethesda's newer script does. The build compares the two, instruction by instruction, and stops at any difference in what they do. No file of the game is in the download.

@@ -15,7 +15,9 @@
 #    also runs the mod's tests.
 # 3. Searches what was built for this machine's folder, user and computer names (tools\scan-built-files.ps1, the tag's
 #    own copy). -Allow takes the plugin's author name, which holds the user's name.
-# 4. Copies LICENSE into dist as <Name>-LICENSE.txt, where <Name> is the plugin's file name without ".esp".
+# 4. Copies LICENSE into dist as <Name>-LICENSE.txt, where <Name> is the plugin's file name without ".esp". A mod
+#    without a plugin (loose scripts only) says <NoPlugin>true</NoPlugin> in its project: then the build must leave
+#    no .esp, and <Name> is the mod's name.
 # 5. Zips dist as <modid>-<version>.zip and the tag's files as <modid>-<version>-source.zip (git archive).
 # 6. Makes a draft release with both zips and their SHA-256 in its notes. Nobody sees a draft until it is
 #    published by hand: install its zip and run the mod's in-game checks first.
@@ -100,6 +102,7 @@ try {
     $zipFlags = [regex]::Matches($projectText, '<GitHubZip>([^<]*)</GitHubZip>')
     if ($zipFlags.Count -gt 1 -or ($zipFlags.Count -eq 1 -and $zipFlags[0].Groups[1].Value -cne 'false')) { throw "$project may say <GitHubZip>false</GitHubZip> once, or nothing." }
     $zipToGitHub = $zipFlags.Count -eq 0
+    $noPlugin = $projectText -cmatch '<NoPlugin>true</NoPlugin>'
     $hasDetailed = (Get-Command $build).Parameters.ContainsKey('Detailed')
     if ($hasDetailed -and $zipToGitHub) { throw "$build has a -Detailed switch, but $project does not say <GitHubZip>false</GitHubZip>: a detailed download is never uploaded to GitHub." }
     $keep = Join-Path $repo 'build\release'
@@ -110,7 +113,9 @@ try {
     & $build -GamePath $GamePath
     $dist = Join-Path $source "$modId\dist"
     $plugins = @(Get-ChildItem -LiteralPath $dist -Filter '*.esp' -File)
-    if ($plugins.Count -ne 1) { throw "The build left $($plugins.Count) .esp files in '$dist', not one." }
+    $expected = $noPlugin ? 0 : 1
+    if ($plugins.Count -ne $expected) { throw "The build left $($plugins.Count) .esp files in '$dist', not $expected." }
+    $licenseName = $noPlugin ? $name : $plugins[0].BaseName
 
     # Steps 3 to 5 for one built folder: the scan, the licence and the zip
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
@@ -121,7 +126,7 @@ try {
         if ($LASTEXITCODE) { throw 'A built file holds a folder or user name of this machine, or the check could not be trusted.' }
 
         # 4. The licence
-        Copy-Item -LiteralPath (Join-Path $source 'LICENSE') -Destination (Join-Path $Folder "$($plugins[0].BaseName)-LICENSE.txt")
+        Copy-Item -LiteralPath (Join-Path $source 'LICENSE') -Destination (Join-Path $Folder "$licenseName-LICENSE.txt")
 
         # 5. The zip
         $root = (Resolve-Path -LiteralPath $Folder).Path
@@ -204,7 +209,7 @@ try {
 
     # 6. The draft
     if ($zipToGitHub) {
-        $notes = "Built from the source at this tag, on a machine with the game installed (a GitHub runner has none).`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file (the script archive differs from build to build by the compile time the compiler writes into the script):`n$fileHashes"
+        $notes = "Built from the source at this tag, on a machine with the game installed (a GitHub runner has none).`n`nSHA-256 of ${zipName}: ``$hash```nSHA-256 of ${sourceName}: ``$sourceHash```n`nSHA-256 of each installed file (a compiled script, or the archive that holds it, differs from build to build by the compile time the compiler writes into it):`n$fileHashes"
         & gh release create $Tag $zipPath $sourcePath --draft --verify-tag --title "$name $version" --notes $notes
         if ($LASTEXITCODE) { throw "gh release create failed with code $LASTEXITCODE." }
         Write-Host 'Draft release made. Install its zip and run the in-game checks before publishing it.'

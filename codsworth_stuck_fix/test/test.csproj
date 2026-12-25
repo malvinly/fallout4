@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tests of what runs without the game: the compiled-script header, the listing two scripts are compared by,
+       and the archive reader, all on made-up files. They compile the builder's files that need no game.
+       build.ps1 runs them. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CodsworthStuckFixTest</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\builder\PexHeader.cs" />
+    <Compile Include="..\src\builder\PexListing.cs" />
+    <Compile Include="..\src\builder\Ba2.cs" />
+  </ItemGroup>
+</Project>
